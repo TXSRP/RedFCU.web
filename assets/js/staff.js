@@ -1,5 +1,5 @@
 /*
- * Red FCU website — release data and the hidden staff panel.
+ * RedFCU website - release data and the hidden staff panel.
  *
  * Two jobs:
  *   1. Load assets/data/release.json and fill every [data-release] element,
@@ -399,7 +399,7 @@
       nodes[i].textContent = format(data);
 
       if (editable) {
-        nodes[i].setAttribute("title", "Staff preview — Left Alt + F2 to edit");
+        nodes[i].setAttribute("title", "Staff preview - Left Alt + F2 to edit");
       } else {
         nodes[i].removeAttribute("title");
       }
@@ -661,10 +661,10 @@
     '            <button class="staff-linkbtn" type="button" data-review-copy-accept>Copy message</button>',
     "          </div>",
     '          <p class="staff-gen-label">Badge to send</p>',
-    '          <a class="review-badge-link" data-review-badge-image href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png" aria-label="Download the Red FCU Verified Creator badge as a PNG">',
+    '          <a class="review-badge-link" data-review-badge-image href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png" aria-label="Download the RedFCU Verified Creator badge as a PNG">',
     '            <img class="review-badge" data-review-badge-preview src="assets/img/redfcu-verified-creator-badge.png" alt="" width="512" height="512" decoding="async">',
     "          </a>",
-    '          <p class="form-hint">This is the Verified Creator badge supplied by Red FCU. The review tool does not generate or alter badges. Click the badge or press Download badge PNG to save it, then send the file with the message above. If your browser opens the image instead of saving it, right-click or long-press it and choose Save image as&hellip;</p>',
+    '          <p class="form-hint">This is the Verified Creator badge supplied by RedFCU. The review tool does not generate or alter badges. Click the badge or press Download badge PNG to save it, then send the file with the message above. If your browser opens the image instead of saving it, right-click or long-press it and choose Save image as&hellip;</p>',
     '          <div class="staff-actions">',
     '            <a class="btn btn-secondary" data-review-badge href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png">Download badge PNG</a>',
     "          </div>",
@@ -755,11 +755,11 @@
     '        <div class="staff-field">',
     '          <label for="staff-new-role">Rank</label>',
     '          <select id="staff-new-role">',
-    '            <option value="viewer">Viewer &mdash; read only</option>',
-    '            <option value="editor" selected>Editor &mdash; preview release changes</option>',
-    '            <option value="maintainer">Maintainer &mdash; also replace own code</option>',
-    '            <option value="admin">Admin &mdash; review applications, replace codes</option>',
-    '            <option value="owner">Owner &mdash; also hire</option>',
+    '            <option value="viewer">Viewer - read only</option>',
+    '            <option value="editor" selected>Editor - preview release changes</option>',
+    '            <option value="maintainer">Maintainer - also replace own code</option>',
+    '            <option value="admin">Admin - review applications, replace codes</option>',
+    '            <option value="owner">Owner - also hire</option>',
     "          </select>",
     "        </div>",
     "      </div>",
@@ -786,12 +786,12 @@
     "        </form>",
     "      </div>",
     '      <div class="staff-gen" data-staff-generate-result hidden>',
-    '        <p class="staff-gen-label">Staff code &mdash; give this to the person, once</p>',
+    '        <p class="staff-gen-label">Staff code - give this to the person, once</p>',
     '        <p class="staff-hash staff-gen-code" data-staff-generate-code></p>',
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-copy-code>Copy staff code</button>',
     "        </div>",
-    '        <p class="staff-gen-label">codeHash &mdash; public, goes in staff.json</p>',
+    '        <p class="staff-gen-label">codeHash - public, goes in staff.json</p>',
     '        <p class="staff-hash" data-staff-generate-hash></p>',
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-copy-hash>Copy codeHash</button>',
@@ -801,7 +801,7 @@
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-copy-account>Copy account JSON</button>',
     "        </div>",
-    '        <p class="staff-gen-label">Introduction &mdash; send this to the person</p>',
+    '        <p class="staff-gen-label">Introduction - send this to the person</p>',
     '        <pre class="staff-code staff-message" data-staff-generate-intro></pre>',
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-copy-intro>Copy introduction</button>',
@@ -821,12 +821,12 @@
     "      </div>",
     '      <p class="staff-msg" data-staff-replace-msg role="status"></p>',
     '      <div class="staff-gen" data-staff-replace-result hidden>',
-    '        <p class="staff-gen-label">New staff code &mdash; give it to the person, once</p>',
+    '        <p class="staff-gen-label">New staff code - give it to the person, once</p>',
     '        <p class="staff-hash staff-gen-code" data-staff-replace-code-out></p>',
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-replace-copy-code>Copy staff code</button>',
     "        </div>",
-    '        <p class="staff-gen-label">New codeHash &mdash; replaces the old value</p>',
+    '        <p class="staff-gen-label">New codeHash - replaces the old value</p>',
     '        <p class="staff-hash" data-staff-replace-hash></p>',
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-staff-replace-copy-hash>Copy codeHash</button>',
@@ -2146,8 +2146,8 @@
     ["accurate", "Information is accurate and complete"],
     ["authority", "Owner or authorized representative"],
     ["notLegal", "Understands this is not a legal determination"],
-    ["notPlatform", "Understands the badge is Red FCU-issued only"],
-    ["mayDecline", "Understands Red FCU may decline"]
+    ["notPlatform", "Understands the badge is RedFCU-issued only"],
+    ["mayDecline", "Understands RedFCU may decline"]
   ];
 
   function cleanText(value, max, required) {
@@ -2625,7 +2625,7 @@
       resetReviewUI();
       setMessage(
         ui.reviewMsg,
-        "That file is not a complete Red FCU application (version 1). Ask the applicant to download it again from the application page."
+        "That file is not a complete RedFCU application (version 1). Ask the applicant to download it again from the application page."
       );
       return;
     }
@@ -2652,7 +2652,7 @@
     if (file.size > APPLICATION_LIMIT) {
       setMessage(
         ui.reviewMsg,
-        "That file is larger than 256 KB. A Red FCU application file should be much smaller."
+        "That file is larger than 256 KB. A RedFCU application file should be much smaller."
       );
       return;
     }
@@ -2694,9 +2694,9 @@
         "Platform: " + COMMUNITY_PLATFORM_LABELS[app.platform],
         "Verified representative: " + app.name,
         "",
-        "You may display the attached RedFCU Verified Community badge for this community only. Keep it unaltered. The badge is issued by Red FCU alone; it is not platform-issued verification and does not imply affiliation with " + COMMUNITY_PLATFORM_LABELS[app.platform] + " or any other platform.",
+        "You may display the attached RedFCU Verified Community badge for this community only. Keep it unaltered. The badge is issued by RedFCU alone; it is not platform-issued verification and does not imply affiliation with " + COMMUNITY_PLATFORM_LABELS[app.platform] + " or any other platform.",
         "",
-        "If the community changes hands or the information above becomes inaccurate, tell Red FCU so the badge and record can be withdrawn."
+        "If the community changes hands or the information above becomes inaccurate, tell RedFCU so the badge and record can be withdrawn."
       ].join("\n");
     }
 
@@ -2716,9 +2716,9 @@
           .join(", "),
       "Verified creator: " + app.name,
       "",
-      "You may display the attached RedFCU Verified Creator badge. Keep it unaltered and use it only for this project. Verification records the result of Red FCU's own review; it is not a legal determination of ownership, not legal advice, and not platform-issued verification.",
+      "You may display the attached RedFCU Verified Creator badge. Keep it unaltered and use it only for this project. Verification records the result of RedFCU's own review; it is not a legal determination of ownership, not legal advice, and not platform-issued verification.",
       "",
-      "If the project changes hands or the information above becomes inaccurate, tell Red FCU so the badge and record can be withdrawn."
+      "If the project changes hands or the information above becomes inaccurate, tell RedFCU so the badge and record can be withdrawn."
     ].join("\n");
   }
 
@@ -2727,8 +2727,8 @@
     var program = isCommunity ? "RedFCU Verified Community" : "RedFCU Verified Creator";
     var subject = isCommunity ? app.communityName : app.projectName;
     var outcome = isCommunity
-      ? "Red FCU is unable to verify this community at this time."
-      : "Red FCU is unable to verify this project at this time.";
+      ? "RedFCU is unable to verify this community at this time."
+      : "RedFCU is unable to verify this project at this time.";
     var closing = isCommunity
       ? "This decision is not a finding that you do not run the community, and it is not a legal determination of ownership."
       : "This decision is not a finding that you do not own the project, and it is not a legal determination of ownership.";
@@ -2943,7 +2943,7 @@
     var lines = [
       "Hi " + name + ",",
       "",
-      "Red FCU is withdrawing the following verification.",
+      "RedFCU is withdrawing the following verification.",
       "",
       "Verification ID: " + id,
       "Program: " + program,
@@ -2960,11 +2960,11 @@
     );
     lines.push("");
     lines.push(
-      "Red FCU cannot delete an image that has already been sent or posted. Withdrawing the verification ends the permission to use the badge; it does not remove copies that you or others already hold."
+      "RedFCU cannot delete an image that has already been sent or posted. Withdrawing the verification ends the permission to use the badge; it does not remove copies that you or others already hold."
     );
     lines.push("");
     lines.push(
-      "If you believe this was withdrawn in error, reply with details and Red FCU will review it."
+      "If you believe this was withdrawn in error, reply with details and RedFCU will review it."
     );
 
     return lines.join("\n");

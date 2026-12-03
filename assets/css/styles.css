@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Red FCU website — single shared stylesheet
+   RedFCU website - single shared stylesheet
    Hand-written CSS. No frameworks, no build step, no external requests.
    Light theme values live in two places so the site works with and without
    JavaScript. Keep those two light-theme blocks in sync when editing.

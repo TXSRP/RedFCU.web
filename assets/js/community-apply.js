@@ -1,5 +1,5 @@
 /*
- * Red FCU website — Verified Community application form.
+ * RedFCU website - Verified Community application form.
  *
  * The form sends nothing. It validates the answers in this browser, builds a
  * JSON file, and offers it as a download. The applicant then sends that file
@@ -377,7 +377,7 @@
       type: "redfcu.verified-community.application",
       version: 1,
       created: now.toISOString(),
-      note: "Unsigned self-reported application. Red FCU staff must confirm the sender, the community, and the evidence before accepting it.",
+      note: "Unsigned self-reported application. RedFCU staff must confirm the sender, the community, and the evidence before accepting it.",
       application: {
         name: data.name,
         discord: data.discord,
@@ -492,7 +492,7 @@
     setMessage(
       msg,
       started
-        ? "Application file created. Send it to a Red FCU staff member."
+        ? "Application file created. Send it to a RedFCU staff member."
         : "Application file created in this browser. Copy the JSON instead.",
       true
     );

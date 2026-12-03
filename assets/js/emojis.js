@@ -1,5 +1,5 @@
 /*
- * Red FCU website — emoji library.
+ * RedFCU website - emoji library.
  *
  * Reads the emoji symbols from this page, then handles search, category
  * filtering, SVG and PNG downloads, clipboard copies, and store-only ZIP

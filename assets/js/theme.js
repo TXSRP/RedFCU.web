@@ -1,5 +1,5 @@
 /*
- * Red FCU website — early theme init.
+ * RedFCU website - early theme init.
  *
  * Loaded synchronously in <head> so a saved light/dark choice is applied
  * before the first paint. If local storage is unavailable (blocked, full, or

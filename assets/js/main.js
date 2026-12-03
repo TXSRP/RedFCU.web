@@ -1,5 +1,5 @@
 /*
- * Red FCU website — shared behaviour.
+ * RedFCU website - shared behaviour.
  *
  * Handles the theme toggle, the mobile navigation, and the footer year.
  * No dependencies, no tracking, no network requests.
