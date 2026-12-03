@@ -4193,7 +4193,413 @@ body.staff-open {
 }
 
 /* --------------------------------------------------------------------------
-   20. Motion preferences
+   20. Emoji library
+   -------------------------------------------------------------------------- */
+
+.emoji-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.emoji-hero-note .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(120, 161, 255, 0.16);
+}
+
+.emoji-toolbar {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--surface-2), var(--surface));
+  box-shadow: var(--shadow);
+}
+
+.emoji-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.emoji-search svg {
+  position: absolute;
+  left: 0.95rem;
+  width: 18px;
+  height: 18px;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.emoji-search input {
+  width: 100%;
+  padding: 0.78rem 1rem 0.78rem 2.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.emoji-search input::placeholder {
+  color: var(--faint);
+}
+
+.emoji-search input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.emoji-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.emoji-chip {
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.emoji-chip:hover {
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+.emoji-chip.is-active {
+  border-color: transparent;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+.emoji-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.emoji-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.emoji-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+.emoji-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.emoji-bulk-btn {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.emoji-status {
+  min-height: 1.15rem;
+  color: var(--ok-ink);
+  font-size: 0.82rem;
+}
+
+.emoji-status.is-error {
+  color: var(--danger-ink);
+}
+
+.emoji-status:empty {
+  display: none;
+}
+
+.emoji-empty {
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+  text-align: center;
+}
+
+.emoji-empty h2 {
+  margin-top: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.emoji-empty p:last-child {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.emoji-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.emoji-link-btn:hover {
+  color: var(--link-hover);
+}
+
+.emoji-link-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.emoji-section {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.emoji-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.emoji-section-head h2 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+  letter-spacing: -0.015em;
+}
+
+.emoji-section-count {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.8rem;
+}
+
+.emoji-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 0.65rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.emoji-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 18px 34px -26px rgba(0, 0, 0, 0.9);
+}
+
+.emoji-art {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: radial-gradient(70% 70% at 50% 30%, var(--surface-2), var(--bg-soft));
+  border: 1px solid var(--border);
+  color: var(--blue);
+}
+
+.emoji-art svg {
+  width: 46px;
+  height: 46px;
+}
+
+.emoji-meta h3 {
+  font-size: 0.88rem;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+.emoji-meta p {
+  margin-top: 0.15rem;
+  color: var(--faint);
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+.emoji-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.emoji-action {
+  padding: 0.34rem 0.1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.emoji-action:hover {
+  border-color: var(--blue);
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.emoji-action:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.emoji-action.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.emoji-usage {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.emoji-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+
+.emoji-usage-card {
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.emoji-usage-card h3 {
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.emoji-usage-card p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.emoji-usage-note {
+  margin-top: 1.4rem;
+}
+
+.emoji-usage-note ul {
+  margin-top: 0.6rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.emoji-usage-note li {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.emoji-usage-note p {
+  margin-top: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  .emoji-usage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .emoji-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .emoji-card {
+    padding: 0.75rem 0.45rem 0.6rem;
+  }
+
+  .emoji-art {
+    width: 58px;
+    height: 58px;
+  }
+
+  .emoji-art svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .emoji-bulk {
+    align-items: flex-start;
+  }
+
+  .emoji-bulk-actions {
+    width: 100%;
+  }
+
+  .emoji-bulk-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. Motion preferences
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
