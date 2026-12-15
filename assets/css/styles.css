@@ -2245,6 +2245,13 @@ body.staff-open {
   color: var(--faint);
 }
 
+.staff-field-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
 .staff-field input,
 .staff-field select {
   width: 100%;

@@ -527,15 +527,16 @@
     "  </div>",
 
     '  <div class="staff-view" data-staff-view="signin">',
-    '    <p class="staff-note">This panel is a local staff tool, not a Discord sign-in. No request leaves this page and nothing you type is sent anywhere. The account list is the public file <code>assets/data/staff.json</code>.</p>',
+    '    <p class="staff-note">This panel is a local staff tool, not a Discord sign-in. No request leaves this page and nothing you type is sent anywhere. The account list is the public file <code>assets/data/staff.json</code>. Enter your username, user ID, or display name.</p>',
     '    <form class="staff-form" data-staff-signin novalidate>',
     '      <div class="staff-field">',
-    '        <label for="staff-user">Discord username or user ID</label>',
-    '        <input id="staff-user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" required>',
+    '        <label for="staff-user">Discord username, user ID, or display name</label>',
+    '        <input id="staff-user" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username or user ID" required>',
     "      </div>",
-    '      <div class="staff-field" data-staff-code-wrap hidden>',
+    '      <div class="staff-field" data-staff-code-wrap>',
     '        <label for="staff-code">Staff code</label>',
     '        <input id="staff-code" type="password" autocomplete="off" spellcheck="false">',
+    '        <p class="staff-field-note">Only accounts with a staff code need this. Leave it blank if your account has none.</p>',
     "      </div>",
     '      <p class="staff-msg" data-staff-msg role="status"></p>',
     '      <div class="staff-actions">',
@@ -1162,22 +1163,59 @@
       return null;
     }
 
-    var needle = query.trim().toLowerCase();
+    var raw = String(query || "")
+      .trim()
+      .replace(/^@+/, "");
+    var needle = raw.toLowerCase();
 
-    for (var i = 0; i < roster.length; i += 1) {
-      var account = roster[i];
+    if (!needle) {
+      return null;
+    }
+
+    var i;
+    var account;
+
+    for (i = 0; i < roster.length; i += 1) {
+      account = roster[i];
       var name = String(account.username || "").toLowerCase();
 
       if (name && name === needle) {
         return account;
       }
 
-      if (account.userId && String(account.userId) === query.trim()) {
+      if (account.userId && String(account.userId).trim() === raw) {
         return account;
       }
     }
 
-    return null;
+    /* Display names are public too. Accept an exact match, or one of the
+       pipe-separated parts, but only when it identifies one account. */
+    var matches = [];
+
+    for (i = 0; i < roster.length; i += 1) {
+      account = roster[i];
+      var display = String(account.displayName || "").toLowerCase();
+
+      if (!display) {
+        continue;
+      }
+
+      if (display === needle) {
+        matches.push(account);
+        continue;
+      }
+
+      var parts = display.split("|");
+
+      for (var j = 0; j < parts.length; j += 1) {
+        if (parts[j].trim() === needle) {
+          matches.push(account);
+          break;
+        }
+      }
+    }
+
+    return matches.length === 1 ? matches[0] : null;
   }
 
   function normaliseHash(value) {
@@ -1213,7 +1251,7 @@
     var query = ui.user.value.trim();
 
     if (!query) {
-      setMessage(ui.msg, "Enter the Discord username or user ID on the staff list.");
+      setMessage(ui.msg, "Enter your Discord username, user ID, or display name.");
       ui.user.focus();
       return;
     }
@@ -1227,7 +1265,7 @@
         if (!account) {
           setMessage(
             ui.msg,
-            "That account is not on the staff list in assets/data/staff.json."
+            "That account is not on the staff list in assets/data/staff.json. Check the spelling; a leading @ is ignored."
           );
           ui.user.focus();
           ui.user.select();
@@ -1242,8 +1280,7 @@
         }
 
         if (!ui.code.value) {
-          ui.codeWrap.hidden = false;
-          setMessage(ui.msg, "This account also needs its staff code.");
+          setMessage(ui.msg, "Enter your staff code to continue.");
           ui.code.focus();
           return;
         }
@@ -1490,7 +1527,6 @@
     removeKey(STORAGE_DRAFT);
     refreshPreview();
     showSignin();
-    ui.codeWrap.hidden = true;
     ui.code.value = "";
     ui.user.value = "";
     setMessage(ui.msg, "Signed out. This browser shows the published release again.", true);
