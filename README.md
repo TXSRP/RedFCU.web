@@ -101,13 +101,13 @@ Every page uses the same legal notice, header, navigation, and footer. Navigatio
 | Short name | **RedFCU** |
 | Where they appear | Every `<title>`, meta description, Open Graph tag, the header wordmark, the footer, the About page, and the FAQ |
 
-The wordmark renders as `Red <span class="brand-accent">FCU</span>`. `Red Federal Code Union` is spelled out in full on `about.html` and `faq.html`, where a visitor is most likely to ask what the name means, and the About page also explains why the name does not make this a financial or government body.
+The wordmark renders as `Red<span class="brand-accent">FCU</span>`. `Red Federal Code Union` is spelled out in full on `about.html` and `faq.html`, where a visitor is most likely to ask what the name means, and the About page also explains why the name does not make this a financial or government body.
 
 The long name uses words, but the site only ever renders the **short** name in the header, titles, and body copy. That is deliberate: it keeps the pages readable and makes the notice, not the name, carry the meaning.
 
 **Identifiers deliberately left as "CodePilot".** These are real names already in the world, and renaming them in the site would break links or misstate the license:
 
-- `Codepilot-AI.unitypackage` - the actual package file name in the repository.
+- `RedFCU-AI.unitypackage` - the actual package file name in the current release. Releases before 4.0 used `Codepilot-AI.unitypackage`, which stays as it is in those older downloads.
 - `https://github.com/TXSRP/CodePilot` (and its `/releases`, `/issues` paths) - the actual repository.
 - `CodePilot-Unity.AI@proton.me` - the real contact address.
 - `codepilot-theme`, `codepilot-staff`, `codepilot-release-draft` - local storage keys. Renaming them would silently sign staff out and reset visitor themes.
@@ -257,15 +257,15 @@ Edit one file: `assets/data/release.json`.
 
 ```json
 {
-  "version": "3.0.1",
-  "released": "2026-11-14",
-  "package": "Codepilot-AI.unitypackage",
-  "sizeKB": 372
+  "version": "4.6.0",
+  "released": "2027-01-15",
+  "package": "RedFCU-AI.unitypackage",
+  "sizeKB": 392
 }
 ```
 
 - `version` has no leading `v`. Pages add one where the text needs it.
-- `released` is always `YYYY-MM-DD`, and is displayed as `14 November 2026`.
+- `released` is always `YYYY-MM-DD`, and is displayed as `15 January 2027`.
 - `sizeKB` is a plain number. The site writes the `KB` itself.
 - `_help` is a note to whoever opens the file. It is ignored by the site.
 
@@ -293,11 +293,11 @@ The Ollama installer link (`https://ollama.com/download/OllamaSetup.exe`) and th
 
 | Attribute | Example | Where it appears |
 | --- | --- | --- |
-| `version` | `3.0.0` | hero note and notice heading on the homepage |
-| `v-version` | `v3.0.0` | Downloads, Getting Started, FAQ, Troubleshooting |
-| `date` | `23 October 2026` | Downloads, FAQ |
-| `package` | `Codepilot-AI.unitypackage` | Downloads, Getting Started, FAQ, Troubleshooting |
-| `size` | `360 KB` | Downloads, FAQ, Troubleshooting |
+| `version` | `4.5.0` | hero note and notice heading on the homepage |
+| `v-version` | `v4.5.0` | Downloads, Getting Started, FAQ, Troubleshooting |
+| `date` | `6 December 2026` | Downloads, FAQ |
+| `package` | `RedFCU-AI.unitypackage` | Downloads, Getting Started, FAQ, Troubleshooting |
+| `size` | `385 KB` | Downloads, FAQ, Troubleshooting |
 
 The text between the tags is the fallback used when JavaScript is off. Keep it roughly current, but do not hand-edit it on every release.
 

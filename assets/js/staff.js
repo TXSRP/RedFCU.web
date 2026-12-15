@@ -50,10 +50,10 @@
   /* Used only if release.json cannot be fetched (for example when the page
      is opened straight from disk). The HTML already carries the same values. */
   var FALLBACK_RELEASE = {
-    version: "3.0.0",
-    released: "2026-10-23",
-    package: "Codepilot-AI.unitypackage",
-    sizeKB: 360
+    version: "4.5.0",
+    released: "2026-12-06",
+    package: "RedFCU-AI.unitypackage",
+    sizeKB: 385
   };
 
   var root = document.documentElement;
@@ -562,7 +562,7 @@
     "        </div>",
     '        <div class="staff-field">',
     '          <label for="staff-package">Package file</label>',
-    '          <input id="staff-package" type="text" autocomplete="off" spellcheck="false" placeholder="Codepilot-AI.unitypackage">',
+    '          <input id="staff-package" type="text" autocomplete="off" spellcheck="false" placeholder="RedFCU-AI.unitypackage">',
     "        </div>",
     '        <div class="staff-field">',
     '          <label for="staff-size">Size in KB</label>',
