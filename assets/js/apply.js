@@ -743,16 +743,11 @@
         return;
       }
 
+      /* Clicking an option row can blur the menu briefly before the
+         checkbox toggles, so only close when focus lands outside. */
       if (event.relatedTarget && !multi.contains(event.relatedTarget)) {
         closeMulti();
-        return;
       }
-
-      window.setTimeout(function () {
-        if (multiOpen() && !multi.contains(document.activeElement)) {
-          closeMulti();
-        }
-      }, 0);
     });
 
     document.addEventListener("click", function (event) {
