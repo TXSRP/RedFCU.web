@@ -691,6 +691,8 @@
       } else if (event.key === "Escape" && multiOpen()) {
         event.preventDefault();
         closeMulti();
+      } else if (event.key === "Tab" && event.shiftKey && multiOpen()) {
+        closeMulti();
       }
     });
 
@@ -702,6 +704,7 @@
       var target = event.target;
       var isInput =
         target && target.matches && target.matches('input[type="checkbox"]');
+      var inputs = multiInputs();
 
       if (event.key === "Escape") {
         event.preventDefault();
@@ -714,6 +717,19 @@
         return;
       }
 
+      if (event.key === "Tab") {
+        var firstOption = inputs[0];
+        var lastOption = inputs[inputs.length - 1];
+
+        if (
+          (!event.shiftKey && target === lastOption) ||
+          (event.shiftKey && target === firstOption)
+        ) {
+          closeMulti();
+        }
+        return;
+      }
+
       if (event.key === "ArrowDown") {
         event.preventDefault();
         moveMultiFocus(target, 1);
@@ -722,14 +738,13 @@
         moveMultiFocus(target, -1);
       } else if (event.key === "Home") {
         event.preventDefault();
-        var firstInput = multiInputs()[0];
+        var firstInput = inputs[0];
 
         if (firstInput) {
           firstInput.focus();
         }
       } else if (event.key === "End") {
         event.preventDefault();
-        var inputs = multiInputs();
         var lastInput = inputs[inputs.length - 1];
 
         if (lastInput) {
@@ -738,23 +753,27 @@
       }
     });
 
-    multi.addEventListener("focusout", function (event) {
-      if (!multiOpen()) {
-        return;
-      }
+    /* Only presses outside the control close it. A click on an option row
+       never does, whether it lands on the checkbox, its text, or the padding. */
+    document.addEventListener(
+      "mousedown",
+      function (event) {
+        if (multiOpen() && !multi.contains(event.target)) {
+          closeMulti();
+        }
+      },
+      true
+    );
 
-      /* Clicking an option row can blur the menu briefly before the
-         checkbox toggles, so only close when focus lands outside. */
-      if (event.relatedTarget && !multi.contains(event.relatedTarget)) {
-        closeMulti();
-      }
-    });
-
-    document.addEventListener("click", function (event) {
-      if (multiOpen() && !multi.contains(event.target)) {
-        closeMulti();
-      }
-    });
+    document.addEventListener(
+      "click",
+      function (event) {
+        if (multiOpen() && !multi.contains(event.target)) {
+          closeMulti();
+        }
+      },
+      true
+    );
   }
 
   var clearButton = document.querySelector("[data-apply-clear]");
