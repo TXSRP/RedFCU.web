@@ -71,6 +71,92 @@
     return out;
   }
 
+  var multi = form.querySelector("[data-multi]");
+  var multiToggle = multi ? multi.querySelector("[data-multi-toggle]") : null;
+  var multiMenu = multi ? multi.querySelector("[data-multi-menu]") : null;
+  var multiLabel = multi ? multi.querySelector("[data-multi-label]") : null;
+
+  function multiInputs() {
+    if (!multiMenu) {
+      return [];
+    }
+
+    return Array.prototype.slice.call(
+      multiMenu.querySelectorAll('input[type="checkbox"]')
+    );
+  }
+
+  function platformLabel(value) {
+    var input = multiMenu
+      ? multiMenu.querySelector('input[type="checkbox"][value="' + value + '"]')
+      : null;
+    var label = input && input.parentNode ? input.parentNode.querySelector("span") : null;
+    return label ? label.textContent.trim() : value;
+  }
+
+  function updateMulti() {
+    if (!multi || !multiToggle || !multiLabel) {
+      return;
+    }
+
+    var labels = selectedPlatforms().map(platformLabel);
+    var hasValue = labels.length > 0;
+
+    multiLabel.textContent = hasValue ? labels.join(", ") : "Choose platforms";
+    multi.classList.toggle("has-value", hasValue);
+
+    if (hasValue) {
+      multiToggle.setAttribute("title", labels.join(", "));
+    } else {
+      multiToggle.removeAttribute("title");
+    }
+  }
+
+  function multiOpen() {
+    return Boolean(multi && multiMenu && !multiMenu.hidden);
+  }
+
+  function closeMulti() {
+    if (!multi || !multiToggle || !multiMenu) {
+      return;
+    }
+
+    multiToggle.setAttribute("aria-expanded", "false");
+    multiMenu.hidden = true;
+  }
+
+  function openMulti(focusEdge) {
+    if (!multi || !multiToggle || !multiMenu) {
+      return;
+    }
+
+    multiToggle.setAttribute("aria-expanded", "true");
+    multiMenu.hidden = false;
+
+    if (!focusEdge) {
+      return;
+    }
+
+    var inputs = multiInputs();
+    var target = focusEdge === "last" ? inputs[inputs.length - 1] : inputs[0];
+
+    if (target) {
+      target.focus();
+    }
+  }
+
+  function moveMultiFocus(current, step) {
+    var inputs = multiInputs();
+
+    if (!inputs.length) {
+      return;
+    }
+
+    var index = inputs.indexOf(current);
+    index = (index + step + inputs.length) % inputs.length;
+    inputs[index].focus();
+  }
+
   function checked(name) {
     var node = form.querySelector('input[name="' + name + '"]');
     return Boolean(node && node.checked);
@@ -350,6 +436,13 @@
       return;
     }
 
+    var toggle = field.querySelector("[data-multi-toggle]");
+
+    if (toggle) {
+      toggle.focus();
+      return;
+    }
+
     field.focus();
 
     var first = field.querySelector("input, select, textarea");
@@ -511,6 +604,8 @@
   function onClear() {
     form.reset();
     clearErrors();
+    closeMulti();
+    updateMulti();
     setMessage(msg, "");
     setMessage(resultMsg, "");
 
@@ -580,6 +675,93 @@
     }
   });
 
+  if (multi && multiToggle && multiMenu) {
+    multiToggle.addEventListener("click", function () {
+      if (multiOpen()) {
+        closeMulti();
+      } else {
+        openMulti();
+      }
+    });
+
+    multiToggle.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openMulti(event.key === "ArrowUp" ? "last" : "first");
+      } else if (event.key === "Escape" && multiOpen()) {
+        event.preventDefault();
+        closeMulti();
+      }
+    });
+
+    multiMenu.addEventListener("change", function () {
+      updateMulti();
+    });
+
+    multiMenu.addEventListener("keydown", function (event) {
+      var target = event.target;
+      var isInput =
+        target && target.matches && target.matches('input[type="checkbox"]');
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMulti();
+        multiToggle.focus();
+        return;
+      }
+
+      if (!isInput) {
+        return;
+      }
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        moveMultiFocus(target, 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        moveMultiFocus(target, -1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        var firstInput = multiInputs()[0];
+
+        if (firstInput) {
+          firstInput.focus();
+        }
+      } else if (event.key === "End") {
+        event.preventDefault();
+        var inputs = multiInputs();
+        var lastInput = inputs[inputs.length - 1];
+
+        if (lastInput) {
+          lastInput.focus();
+        }
+      }
+    });
+
+    multi.addEventListener("focusout", function (event) {
+      if (!multiOpen()) {
+        return;
+      }
+
+      if (event.relatedTarget && !multi.contains(event.relatedTarget)) {
+        closeMulti();
+        return;
+      }
+
+      window.setTimeout(function () {
+        if (multiOpen() && !multi.contains(document.activeElement)) {
+          closeMulti();
+        }
+      }, 0);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (multiOpen() && !multi.contains(event.target)) {
+        closeMulti();
+      }
+    });
+  }
+
   var clearButton = document.querySelector("[data-apply-clear]");
   var againButton = document.querySelector("[data-apply-again]");
   var copyButton = document.querySelector("[data-apply-copy]");
@@ -597,4 +779,5 @@
   }
 
   updateCounts();
+  updateMulti();
 })();

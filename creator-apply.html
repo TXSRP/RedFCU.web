@@ -188,17 +188,23 @@
 
                 <fieldset class="form-set form-set-nested" id="platforms-field" tabindex="-1" aria-describedby="platforms-hint platforms-error">
                   <legend>Where the project appears <span class="req-mark" aria-hidden="true">*</span></legend>
-                  <p class="form-hint" id="platforms-hint">Choose every platform that applies. Choose at least one.</p>
-                  <div class="form-checks form-checks-grid">
-                    <label class="form-check"><input type="checkbox" name="platforms" value="discord"> Discord</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="github"> GitHub</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="unity"> Unity Asset Store</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="itch"> itch.io</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="steam"> Steam</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="youtube"> YouTube</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="x"> X</label>
-                    <label class="form-check"><input type="checkbox" name="platforms" value="other"> Other</label>
+                  <div class="form-multi" data-multi>
+                    <button class="form-multi-toggle" type="button" id="platforms-toggle" data-multi-toggle aria-haspopup="true" aria-expanded="false" aria-controls="platforms-menu">
+                      <span class="form-multi-label" data-multi-label>Choose platforms</span>
+                      <svg class="form-multi-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg>
+                    </button>
+                    <div class="form-multi-menu" id="platforms-menu" data-multi-menu role="group" aria-labelledby="platforms-toggle" hidden>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="discord"> <span>Discord</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="github"> <span>GitHub</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="unity"> <span>Unity Asset Store</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="itch"> <span>itch.io</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="steam"> <span>Steam</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="youtube"> <span>YouTube</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="x"> <span>X</span></label>
+                      <label class="form-multi-option"><input type="checkbox" name="platforms" value="other"> <span>Other</span></label>
+                    </div>
                   </div>
+                  <p class="form-hint" id="platforms-hint">Choose every platform that applies. Choose at least one.</p>
                   <p class="form-error" id="platforms-error" data-error-for="platforms-field"></p>
                 </fieldset>
 
