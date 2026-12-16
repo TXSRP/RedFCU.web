@@ -19,6 +19,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `programs.html` | Programs | The RedFCU programs, marked "Listed soon available", "Open for applications", or "Closed until further notice". |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
+| `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-hosting.html` | Community Hosting | A planned managed hosting program for approved Discord bots, software projects, and community projects. Closed until further notice, with no form or application route. |
 | `emojis.html` | Emoji Library | The custom RedFCU emoji set: 72 two-tone line icons in the site's own style. Search, filter, and download individual emojis as SVG or PNG, copy SVG code, or download the whole set as a ZIP. Logos, wordmarks, and verification badges are not included. |
@@ -46,6 +47,7 @@ RedFCU.web/
 ├── community.html
 ├── programs.html
 ├── creator-apply.html
+├── project-apply.html
 ├── community-apply.html
 ├── community-hosting.html
 ├── about.html
@@ -73,6 +75,7 @@ RedFCU.web/
         ├── theme.js
         ├── main.js
         ├── apply.js
+        ├── project-apply.js
         ├── community-apply.js
         ├── emojis.js
         └── staff.js
@@ -82,12 +85,13 @@ RedFCU.web/
 - `assets/js/theme.js` - a small script loaded in the page head. It applies a saved light/dark choice before the page paints. If local storage is blocked, it quietly falls back to the system theme.
 - `assets/js/main.js` - the theme toggle, mobile navigation, footer year, and the "safe to enhance" class that reveals the header controls only when JavaScript is available.
 - `assets/js/apply.js` - validates the Verified Creator application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
+- `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, SVG and PNG downloads, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator and Verified Community review tools plus the verification withdrawal message tool. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools plus the verification withdrawal message tool. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
-- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png` and `redfcu-verified-community-badge.png` are the two badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `COMMUNITY_BADGE_AVAILABLE` in `staff.js` is `true` because the community PNG is present. If that file is ever removed, set the constant back to `false` so the panel shows a note instead of requesting a missing file.
+- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png` and `redfcu-verified-community-badge.png` are the two badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `COMMUNITY_BADGE_AVAILABLE` in `staff.js` is `true` because the community PNG is present. If that file is ever removed, set the constant back to `false` so the panel shows a note instead of requesting a missing file. The Verified Project badge artwork has not been supplied yet (`assets/img/redfcu-verified-project-badge.png` is expected), so `PROJECT_BADGE_AVAILABLE` is `false`; set it to `true` only after the owner places that PNG in the repository.
 - The homepage hero orbit is CSS and inline SVG decoration around the real RedFCU emblem (`assets/img/red-fcu-logo.png`), which is placed on the orbit ring as an image. All other decoration is CSS.
 - Pages that use custom icons carry a hidden inline SVG sprite at the bottom of the file (symbols named `i-mental`, `i-food`, `i-home`, and so on). `emojis.html` carries its own sprite of 72 downloadable symbols named `e-…`. Custom icons are referenced with `<use href="#i-…">` and emojis with `<use href="#e-…">`. There are no emoji fonts and no icon fonts anywhere: every glyph is a drawn SVG so it renders identically on Windows, macOS, Linux, Android, and iOS.
 
@@ -141,7 +145,7 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 ### Programs
 
-`programs.html` describes seven programs. Verified Creator and Verified Community are open for applications, each with its own form page. Verified Project, Protected, Copyright Assistance, Community Hosting, and Recommended are marked **Listed soon available** or **Closed until further notice**, and those cards must not offer a form or submission route.
+`programs.html` describes seven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. Protected, Copyright Assistance, Community Hosting, and Recommended are marked **Listed soon available** or **Closed until further notice**, and those cards must not offer a form or submission route.
 
 When a program opens:
 
@@ -218,7 +222,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string. Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261216b`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -363,9 +367,9 @@ The panel enforces the rank when someone signs in: a `viewer` sees the release n
 
 **Before publishing the site, check the account list.** A name-only account (an empty `codeHash`) can be used by anyone who reads the file. The current list holds the owner account with a PBKDF2 code.
 
-### Reviewing a Verified Creator or Verified Community application
+### Reviewing a Verified Creator, Verified Project, or Verified Community application
 
-The public forms are `creator-apply.html` (script `assets/js/apply.js`) and `community-apply.html` (script `assets/js/community-apply.js`). Both send nothing. On submit they validate the answers and download a JSON file named after the project or community.
+The public forms are `creator-apply.html` (script `assets/js/apply.js`), `project-apply.html` (script `assets/js/project-apply.js`), and `community-apply.html` (script `assets/js/community-apply.js`). None of them sends anything. On submit each validates the answers and downloads a JSON file named after the project or community.
 
 A Verified Creator file looks like this:
 
@@ -396,7 +400,37 @@ A Verified Creator file looks like this:
 }
 ```
 
-In both schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Both URLs must be `https://` addresses with a dot in the host name; plain `http://` is rejected.
+In all three schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Every URL must be an `https://` address with a dot in the host name; plain `http://` is rejected. The Verified Project schema also accepts an optional `creatorId`, which must be an existing Verified Creator ID in the form `RFCU-VC-YYYY-XXXXXX`.
+
+A Verified Project file looks like this:
+
+```json
+{
+  "type": "redfcu.verified-project.application",
+  "version": 1,
+  "created": "2026-12-16T12:00:00.000Z",
+  "note": "Unsigned self-reported application. ...",
+  "application": {
+    "name": "Creator or studio",
+    "discord": "username",
+    "discordId": "000000000000000000",
+    "projectName": "Project",
+    "projectUrl": "https://example.com/project",
+    "role": "owner",
+    "creatorId": "RFCU-VC-2026-ABC234",
+    "platforms": ["github", "discord"],
+    "evidence": "https://... - official project page",
+    "notes": ""
+  },
+  "confirmations": {
+    "accurate": true,
+    "authority": true,
+    "notLegal": true,
+    "notPlatform": true,
+    "mayDecline": true
+  }
+}
+```
 
 A Verified Community file looks like this:
 
@@ -428,7 +462,7 @@ A Verified Community file looks like this:
 }
 ```
 
-The applicant sends that file to staff. An `admin` or `owner` signs in, presses **Left Alt + F2**, opens **Review a creator or community application**, and chooses the file. The reviewer:
+The applicant sends that file to staff. An `admin` or `owner` signs in, presses **Left Alt + F2**, opens **Review a creator, community, or project application**, and chooses the file. The reviewer:
 
 1. Checks the applicant and project or community details, opens the URL and evidence links, and reads the confirmations.
 2. Ticks all five review checklist boxes.
@@ -436,15 +470,17 @@ The applicant sends that file to staff. An `admin` or `owner` signs in, presses 
 
 On decline, the tool closes the review, builds a message (with an optional reason), and reminds staff to message the applicant. No badge is produced.
 
-On accept, the tool creates a verification ID and a message to send, and offers the official badge image for download. Creator IDs use `RFCU-VC-YYYY-XXXXXX` and `assets/img/redfcu-verified-creator-badge.png`; community IDs use `RFCU-VCM-YYYY-XXXXXX` and `assets/img/redfcu-verified-community-badge.png`. The badge preview is itself a download link, and **Download badge PNG** saves the file with the verification ID in its name. In Chrome and Edge the click opens a save dialog and writes the PNG directly; other browsers use their normal download. A browser that cannot download an image will open it instead, so the panel also says to right-click or long-press and choose **Save image as…**. The tool does not generate or alter badges; both images are supplied by RedFCU. Staff send the message and the badge file to the applicant themselves. Nothing is sent or published automatically, and the site stores no application.
+On accept, the tool creates a verification ID and a message to send, and offers the official badge image for download. Creator IDs use `RFCU-VC-YYYY-XXXXXX` and `assets/img/redfcu-verified-creator-badge.png`; project IDs use `RFCU-VP-YYYY-XXXXXX` and `assets/img/redfcu-verified-project-badge.png`; community IDs use `RFCU-VCM-YYYY-XXXXXX` and `assets/img/redfcu-verified-community-badge.png`. The badge preview is itself a download link, and **Download badge PNG** saves the file with the verification ID in its name. In Chrome and Edge the click opens a save dialog and writes the PNG directly; other browsers use their normal download. A browser that cannot download an image will open it instead, so the panel also says to right-click or long-press and choose **Save image as…**. The tool does not generate or alter badges; every badge image is supplied by RedFCU. Staff send the message and the badge file to the applicant themselves. Nothing is sent or published automatically, and the site stores no application.
 
-The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, all five confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
+The owner-supplied Verified Project badge artwork has not been added yet. `PROJECT_BADGE_AVAILABLE` in `staff.js` is therefore `false`: on accepting a Verified Project application the panel hides the badge preview and download link, shows a note pointing to `assets/img/redfcu-verified-project-badge.png`, and the accept message says the badge will be sent once its artwork is finalized. Once the owner supplies that PNG, commit it and set `PROJECT_BADGE_AVAILABLE` to `true`, and the normal badge download and attached-badge message are used.
+
+The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, a Verified Creator ID in the right form when one is supplied, all five confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
 
 ### Withdrawing a verification
 
-A badge image that has already been sent cannot be deleted or recalled. The staff panel therefore includes **Withdraw a verification** for `admin` and `owner`. Enter the verification ID, choose the program, add the recipient name and the project or community name, and optionally a reason. The tool generates a message saying that the ID is no longer valid, that the badge must be taken down, and that RedFCU cannot remove copies already held. Copy and send it yourself; the site stores no revocation list, so keep a private record of every withdrawal.
+A badge image that has already been sent cannot be deleted or recalled. The staff panel therefore includes **Withdraw a verification** for `admin` and `owner`. Enter the verification ID, choose the program (Verified Creator, Verified Project, or Verified Community), add the recipient name and the project or community name, and optionally a reason. The tool generates a message saying that the ID is no longer valid, that the badge must be taken down, and that RedFCU cannot remove copies already held. Copy and send it yourself; the site stores no revocation list, so keep a private record of every withdrawal.
 
-The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX` or `RFCU-VCM-YYYY-XXXXXX`. It cannot confirm that an ID was ever issued, because the site has no database. Withdrawal is a permission change and a record-keeping action, not a technical deletion.
+The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX`, `RFCU-VP-YYYY-XXXXXX`, or `RFCU-VCM-YYYY-XXXXXX`. It cannot confirm that an ID was ever issued, because the site has no database, and it does not check that the ID prefix matches the program selected. Withdrawal is a permission change and a record-keeping action, not a technical deletion.
 
 ### How a code is stored
 
@@ -495,7 +531,7 @@ The old code stops working as soon as the new hash is published. Whoever can upl
 9. **Renaming the identifiers** - the package, repository, and contact address still carry "CodePilot" (listed in section 2). Renaming any of them is a separate job with real consequences: a new package name breaks saved download links, and a repository rename breaks every GitHub URL on the site and needs the `404.html` path updated.
 10. **Legal caution about the name** - "Red Federal Code Union" contains "Federal", "Code", and "Union", and the short form "RedFCU" reads like a credit union. In several countries, using "federal", "bank", "credit union", or "union" in a business or product name is restricted, and the notices on this site are a disclaimer, not a legal clearance. If the project ever takes money, registers a company, or ships to a wide audience, have a local lawyer check the name before relying on it.
 11. **Public resource contacts** - the welcome screen was built from the supplied list reviewed on November 18, 2026. Phone numbers, hours, eligibility, and web addresses change. Re-check the official sites before moving that date forward, and do not mark the NCMH number `CONFIRMED` without the provider's own confirmation. `Find A Helpline` is intentionally `CONFIRMED`: it is a website that points visitors to the crisis line for their country, so it has no single number to verify and none should be added to it.
-12. **Program statuses** - Verified Creator is open at `creator-apply.html` and Verified Community is open at `community-apply.html`; both forms send nothing and produce only a JSON file for staff. All other programs are planned, and `community-hosting.html` is closed until further notice. Keep those statuses and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`.
+12. **Program statuses** - Verified Creator is open at `creator-apply.html`, Verified Project is open at `project-apply.html`, and Verified Community is open at `community-apply.html`; all three forms send nothing and produce only a JSON file for staff. All other programs are planned, and `community-hosting.html` is closed until further notice. Keep those statuses and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`. The Verified Project badge PNG still needs to be supplied by the owner; until then the staff panel shows a note on accept instead of a badge download.
 
 ---
 

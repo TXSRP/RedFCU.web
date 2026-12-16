@@ -591,7 +591,7 @@
     "    </details>",
 
     '    <details class="staff-details" data-staff-review>',
-    "      <summary>Review a creator or community application</summary>",
+    "      <summary>Review a creator, community, or project application</summary>",
     "      <p>Admin and owner only. Choose the <code>.json</code> file an applicant downloaded. It is read in this browser and is never uploaded. The file is unsigned and self-reported, so confirm who sent it and check the evidence yourself.</p>",
     '      <div class="staff-actions">',
     '        <button class="btn btn-secondary" type="button" data-review-pick>Choose application file</button>',
@@ -617,6 +617,7 @@
     '          <div><dt>Discord</dt><dd data-review-discord></dd></div>',
     '          <div><dt>Discord or Yapin ID</dt><dd data-review-discord-id></dd></div>',
     '          <div><dt>File created</dt><dd data-review-created></dd></div>',
+    '          <div data-review-creator-wrap hidden><dt>Verified Creator ID</dt><dd data-review-creator></dd></div>',
     '          <div data-review-member-wrap hidden><dt>Approximate members</dt><dd data-review-member></dd></div>',
     "        </dl>",
 
@@ -669,7 +670,7 @@
     '          <div class="staff-actions">',
     '            <a class="btn btn-secondary" data-review-badge href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png">Download badge PNG</a>',
     "          </div>",
-    '          <p class="staff-msg" data-review-badge-missing hidden>The community badge image could not be loaded. Check that <code>assets/img/redfcu-verified-community-badge.png</code> is present, or attach the owner-supplied PNG yourself. The tool never generates badge artwork.</p>',
+    '          <p class="staff-msg" data-review-badge-missing hidden></p>',
     '          <p class="staff-msg" data-review-badge-msg role="status"></p>',
     "        </div>",
 
@@ -699,6 +700,7 @@
     '          <label for="staff-withdraw-kind">Program</label>',
     '          <select id="staff-withdraw-kind" data-withdraw-kind>',
     '            <option value="creator">Verified Creator</option>',
+    '            <option value="project">Verified Project</option>',
     '            <option value="community">Verified Community</option>',
     "          </select>",
     "        </div>",
@@ -943,6 +945,8 @@
       reviewRole: layer.querySelector("[data-review-role]"),
       reviewPlatforms: layer.querySelector("[data-review-platforms]"),
       reviewDtPlatforms: layer.querySelector("[data-review-dt-platforms]"),
+      reviewCreatorWrap: layer.querySelector("[data-review-creator-wrap]"),
+      reviewCreator: layer.querySelector("[data-review-creator]"),
       reviewMemberWrap: layer.querySelector("[data-review-member-wrap]"),
       reviewMember: layer.querySelector("[data-review-member]"),
       reviewDiscord: layer.querySelector("[data-review-discord]"),
@@ -2124,6 +2128,7 @@
 
   var APPLICATION_TYPE = "redfcu.verified-creator.application";
   var COMMUNITY_APPLICATION_TYPE = "redfcu.verified-community.application";
+  var PROJECT_APPLICATION_TYPE = "redfcu.verified-project.application";
   var APPLICATION_LIMIT = 262144;
 
   var ROLE_LABELS = {
@@ -2163,11 +2168,13 @@
 
   var BADGE_SOURCES = {
     creator: "assets/img/redfcu-verified-creator-badge.png",
+    project: "assets/img/redfcu-verified-project-badge.png",
     community: "assets/img/redfcu-verified-community-badge.png"
   };
 
   var BADGE_PREFIXES = {
     creator: "redfcu-verified-creator-badge",
+    project: "redfcu-verified-project-badge",
     community: "redfcu-verified-community-badge"
   };
 
@@ -2177,6 +2184,58 @@
    * so the panel shows a note instead of requesting a missing file.
    */
   var COMMUNITY_BADGE_AVAILABLE = true;
+
+  /*
+   * The owner-supplied project badge artwork has not been added yet. The review
+   * tool never generates badge artwork. Set this to true once the owner places
+   * assets/img/redfcu-verified-project-badge.png in the repository.
+   */
+  var PROJECT_BADGE_AVAILABLE = false;
+
+  function badgeKey(kind) {
+    if (kind === "community") {
+      return "community";
+    }
+
+    if (kind === "project") {
+      return "project";
+    }
+
+    return "creator";
+  }
+
+  function badgeAvailable(kind) {
+    var key = badgeKey(kind);
+
+    if (key === "community") {
+      return COMMUNITY_BADGE_AVAILABLE;
+    }
+
+    if (key === "project") {
+      return PROJECT_BADGE_AVAILABLE;
+    }
+
+    return true;
+  }
+
+  function badgeMissingNote(kind) {
+    var key = badgeKey(kind);
+    var label = key === "community" ? "Verified Community" : key === "project" ? "Verified Project" : "Verified Creator";
+
+    if (key === "project" && !PROJECT_BADGE_AVAILABLE) {
+      return (
+        "The owner-supplied Verified Project badge artwork has not been added yet. Add " +
+        BADGE_SOURCES.project +
+        " and set PROJECT_BADGE_AVAILABLE to true in staff.js, or attach the owner-supplied PNG yourself. The tool never generates badge artwork."
+      );
+    }
+
+    return (
+      "The " + label + " badge image could not be loaded. Check that " +
+      BADGE_SOURCES[key] +
+      " is present, or attach the owner-supplied PNG yourself. The tool never generates badge artwork."
+    );
+  }
 
   var CONFIRM_LABELS = [
     ["accurate", "Information is accurate and complete"],
@@ -2233,6 +2292,10 @@
 
     if (data.type === COMMUNITY_APPLICATION_TYPE && data.version === 1) {
       return sanitiseCommunityApplication(data);
+    }
+
+    if (data.type === PROJECT_APPLICATION_TYPE && data.version === 1) {
+      return sanitiseProjectApplication(data);
     }
 
     if (data.type !== APPLICATION_TYPE || data.version !== 1) {
@@ -2394,6 +2457,100 @@
     };
   }
 
+  function sanitiseProjectApplication(data) {
+    var app = data.application;
+
+    if (!app || typeof app !== "object" || Array.isArray(app)) {
+      return null;
+    }
+
+    var created = cleanText(data.created, 40, true);
+
+    if (!created || isNaN(new Date(created).getTime())) {
+      return null;
+    }
+
+    var name = cleanText(app.name, 120, true);
+    var discord = cleanText(app.discord, 80, true);
+    var projectName = cleanText(app.projectName, 120, true);
+    var projectUrl = cleanText(app.projectUrl, 300, true);
+    var evidence = cleanText(app.evidence, 4000, true);
+    var notes = cleanText(app.notes === undefined ? "" : app.notes, 2000, false);
+    var discordId = cleanText(app.discordId === undefined ? "" : app.discordId, 36, false);
+    var role = cleanText(app.role, 40, true);
+    var creatorId = cleanText(app.creatorId === undefined ? "" : app.creatorId, 30, false);
+
+    if (
+      !name ||
+      !discord ||
+      !projectName ||
+      !projectUrl ||
+      !evidence ||
+      notes === null ||
+      discordId === null ||
+      creatorId === null
+    ) {
+      return null;
+    }
+
+    if (!isWebUrl(projectUrl) || !ROLE_LABELS[role]) {
+      return null;
+    }
+
+    if (discordId && !isUserId(discordId)) {
+      return null;
+    }
+
+    if (creatorId && !/^RFCU-VC-\d{4}-[A-Z0-9]{6}$/i.test(creatorId)) {
+      return null;
+    }
+
+    if (!Array.isArray(app.platforms) || !app.platforms.length || app.platforms.length > 12) {
+      return null;
+    }
+
+    var platforms = [];
+    var seen = {};
+
+    for (var i = 0; i < app.platforms.length; i += 1) {
+      var key = cleanText(app.platforms[i], 20, true);
+
+      if (!key || !PLATFORM_LABELS[key] || seen[key]) {
+        return null;
+      }
+
+      seen[key] = true;
+      platforms.push(key);
+    }
+
+    var confirmations = data.confirmations;
+
+    if (!confirmations || typeof confirmations !== "object") {
+      return null;
+    }
+
+    for (var c = 0; c < CONFIRM_LABELS.length; c += 1) {
+      if (confirmations[CONFIRM_LABELS[c][0]] !== true) {
+        return null;
+      }
+    }
+
+    return {
+      kind: "project",
+      created: created,
+      name: name,
+      discord: discord,
+      discordId: discordId,
+      projectName: projectName,
+      projectUrl: projectUrl,
+      role: role,
+      creatorId: creatorId.toUpperCase(),
+      platforms: platforms,
+      evidence: evidence,
+      notes: notes
+    };
+  }
+
   function canReview() {
     var account = signedInAccount();
 
@@ -2498,7 +2655,7 @@
   }
 
   function setReviewBadge(kind) {
-    var key = kind === "community" ? "community" : "creator";
+    var key = badgeKey(kind);
     var src = BADGE_SOURCES[key];
     var name = BADGE_PREFIXES[key] + ".png";
 
@@ -2512,15 +2669,17 @@
 
     if (ui.reviewBadgeMissing) {
       ui.reviewBadgeMissing.hidden = true;
+      ui.reviewBadgeMissing.textContent = "";
     }
 
-    if (key === "community" && !COMMUNITY_BADGE_AVAILABLE) {
+    if (!badgeAvailable(key)) {
       ui.reviewBadge.hidden = true;
       ui.reviewBadgeImage.hidden = true;
       ui.reviewBadgePreview.hidden = true;
       ui.reviewBadgePreview.removeAttribute("src");
 
       if (ui.reviewBadgeMissing) {
+        ui.reviewBadgeMissing.textContent = badgeMissingNote(key);
         ui.reviewBadgeMissing.hidden = false;
       }
 
@@ -2543,6 +2702,7 @@
       ui.reviewBadgePreview.hidden = true;
 
       if (ui.reviewBadgeMissing) {
+        ui.reviewBadgeMissing.textContent = badgeMissingNote(key);
         ui.reviewBadgeMissing.hidden = false;
       }
     };
@@ -2583,6 +2743,25 @@
       ui.reviewPlatforms.textContent = COMMUNITY_PLATFORM_LABELS[app.platform];
       ui.reviewMember.textContent = app.memberCount || "Not supplied";
       ui.reviewMemberWrap.hidden = false;
+      ui.reviewCreator.textContent = "";
+      ui.reviewCreatorWrap.hidden = true;
+    } else if (app.kind === "project") {
+      ui.reviewSub.textContent =
+        app.projectName + " \u00b7 " + ROLE_LABELS[app.role];
+      ui.reviewProject.textContent = app.projectName;
+      ui.reviewDtProject.textContent = "Project";
+      ui.reviewDtUrl.textContent = "Project URL";
+      ui.reviewDtPlatforms.textContent = "Platforms";
+      ui.reviewRole.textContent = ROLE_LABELS[app.role];
+      ui.reviewPlatforms.textContent = app.platforms
+        .map(function (key) {
+          return PLATFORM_LABELS[key];
+        })
+        .join(", ");
+      ui.reviewMember.textContent = "";
+      ui.reviewMemberWrap.hidden = true;
+      ui.reviewCreator.textContent = app.creatorId || "Not supplied";
+      ui.reviewCreatorWrap.hidden = !app.creatorId;
     } else {
       ui.reviewSub.textContent =
         app.projectName + " \u00b7 " + ROLE_LABELS[app.role];
@@ -2598,6 +2777,8 @@
         .join(", ");
       ui.reviewMember.textContent = "";
       ui.reviewMemberWrap.hidden = true;
+      ui.reviewCreator.textContent = "";
+      ui.reviewCreatorWrap.hidden = true;
     }
 
     ui.reviewUrl.textContent = "";
@@ -2714,7 +2895,15 @@
       out += chars.charAt(randomBelow(chars.length));
     }
 
-    return (kind === "community" ? "RFCU-VCM-" : "RFCU-VC-") + new Date().getFullYear() + "-" + out;
+    return (kind === "community" ? "RFCU-VCM-" : kind === "project" ? "RFCU-VP-" : "RFCU-VC-") + new Date().getFullYear() + "-" + out;
+  }
+
+  function platformNames(list) {
+    return list
+      .map(function (key) {
+        return PLATFORM_LABELS[key];
+      })
+      .join(", ");
   }
 
   function buildAcceptMessage(app, id) {
@@ -2736,6 +2925,43 @@
       ].join("\n");
     }
 
+    if (app.kind === "project") {
+      var projectLines = [
+        "Hi " + app.name + ",",
+        "",
+        'Your RedFCU Verified Project application for "' + app.projectName + '" has been accepted.',
+        "",
+        "Verification ID: " + id,
+        "Project: " + app.projectName,
+        "Project URL: " + app.projectUrl,
+        "Platforms: " + platformNames(app.platforms),
+        "Verified creator or representative: " + app.name
+      ];
+
+      if (app.creatorId) {
+        projectLines.push("Verified Creator ID: " + app.creatorId);
+      }
+
+      projectLines.push("");
+
+      if (badgeAvailable("project")) {
+        projectLines.push(
+          "You may display the attached RedFCU Verified Project badge. Keep it unaltered and use it only for this project. Verification records the result of RedFCU's own review of project authenticity and who controls the project; it is not a legal certification, not a legal determination of ownership, not legal advice, and not platform-issued verification."
+        );
+      } else {
+        projectLines.push(
+          "RedFCU will send the RedFCU Verified Project badge separately once its artwork is finalized. Do not create or display a badge until RedFCU sends one to you. Verification records the result of RedFCU's own review of project authenticity and who controls the project; it is not a legal certification, not a legal determination of ownership, not legal advice, and not platform-issued verification."
+        );
+      }
+
+      projectLines.push("");
+      projectLines.push(
+        "If the project changes hands or the information above becomes inaccurate, tell RedFCU so the badge and record can be withdrawn."
+      );
+
+      return projectLines.join("\n");
+    }
+
     return [
       "Hi " + app.name + ",",
       "",
@@ -2744,12 +2970,7 @@
       "Verification ID: " + id,
       "Project: " + app.projectName,
       "Project URL: " + app.projectUrl,
-      "Platforms: " +
-        app.platforms
-          .map(function (key) {
-            return PLATFORM_LABELS[key];
-          })
-          .join(", "),
+      "Platforms: " + platformNames(app.platforms),
       "Verified creator: " + app.name,
       "",
       "You may display the attached RedFCU Verified Creator badge. Keep it unaltered and use it only for this project. Verification records the result of RedFCU's own review; it is not a legal determination of ownership, not legal advice, and not platform-issued verification.",
@@ -2760,14 +2981,21 @@
 
   function buildDeclineMessage(app, reason) {
     var isCommunity = app.kind === "community";
-    var program = isCommunity ? "RedFCU Verified Community" : "RedFCU Verified Creator";
+    var isProject = app.kind === "project";
+    var program = isCommunity
+      ? "RedFCU Verified Community"
+      : isProject
+        ? "RedFCU Verified Project"
+        : "RedFCU Verified Creator";
     var subject = isCommunity ? app.communityName : app.projectName;
     var outcome = isCommunity
       ? "RedFCU is unable to verify this community at this time."
       : "RedFCU is unable to verify this project at this time.";
     var closing = isCommunity
       ? "This decision is not a finding that you do not run the community, and it is not a legal determination of ownership."
-      : "This decision is not a finding that you do not own the project, and it is not a legal determination of ownership.";
+      : isProject
+        ? "This decision is not a finding that the project is not authentic, and it is not a legal certification or determination of ownership."
+        : "This decision is not a finding that you do not own the project, and it is not a legal determination of ownership.";
 
     var lines = [
       "Hi " + app.name + ",",
@@ -2821,7 +3049,9 @@
     setReviewState("Accepted", true);
     setMessage(
       ui.reviewDecisionMsg,
-      "Accepted. Send the message and the badge to the applicant yourself. Nothing is sent automatically.",
+      badgeAvailable(review.kind)
+        ? "Accepted. Send the message and the badge to the applicant yourself. Nothing is sent automatically."
+        : "Accepted. Send the message and the owner-supplied badge yourself once the artwork is added. Nothing is sent automatically.",
       true
     );
     lockDecision();
@@ -2974,7 +3204,12 @@
 
   function buildWithdrawMessage(kind, id, name, subject, reason) {
     var isCommunity = kind === "community";
-    var program = isCommunity ? "RedFCU Verified Community" : "RedFCU Verified Creator";
+    var program =
+      kind === "community"
+        ? "RedFCU Verified Community"
+        : kind === "project"
+          ? "RedFCU Verified Project"
+          : "RedFCU Verified Creator";
     var subjectLabel = isCommunity ? "Community" : "Project";
     var lines = [
       "Hi " + name + ",",
@@ -3028,15 +3263,20 @@
     }
 
     var id = String(ui.withdrawID.value || "").trim().toUpperCase();
-    var kind = ui.withdrawKind.value === "community" ? "community" : "creator";
+    var kind =
+      ui.withdrawKind.value === "community"
+        ? "community"
+        : ui.withdrawKind.value === "project"
+          ? "project"
+          : "creator";
     var name = String(ui.withdrawName.value || "").trim().slice(0, 120);
     var subject = String(ui.withdrawSubject.value || "").trim().slice(0, 120);
     var reason = String(ui.withdrawReason.value || "").trim().slice(0, 500);
 
-    if (!/^RFCU-VC[M]?-\d{4}-[A-Z0-9]{6}$/.test(id)) {
+    if (!/^RFCU-(?:VC|VCM|VP)-\d{4}-[A-Z0-9]{6}$/.test(id)) {
       setMessage(
         ui.withdrawMsg,
-        "Enter a verification ID in the form RFCU-VC-2026-XXXXXX or RFCU-VCM-2026-XXXXXX."
+        "Enter a verification ID in the form RFCU-VC-2026-XXXXXX, RFCU-VCM-2026-XXXXXX, or RFCU-VP-2026-XXXXXX."
       );
       return;
     }
