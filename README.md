@@ -134,7 +134,7 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 - The Philippines NCMH entry is deliberately `UNVERIFIED` and must stay that way until its contact arrangement is confirmed. Do not flip it to `CONFIRMED` just because the other entries are.
 - The "last reviewed" date reads **November 18, 2026**. If a number, link, or description is re-checked, update that date. Do not silently change a supplied number, URL, or description; fix the listing and note what changed.
 - Phone numbers use `tel:` links built from the displayed digits. The visible text is never shortened or reformatted.
-- External listings use `rel="noopener"` and open in the same tab.
+- External listings use `target="_blank"` and `rel="noopener"`, so they open in a new tab.
 
 ### The emoji library
 
@@ -569,7 +569,7 @@ What that means for editing the site:
 - All internal links are relative, on every page including `404.html`, so the site works from disk and under any GitHub Pages subpath.
 - When adding a page, copy the legal notice, header, and footer from an existing page, update the `<title>`, meta description, Open Graph title/description, and `aria-current="page"`, and add the page to the navigation, the footer "Site" column, and the `404.html` links where appropriate.
 - The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1119px)` in `styles.css` and `window.innerWidth > 1119` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, and again from 1099px to 1119px when Socials became the ninth, because the row no longer fits at the old threshold. If navigation labels change, re-check the header at widths just above the breakpoint.
-- External links should stay clearly marked and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
+- External links should stay clearly marked, open in a new tab with `target="_blank"` and `rel="noopener"`, and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
