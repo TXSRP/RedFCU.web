@@ -410,13 +410,13 @@ main:focus {
 .site-nav ul {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.1rem;
   list-style: none;
 }
 
 .site-nav a {
   display: inline-block;
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.62rem;
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 0.92rem;
@@ -543,7 +543,7 @@ html:not(.ready) .site-nav ul {
   flex-wrap: wrap;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1119px) {
   .ready .nav-toggle {
     display: inline-flex;
   }
@@ -1613,6 +1613,68 @@ html:not(.ready) .site-nav ul {
   font-size: 0.9rem;
 }
 
+/* Socials page ------------------------------------------------------------ */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.social-card .social-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--link);
+}
+
+.social-card .social-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-card h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.social-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.social-card .social-role {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.social-card .btn {
+  margin-top: auto;
+}
+
 .status-panel {
   display: flex;
   gap: 1.1rem;
@@ -1681,7 +1743,7 @@ html:not(.ready) .site-nav ul {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
   gap: clamp(1.75rem, 4vw, 3rem);
 }
 
@@ -1957,7 +2019,7 @@ html:not(.ready) .site-nav ul {
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .footer-brand {

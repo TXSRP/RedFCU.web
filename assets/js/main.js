@@ -152,7 +152,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1099 && navIsOpen()) {
+      if (window.innerWidth > 1119 && navIsOpen()) {
         setNav(false, false);
       }
     });

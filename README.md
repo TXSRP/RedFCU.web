@@ -17,6 +17,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, and what the name does and does not mean. |
 | `troubleshooting.html` | Troubleshooting | Setup checks, Ollama connection, performance, and what to include in a report. |
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
+| `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
 | `programs.html` | Programs | The RedFCU programs, marked "Listed soon available", "Open for applications", or "Closed until further notice". |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
@@ -32,7 +33,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 
 Every page also carries a legal notice above the header. It states that RedFCU is an independent software project; that it is not a bank, credit union, or financial institution; that it is not a government body, law-enforcement agency, or federal authority; and that it is not affiliated with or endorsed by any government, regulator, police force, or financial institution. It also states that the project may offer verification, protection, copyright-assistance, and recommendation programs, and that those programs are informational and administrative only. Keep that notice on new pages. It is a disclaimer, not decoration.
 
-Privacy and Licensing are linked from the footer on every page. The footer also carries a copyright line: "© 2026 RedFCU. All rights reserved for original website content, design, graphics, and branding, except where otherwise stated. Unauthorized reproduction or redistribution of protected website materials is prohibited without permission." Keep it on new pages, and keep the Licensing page's "This website's content" paragraph consistent with it.
+Privacy and Licensing are linked from the footer on every page. The footer also carries a Socials column with the official Discord, Yapin, YouTube, X, and GitHub links, plus a copyright line: "© 2026 RedFCU. All rights reserved for original website content, design, graphics, and branding, except where otherwise stated. Unauthorized reproduction or redistribution of protected website materials is prohibited without permission." Keep it on new pages, and keep the Licensing page's "This website's content" paragraph consistent with it.
 
 ## 2. Files and folders
 
@@ -45,6 +46,7 @@ RedFCU.web/
 ├── faq.html
 ├── troubleshooting.html
 ├── community.html
+├── socials.html
 ├── programs.html
 ├── creator-apply.html
 ├── project-apply.html
@@ -96,7 +98,7 @@ RedFCU.web/
 - The homepage hero orbit is CSS and inline SVG decoration around the real RedFCU emblem (`assets/img/red-fcu-logo.png`), which is placed on the orbit ring as an image. All other decoration is CSS.
 - Pages that use custom icons carry a hidden inline SVG sprite at the bottom of the file (symbols named `i-mental`, `i-food`, `i-home`, and so on). `emojis.html` carries its own sprite of 72 downloadable symbols named `e-…`. Custom icons are referenced with `<use href="#i-…">` and emojis with `<use href="#e-…">`. There are no emoji fonts and no icon fonts anywhere: every glyph is a drawn SVG so it renders identically on Windows, macOS, Linux, Android, and iOS.
 
-Every page uses the same legal notice, header, navigation, and footer. Navigation labels are: Home, Getting Started, Downloads, FAQ, Troubleshooting, Community & Support, Programs, About. The desktop navigation collapses into the menu button below 1100px.
+Every page uses the same legal notice, header, navigation, and footer. Navigation labels are: Home, Getting Started, Downloads, FAQ, Troubleshooting, Community & Support, Socials, Programs, About. The desktop navigation collapses into the menu button below 1120px.
 
 ### The name and the notices
 
@@ -254,7 +256,11 @@ These are the destinations the site uses. They are all real, public pages, verif
 | Issue tracker | `https://github.com/TXSRP/CodePilot/issues` | `community.html`, `licensing.html`, `faq.html`, `troubleshooting.html` |
 | Computer specs | `https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md` | `downloads.html`, `faq.html`, `troubleshooting.html` |
 | README | `https://github.com/TXSRP/CodePilot#readme` | `getting-started.html` |
-| Discord invite | `https://discord.gg/SuBuRVS6PK` | `getting-started.html`, `community.html`, `faq.html`, `troubleshooting.html` |
+| Discord (main support server) | `https://discord.gg/Hj7wKR7rqj` | `getting-started.html`, `community.html`, `faq.html`, `troubleshooting.html`, `socials.html`, and the footer |
+| Yapin (second support server) | `https://yapin.gg/invite/CKgjRGCWEQ` | `socials.html` and the footer |
+| YouTube | `https://www.youtube.com/@Red-Federal-Code-Union` | `socials.html` and the footer |
+| X | `https://x.com/Red_FCU` | `socials.html` and the footer |
+| GitHub (RedFCU organization) | `https://github.com/TXSRP/Red-Federal-Code-Union` | `socials.html` and the footer |
 
 There is no longer an affiliation link. `codepilot.com` is not referenced anywhere on the site, because the project is no longer presented as a near-namesake of that company: it has its own name, and the notice warns against confusion with any similarly named organisation instead.
 
@@ -562,8 +568,8 @@ What that means for editing the site:
 - Keep the two light-theme token blocks in `styles.css` in sync: one is for the system preference, the other for the manual toggle.
 - All internal links are relative, on every page including `404.html`, so the site works from disk and under any GitHub Pages subpath.
 - When adding a page, copy the legal notice, header, and footer from an existing page, update the `<title>`, meta description, Open Graph title/description, and `aria-current="page"`, and add the page to the navigation, the footer "Site" column, and the `404.html` links where appropriate.
-- The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1099px)` in `styles.css` and `window.innerWidth > 1099` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, because the row no longer fits at the old threshold. If navigation labels change, re-check the header at widths just above the breakpoint.
-- External links should stay clearly marked and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `discord.gg`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
+- The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1119px)` in `styles.css` and `window.innerWidth > 1119` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, and again from 1099px to 1119px when Socials became the ninth, because the row no longer fits at the old threshold. If navigation labels change, re-check the header at widths just above the breakpoint.
+- External links should stay clearly marked and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
