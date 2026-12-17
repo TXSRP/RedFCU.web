@@ -148,7 +148,7 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 `programs.html` describes eleven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. The other eight are marked **Listed soon available** or **Closed until further notice**: Verified Bot, Protected, Copyright Assistance, Open Source Help, Security Review, Recommended, Community Hosting, and Early Access. Those cards must not offer a form or submission route.
 
-Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (7)`); the five applicant confirmations are one requirement item, not the total count. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
+Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (6)`). The five applicant confirmations belong to the application form's separate Confirmations section and are not listed or counted as requirements. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
 
 When a program opens:
 
