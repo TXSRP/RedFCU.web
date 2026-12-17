@@ -68,6 +68,7 @@ RedFCU.web/
     │   ├── red-fcu-logo-192.png
     │   ├── red-fcu-logo-96.png
     │   ├── redfcu-verified-creator-badge.png
+    │   ├── redfcu-verified-project-badge.png
     │   ├── redfcu-verified-community-badge.png
     │   ├── favicon-32.png
     │   └── apple-touch-icon.png
@@ -91,7 +92,7 @@ RedFCU.web/
 - `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools plus the verification withdrawal message tool. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
-- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png` and `redfcu-verified-community-badge.png` are the two badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `COMMUNITY_BADGE_AVAILABLE` in `staff.js` is `true` because the community PNG is present. If that file is ever removed, set the constant back to `false` so the panel shows a note instead of requesting a missing file. The Verified Project badge artwork has not been supplied yet (`assets/img/redfcu-verified-project-badge.png` is expected), so `PROJECT_BADGE_AVAILABLE` is `false`; set it to `true` only after the owner places that PNG in the repository.
+- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png`, `redfcu-verified-project-badge.png`, and `redfcu-verified-community-badge.png` are the three 512px badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are `true` because those PNGs are present. If either file is ever removed, set its constant back to `false` so the panel shows a note instead of requesting a missing file.
 - The homepage hero orbit is CSS and inline SVG decoration around the real RedFCU emblem (`assets/img/red-fcu-logo.png`), which is placed on the orbit ring as an image. All other decoration is CSS.
 - Pages that use custom icons carry a hidden inline SVG sprite at the bottom of the file (symbols named `i-mental`, `i-food`, `i-home`, and so on). `emojis.html` carries its own sprite of 72 downloadable symbols named `e-…`. Custom icons are referenced with `<use href="#i-…">` and emojis with `<use href="#e-…">`. There are no emoji fonts and no icon fonts anywhere: every glyph is a drawn SVG so it renders identically on Windows, macOS, Linux, Android, and iOS.
 
@@ -145,13 +146,15 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 ### Programs
 
-`programs.html` describes seven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. Protected, Copyright Assistance, Community Hosting, and Recommended are marked **Listed soon available** or **Closed until further notice**, and those cards must not offer a form or submission route.
+`programs.html` describes eleven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. The other eight are marked **Listed soon available** or **Closed until further notice**: Verified Bot, Protected, Copyright Assistance, Open Source Help, Security Review, Recommended, Community Hosting, and Early Access. Those cards must not offer a form or submission route.
+
+Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
 
 When a program opens:
 
 1. Change its status pill and the page-level note.
 2. Replace the "not open yet" notice with the real process.
-3. Keep each card's own **Notice**. Those sentences limit what the program claims.
+3. Update its requirements from planned wording to the real process, and keep the card's own **Notice**. Those sentences limit what the program claims.
 4. Keep the "What these programs are not" block. It mirrors the site-wide banner and the `about.html#name` full notice, and all three should agree.
 
 ---
@@ -222,7 +225,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261216b`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261216d`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -472,7 +475,7 @@ On decline, the tool closes the review, builds a message (with an optional reaso
 
 On accept, the tool creates a verification ID and a message to send, and offers the official badge image for download. Creator IDs use `RFCU-VC-YYYY-XXXXXX` and `assets/img/redfcu-verified-creator-badge.png`; project IDs use `RFCU-VP-YYYY-XXXXXX` and `assets/img/redfcu-verified-project-badge.png`; community IDs use `RFCU-VCM-YYYY-XXXXXX` and `assets/img/redfcu-verified-community-badge.png`. The badge preview is itself a download link, and **Download badge PNG** saves the file with the verification ID in its name. In Chrome and Edge the click opens a save dialog and writes the PNG directly; other browsers use their normal download. A browser that cannot download an image will open it instead, so the panel also says to right-click or long-press and choose **Save image as…**. The tool does not generate or alter badges; every badge image is supplied by RedFCU. Staff send the message and the badge file to the applicant themselves. Nothing is sent or published automatically, and the site stores no application.
 
-The owner-supplied Verified Project badge artwork has not been added yet. `PROJECT_BADGE_AVAILABLE` in `staff.js` is therefore `false`: on accepting a Verified Project application the panel hides the badge preview and download link, shows a note pointing to `assets/img/redfcu-verified-project-badge.png`, and the accept message says the badge will be sent once its artwork is finalized. Once the owner supplies that PNG, commit it and set `PROJECT_BADGE_AVAILABLE` to `true`, and the normal badge download and attached-badge message are used.
+`PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are both `true` because the owner supplied all three badge PNGs. If either file is ever removed, set its constant to `false`: accepting that program then hides the badge preview and download link, shows a note naming the missing file, and the accept message says the badge will be sent separately once the artwork is available.
 
 The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, a Verified Creator ID in the right form when one is supplied, all five confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
 
@@ -531,7 +534,7 @@ The old code stops working as soon as the new hash is published. Whoever can upl
 9. **Renaming the identifiers** - the package, repository, and contact address still carry "CodePilot" (listed in section 2). Renaming any of them is a separate job with real consequences: a new package name breaks saved download links, and a repository rename breaks every GitHub URL on the site and needs the `404.html` path updated.
 10. **Legal caution about the name** - "Red Federal Code Union" contains "Federal", "Code", and "Union", and the short form "RedFCU" reads like a credit union. In several countries, using "federal", "bank", "credit union", or "union" in a business or product name is restricted, and the notices on this site are a disclaimer, not a legal clearance. If the project ever takes money, registers a company, or ships to a wide audience, have a local lawyer check the name before relying on it.
 11. **Public resource contacts** - the welcome screen was built from the supplied list reviewed on November 18, 2026. Phone numbers, hours, eligibility, and web addresses change. Re-check the official sites before moving that date forward, and do not mark the NCMH number `CONFIRMED` without the provider's own confirmation. `Find A Helpline` is intentionally `CONFIRMED`: it is a website that points visitors to the crisis line for their country, so it has no single number to verify and none should be added to it.
-12. **Program statuses** - Verified Creator is open at `creator-apply.html`, Verified Project is open at `project-apply.html`, and Verified Community is open at `community-apply.html`; all three forms send nothing and produce only a JSON file for staff. All other programs are planned, and `community-hosting.html` is closed until further notice. Keep those statuses and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`. The Verified Project badge PNG still needs to be supplied by the owner; until then the staff panel shows a note on accept instead of a badge download.
+12. **Program statuses** - Verified Creator is open at `creator-apply.html`, Verified Project is open at `project-apply.html`, and Verified Community is open at `community-apply.html`; all three forms send nothing and produce only a JSON file for staff. The other eight programs on `programs.html` are listed as planned or closed until further notice, and `community-hosting.html` and Early Access are closed until further notice. Every program card lists requirements; planned or closed cards mark them as planned. Keep those statuses, requirements, and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`. All three badge PNGs, including the Verified Project badge, are now supplied by the owner.
 
 ---
 

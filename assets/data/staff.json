@@ -1,6 +1,6 @@
 {
   "_help": {
-    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Verified Creator and Verified Community application review tools, the verification withdrawal tool, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
+    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Verified Creator, Verified Project, and Verified Community application review tools, the verification withdrawal tool, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
     "whatItIsNot": "This is not a login service. The site has no backend and does not contact Discord, so an entry here cannot prove who someone is. It is an allowlist that keeps the panel out of casual hands, nothing more. Never put anything confidential behind it: the panel only changes what one browser displays.",
     "fields": {
       "username": "Discord username, without the @. Matched case-insensitively. Required unless you only use userId.",
@@ -14,7 +14,7 @@
       "viewer": "Read only. Opens the panel and sees the published release, but every field is disabled.",
       "editor": "Can preview release changes in the browser, and download or copy the release.json they produce.",
       "maintainer": "Everything editor can do, plus replacing their own staff code.",
-      "admin": "Everything maintainer can do, plus replacing any staff code except the owner's, reviewing Verified Creator and Verified Community applications, and withdrawing a verification.",
+      "admin": "Everything maintainer can do, plus replacing any staff code except the owner's, reviewing Verified Creator, Verified Project, and Verified Community applications, and withdrawing a verification.",
       "owner": "Everything admin can do, plus hiring new accounts and replacing the owner's own code. Keep exactly one owner."
     },
     "howToHire": "Only an account with role owner can hire. Sign in as the owner, fill in the new person's details, press Hire staff account, then re-enter the owner username and staff code. A different account or a wrong code is refused. The generated code is shown once; only its hash belongs in this file. The panel also generates the introduction to send: it uses the username or an optional first/public name and optional pronouns, and always writes rank, age, and favorites as Not Disclosed. Never ask for a last or middle name, address, phone number, IP address, Social Security number, or driver's license or state ID number.",
@@ -48,7 +48,7 @@
     "howToWithdrawAVerification": [
       "A badge that has already been sent cannot be deleted or recalled. Withdrawal ends the permission to use it and makes the verification ID invalid.",
       "1. Sign in as an admin or owner and open \"Withdraw a verification\".",
-      "2. Enter the verification ID (RFCU-VC-... for a creator, RFCU-VCM-... for a community), choose the program, and add the recipient name and the project or community name.",
+      "2. Enter the verification ID (RFCU-VC-... for a creator, RFCU-VP-... for a project, RFCU-VCM-... for a community), choose the program, and add the recipient name and the project or community name.",
       "3. Optionally add a reason, press \"Generate withdrawal message\", and copy the message.",
       "4. Send it to the recipient yourself. The site stores no revocation list, so keep a private record of every withdrawal.",
       "5. The message tells the recipient to take the badge down. It does not remove copies that already exist."

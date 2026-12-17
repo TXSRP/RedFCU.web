@@ -3089,6 +3089,11 @@ body.staff-open {
   font-size: 0.84rem;
 }
 
+.program-state .program-status {
+  max-width: 100%;
+  white-space: normal;
+}
+
 .program-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3154,6 +3159,20 @@ body.staff-open {
   height: 14px;
   margin-top: 0.28rem;
   color: var(--ok-ink);
+}
+
+.requirements-list .icon {
+  color: var(--link);
+}
+
+.program-note {
+  margin: -0.55rem 0 0;
+  color: var(--faint);
+  font-size: 0.78rem;
+}
+
+.hosting-check + .program-note {
+  margin-top: 0.55rem;
 }
 
 .program-notice {

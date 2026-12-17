@@ -666,7 +666,7 @@
     '          <a class="review-badge-link" data-review-badge-image href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png" aria-label="Download the RedFCU Verified Creator badge as a PNG">',
     '            <img class="review-badge" data-review-badge-preview src="assets/img/redfcu-verified-creator-badge.png" alt="" width="512" height="512" decoding="async">',
     "          </a>",
-    '          <p class="form-hint">This is the Verified Creator badge supplied by RedFCU. The review tool does not generate or alter badges. Click the badge or press Download badge PNG to save it, then send the file with the message above. If your browser opens the image instead of saving it, right-click or long-press it and choose Save image as&hellip;</p>',
+    '          <p class="form-hint" data-review-badge-hint>This is the Verified Creator badge supplied by RedFCU. The review tool does not generate or alter badges. Click the badge or press Download badge PNG to save it, then send the file with the message above. If your browser opens the image instead of saving it, right-click or long-press it and choose Save image as&hellip;</p>',
     '          <div class="staff-actions">',
     '            <a class="btn btn-secondary" data-review-badge href="assets/img/redfcu-verified-creator-badge.png" download="redfcu-verified-creator-badge.png">Download badge PNG</a>',
     "          </div>",
@@ -968,6 +968,7 @@
       reviewCopyAccept: layer.querySelector("[data-review-copy-accept]"),
       reviewBadge: layer.querySelector("[data-review-badge]"),
       reviewBadgeImage: layer.querySelector("[data-review-badge-image]"),
+      reviewBadgeHint: layer.querySelector("[data-review-badge-hint]"),
       reviewBadgePreview: layer.querySelector("[data-review-badge-preview]"),
       reviewBadgeMissing: layer.querySelector("[data-review-badge-missing]"),
       reviewBadgeMsg: layer.querySelector("[data-review-badge-msg]"),
@@ -2178,6 +2179,26 @@
     community: "redfcu-verified-community-badge"
   };
 
+  var BADGE_LABELS = {
+    creator: "Verified Creator",
+    project: "Verified Project",
+    community: "Verified Community"
+  };
+
+  function setReviewBadgeText(kind) {
+    var label = BADGE_LABELS[badgeKey(kind)] || BADGE_LABELS.creator;
+
+    ui.reviewBadgeImage.setAttribute(
+      "aria-label",
+      "Download the RedFCU " + label + " badge as a PNG"
+    );
+
+    if (ui.reviewBadgeHint) {
+      ui.reviewBadgeHint.textContent =
+        "This is the " + label + " badge supplied by RedFCU. The review tool does not generate or alter badges. Click the badge or press Download badge PNG to save it, then send the file with the message above. If your browser opens the image instead of saving it, right-click or long-press it and choose Save image as\u2026";
+    }
+  }
+
   /*
    * Set to true because the owner-supplied community badge artwork is now at
    * BADGE_SOURCES.community. If that PNG is ever removed, set this back to false
@@ -2186,11 +2207,11 @@
   var COMMUNITY_BADGE_AVAILABLE = true;
 
   /*
-   * The owner-supplied project badge artwork has not been added yet. The review
-   * tool never generates badge artwork. Set this to true once the owner places
-   * assets/img/redfcu-verified-project-badge.png in the repository.
+   * Set to true because the owner-supplied project badge artwork is at
+   * BADGE_SOURCES.project. If that PNG is ever removed, set this back to false
+   * so the panel shows a note instead of requesting a missing file.
    */
-  var PROJECT_BADGE_AVAILABLE = false;
+  var PROJECT_BADGE_AVAILABLE = true;
 
   function badgeKey(kind) {
     if (kind === "community") {
@@ -2221,14 +2242,6 @@
   function badgeMissingNote(kind) {
     var key = badgeKey(kind);
     var label = key === "community" ? "Verified Community" : key === "project" ? "Verified Project" : "Verified Creator";
-
-    if (key === "project" && !PROJECT_BADGE_AVAILABLE) {
-      return (
-        "The owner-supplied Verified Project badge artwork has not been added yet. Add " +
-        BADGE_SOURCES.project +
-        " and set PROJECT_BADGE_AVAILABLE to true in staff.js, or attach the owner-supplied PNG yourself. The tool never generates badge artwork."
-      );
-    }
 
     return (
       "The " + label + " badge image could not be loaded. Check that " +
@@ -2636,6 +2649,7 @@
     ui.reviewBadgeImage.setAttribute("href", BADGE_SOURCES.creator);
     ui.reviewBadge.download = BADGE_PREFIXES.creator + ".png";
     ui.reviewBadgeImage.download = BADGE_PREFIXES.creator + ".png";
+    setReviewBadgeText("creator");
     ui.reviewBadge.hidden = false;
     ui.reviewBadgeImage.hidden = false;
     ui.reviewBadgePreview.hidden = false;
@@ -2659,6 +2673,7 @@
     var src = BADGE_SOURCES[key];
     var name = BADGE_PREFIXES[key] + ".png";
 
+    setReviewBadgeText(key);
     ui.reviewBadge.setAttribute("href", src);
     ui.reviewBadge.download = name;
     ui.reviewBadgeImage.setAttribute("href", src);
@@ -2950,7 +2965,7 @@
         );
       } else {
         projectLines.push(
-          "RedFCU will send the RedFCU Verified Project badge separately once its artwork is finalized. Do not create or display a badge until RedFCU sends one to you. Verification records the result of RedFCU's own review of project authenticity and who controls the project; it is not a legal certification, not a legal determination of ownership, not legal advice, and not platform-issued verification."
+          "RedFCU will send the RedFCU Verified Project badge separately once its artwork is available. Do not create or display a badge until RedFCU sends one to you. Verification records the result of RedFCU's own review of project authenticity and who controls the project; it is not a legal certification, not a legal determination of ownership, not legal advice, and not platform-issued verification."
         );
       }
 
