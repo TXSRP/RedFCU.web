@@ -86,7 +86,7 @@ RedFCU.web/
 
 - `assets/css/styles.css` - the single shared stylesheet: design tokens, dark/light themes, layout, components, the staff panel, responsive rules, and reduced-motion handling.
 - `assets/js/theme.js` - a small script loaded in the page head. It applies a saved light/dark choice before the page paints. If local storage is blocked, it quietly falls back to the system theme.
-- `assets/js/main.js` - the theme toggle, mobile navigation, footer year, and the "safe to enhance" class that reveals the header controls only when JavaScript is available.
+- `assets/js/main.js` - the theme toggle, mobile navigation, footer year, the floating `?` changelog and quick-links button, and the "safe to enhance" class that reveals the header controls only when JavaScript is available.
 - `assets/js/apply.js` - validates the Verified Creator application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
@@ -227,7 +227,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261216d`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217b`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -573,3 +573,4 @@ What that means for editing the site:
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
+- The floating `?` button at the bottom right is built by `main.js` on every page, including `index.html`. Its dated changelog entries and quick links are the `changelogEntries` and `quickLinks` arrays near the bottom of `main.js`; update them when site changes or release details change. The panel closes with Escape, its close button, or a click outside it.

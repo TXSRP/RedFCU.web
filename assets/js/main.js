@@ -169,6 +169,175 @@
     yearNodes[i].textContent = year;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Changelog and quick links button                                    */
+  /* ------------------------------------------------------------------ */
+
+  var changelogEntries = [
+    {
+      date: "2026-12-17",
+      label: "December 17, 2026",
+      text: "External links now open in a new tab."
+    },
+    {
+      date: "2026-12-17",
+      label: "December 17, 2026",
+      text: "Added the Socials page, navigation item, and footer links, and updated the main Discord invite."
+    },
+    {
+      date: "2026-12-16",
+      label: "December 16, 2026",
+      text: "Added the Verified Project application and badge, and cleaned up the program requirement lists and counts."
+    },
+    {
+      date: "2026-12-15",
+      label: "December 15, 2026",
+      text: "Updated the site to RedFCU release v4.5.0."
+    },
+    {
+      date: "2026-12-02",
+      label: "December 2, 2026",
+      text: "Rebranded the site to RedFCU and added programs, the staff panel, and the emoji library."
+    }
+  ];
+
+  var quickLinks = [
+    { href: "getting-started.html", label: "Getting Started" },
+    { href: "downloads.html", label: "Downloads" },
+    { href: "faq.html", label: "FAQ" },
+    { href: "troubleshooting.html", label: "Troubleshooting" },
+    { href: "socials.html", label: "Socials" },
+    { href: "community.html", label: "Community & Support" },
+    {
+      href: "https://github.com/TXSRP/CodePilot/releases",
+      label: "RedFCU release notes",
+      external: true
+    }
+  ];
+
+  function buildHelpWidget() {
+    if (document.querySelector("[data-help-widget]")) {
+      return;
+    }
+
+    var changelogHtml = changelogEntries
+      .map(function (entry) {
+        return (
+          '<li><time class="help-date" datetime="' +
+          entry.date +
+          '">' +
+          entry.label +
+          "</time><p>" +
+          entry.text +
+          "</p></li>"
+        );
+      })
+      .join("");
+
+    var linksHtml = quickLinks
+      .map(function (item) {
+        var external = item.external
+          ? ' target="_blank" rel="noopener"'
+          : "";
+        var marker = item.external
+          ? '<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span>'
+          : "";
+
+        return (
+          '<li><a href="' + item.href + '"' + external + ">" + item.label + marker + "</a></li>"
+        );
+      })
+      .join("");
+
+    var widget = document.createElement("div");
+    widget.className = "help-widget";
+    widget.setAttribute("data-help-widget", "");
+    widget.innerHTML =
+      '<section class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title" hidden>' +
+        '<div class="help-panel-head">' +
+          '<div>' +
+            '<p class="kicker">Site info</p>' +
+            '<h2 id="help-panel-title">What&#39;s new</h2>' +
+          "</div>" +
+          '<button class="help-close icon-btn" type="button" data-help-close aria-label="Close changelog and quick links">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+              '<path d="M5 5l14 14M19 5L5 19"></path>' +
+            "</svg>" +
+          "</button>" +
+        "</div>" +
+        '<p class="help-intro">Recent updates to the RedFCU website, plus quick links to the pages people ask for most.</p>' +
+        '<h3 class="help-subtitle">Changelog</h3>' +
+        '<ul class="help-changelog">' +
+          changelogHtml +
+        "</ul>" +
+        '<h3 class="help-subtitle">Quick links</h3>' +
+        '<ul class="help-links">' +
+          linksHtml +
+        "</ul>" +
+      "</section>" +
+      '<button class="help-fab" type="button" data-help-toggle aria-label="Open changelog and quick links" aria-expanded="false" aria-controls="help-panel" aria-haspopup="dialog" title="What&#39;s new and quick links">' +
+        '<span aria-hidden="true">?</span>' +
+      "</button>";
+
+    document.body.appendChild(widget);
+  }
+
+  buildHelpWidget();
+
+  var helpWidget = document.querySelector("[data-help-widget]");
+  var helpPanel = document.getElementById("help-panel");
+  var helpToggle = document.querySelector("[data-help-toggle]");
+  var helpClose = document.querySelector("[data-help-close]");
+
+  if (helpWidget && helpPanel && helpToggle && helpClose) {
+    var helpIsOpen = function () {
+      return !helpPanel.hidden;
+    };
+
+    var setHelp = function (open, restoreFocus) {
+      helpPanel.hidden = !open;
+      helpToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      helpToggle.setAttribute(
+        "aria-label",
+        open ? "Close changelog and quick links" : "Open changelog and quick links"
+      );
+
+      if (open) {
+        helpClose.focus();
+      } else if (restoreFocus) {
+        helpToggle.focus();
+      }
+    };
+
+    helpToggle.addEventListener("click", function () {
+      setHelp(!helpIsOpen(), false);
+    });
+
+    helpClose.addEventListener("click", function () {
+      setHelp(false, true);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && helpIsOpen()) {
+        setHelp(false, true);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!helpIsOpen() || helpWidget.contains(event.target)) {
+        return;
+      }
+
+      setHelp(false, false);
+    });
+
+    helpPanel.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        setHelp(false, false);
+      }
+    });
+  }
+
   /*
    * Styles that depend on JavaScript (collapsed mobile navigation, header
    * controls) are gated behind this class. If this file fails to load, the
