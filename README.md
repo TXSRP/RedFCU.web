@@ -227,7 +227,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217b`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217c`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -257,7 +257,7 @@ These are the destinations the site uses. They are all real, public pages, verif
 | Computer specs | `https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md` | `downloads.html`, `faq.html`, `troubleshooting.html` |
 | README | `https://github.com/TXSRP/CodePilot#readme` | `getting-started.html` |
 | Discord (main support server) | `https://discord.gg/Hj7wKR7rqj` | `getting-started.html`, `community.html`, `faq.html`, `troubleshooting.html`, `socials.html`, and the footer |
-| Yapin (second support server) | `https://yapin.gg/invite/CKgjRGCWEQ` | `socials.html` and the footer |
+| Yapin (second support server) | `https://yapin.gg/invite/RedFCU` | `socials.html` and the footer |
 | YouTube | `https://www.youtube.com/@Red-Federal-Code-Union` | `socials.html` and the footer |
 | X | `https://x.com/Red_FCU` | `socials.html` and the footer |
 | GitHub (RedFCU organization) | `https://github.com/TXSRP/Red-Federal-Code-Union` | `socials.html` and the footer |

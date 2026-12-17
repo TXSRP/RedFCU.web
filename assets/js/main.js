@@ -177,6 +177,11 @@
     {
       date: "2026-12-17",
       label: "December 17, 2026",
+      text: "Updated the Yapin invite to the custom RedFCU link."
+    },
+    {
+      date: "2026-12-17",
+      label: "December 17, 2026",
       text: "External links now open in a new tab."
     },
     {
