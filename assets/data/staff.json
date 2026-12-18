@@ -46,7 +46,7 @@
       "6. A long, unique code is the only kind worth using, because this file is public and the value can be attacked offline. Generated codes are six words plus four digits."
     ],
     "howToBlacklist": [
-      "Only an account with role admin or owner can manage the public blacklist. A listing restricts the listed user or company from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
+      "Only an account with role admin or owner can manage the public blacklist. A listing restricts the listed user or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
       "1. Sign in as an admin or owner and open \"Blacklisted users and companies\". The panel loads the published assets/data/blacklist.json automatically, or use \"Load blacklist.json from disk\" if the page is open from disk.",
       "2. Choose User or Company, pick the date listed, and enter only the public username or company name, plus a short factual reason.",
       "3. Press \"Add to list\". Entries appear in the working list and are kept in this browser only until you publish them.",

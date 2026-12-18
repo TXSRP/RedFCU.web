@@ -740,7 +740,7 @@
 
     '    <details class="staff-details" data-staff-blacklist>',
     "      <summary>Blacklisted users and companies</summary>",
-    "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, a reason, and the date it was listed. A listing limits the person or company from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
+    "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, a reason, and the date it was listed. A listing limits the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
     '      <div class="staff-grid">',
     '        <div class="staff-field">',
     '          <label for="staff-blacklist-type">Type</label>',
@@ -3398,8 +3398,8 @@
   var BLACKLIST_HELP =
     "This file is the public list of blacklisted users and companies shown on blacklist.html. " +
     "Each entry has type ('user' or 'company'), name (public username or company name), reason, " +
-    "and date (YYYY-MM-DD). A listing restricts the person or company from RedFCU support programs " +
-    "and RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and " +
+    "and date (YYYY-MM-DD). A listing restricts the person or company from every program " +
+    "RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and " +
     "company names belong here. Never add legal names, addresses, phone numbers, IP addresses, " +
     "identification numbers, or other private information. The staff panel (Left Alt + F2) writes " +
     "a copy of this file for you.";

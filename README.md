@@ -19,7 +19,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
 | `programs.html` | Programs | The RedFCU programs, marked "Listed soon available", "Open for applications", or "Closed until further notice". |
-| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed. Linked from the main navigation and the footer. |
+| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed. Linked from the main navigation and the footer. |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
@@ -233,7 +233,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217d`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261218a`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -512,7 +512,7 @@ The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX`, `RFCU-VP-YYYY-XXXXXX`, o
 
 `type` is `user` or `company`; `name` is the public username or company name (up to 80 characters); `reason` is up to 1000 characters; `date` is `YYYY-MM-DD`. Only public names and reasons belong in the file. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private or personal information.
 
-A listing restricts the listed user or company from RedFCU support programs and from RedFCU-owned Discord, Yapin, and other support servers only. It is an administrative decision, not a legal finding, and it does not by itself withdraw a verification badge.
+A listing restricts the listed user or company from every program RedFCU operates, including all current, planned, and future programs on `programs.html`, and from RedFCU-owned Discord, Yapin, and other support servers only. It is an administrative decision, not a legal finding, and it does not by itself withdraw a verification badge.
 
 Admins and owners manage the list in the staff panel under **Blacklisted users and companies**:
 

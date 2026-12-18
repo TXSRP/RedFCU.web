@@ -175,6 +175,11 @@
 
   var changelogEntries = [
     {
+      date: "2026-12-18",
+      label: "December 18, 2026",
+      text: "Clarified that the blacklist applies to every program RedFCU operates, including current, planned, and future programs, plus RedFCU-owned support servers."
+    },
+    {
       date: "2026-12-17",
       label: "December 17, 2026",
       text: "Added the Blacklisted Users & Companies page, navigation and footer links, and a staff-panel tool to manage the public list."
