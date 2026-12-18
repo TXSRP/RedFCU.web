@@ -5141,6 +5141,75 @@ body.staff-open {
 
 /* Staff panel blacklist tool ---------------------------------------------- */
 
+.staff-field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.staff-char-count {
+  flex: none;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+}
+
+.staff-field input:disabled,
+.staff-field select:disabled,
+.staff-field textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.staff-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--warn-border);
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.staff-blacklist-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin: 0.9rem 0 0.35rem;
+}
+
+.staff-blacklist-heading .staff-gen-label {
+  margin: 0;
+}
+
+.staff-blacklist-status {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.staff-blacklist-status.is-dirty {
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+
+.staff-blacklist-status.is-clean {
+  color: var(--ok-ink);
+}
+
 .staff-blacklist-list {
   display: grid;
   gap: 0.55rem;
@@ -5161,7 +5230,62 @@ body.staff-open {
 }
 
 .staff-blacklist-info {
+  flex: 1 1 auto;
   min-width: 0;
+}
+
+.staff-blacklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.staff-blacklist-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.staff-blacklist-tag-user {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.staff-blacklist-tag-company {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--link);
+}
+
+.staff-blacklist-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--link);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .staff-blacklist-name {
@@ -5173,7 +5297,7 @@ body.staff-open {
 }
 
 .staff-blacklist-meta {
-  margin: 0.15rem 0 0;
+  margin: 0;
   color: var(--faint);
   font-family: var(--font-mono);
   font-size: 0.68rem;

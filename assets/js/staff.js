@@ -85,6 +85,7 @@
   var blacklistEntries = [];
   var blacklistReady = false;
   var blacklistLoadStarted = false;
+  var blacklistLoadFailed = false;
   var blacklistGeneration = 0;
   var lastFocused = null;
   var altSide = "AltLeft";
@@ -739,7 +740,7 @@
     "    </details>",
 
     '    <details class="staff-details" data-staff-blacklist>',
-    "      <summary>Blacklisted users and companies</summary>",
+    '      <summary>Blacklisted users and companies <span class="staff-summary-badge" data-blacklist-summary hidden>Unpublished</span></summary>',
     "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, a reason, and the date it was listed. A listing limits the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
     '      <div class="staff-grid">',
     '        <div class="staff-field">',
@@ -755,11 +756,24 @@
     "        </div>",
     "      </div>",
     '      <div class="staff-field">',
-    '        <label for="staff-blacklist-name">Public username or company name</label>',
-    '        <input id="staff-blacklist-name" data-blacklist-name type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="username or company name">',
+    '        <div class="staff-field-head">',
+    '          <label for="staff-blacklist-name" data-blacklist-name-label>Public username</label>',
+    '          <span class="staff-char-count" data-blacklist-name-count>0 / 80</span>',
+    "        </div>",
+    '        <input id="staff-blacklist-name" data-blacklist-name type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="public username">',
     "      </div>",
     '      <div class="staff-field">',
-    '        <label for="staff-blacklist-reason">Reason</label>',
+    '        <label for="staff-blacklist-preset">Preset reason <span class="optional">Optional</span></label>',
+    '        <select id="staff-blacklist-preset" data-blacklist-preset>',
+    '          <option value="">Choose a preset to fill the reason</option>',
+    "        </select>",
+    '        <p class="staff-field-note">Picking a preset replaces the reason below with editable, public-safe wording. Change it as needed before adding the entry.</p>',
+    "      </div>",
+    '      <div class="staff-field">',
+    '        <div class="staff-field-head">',
+    '          <label for="staff-blacklist-reason">Reason</label>',
+    '          <span class="staff-char-count" data-blacklist-reason-count>0 / 1000</span>',
+    "        </div>",
     '        <textarea id="staff-blacklist-reason" data-blacklist-reason rows="3" maxlength="1000" placeholder="Short, factual reason shown on the public page"></textarea>',
     '        <p class="staff-field-note">Write a short, factual reason. Do not include private or personal information.</p>',
     "      </div>",
@@ -769,8 +783,11 @@
     '        <input type="file" accept="application/json,.json" data-blacklist-file hidden>',
     "      </div>",
     '      <p class="staff-msg" data-blacklist-msg role="status"></p>',
-    '      <p class="staff-gen-label">Working list (<span data-blacklist-count>0</span>)</p>',
-    '      <p class="staff-field-note" data-blacklist-empty>No entries yet.</p>',
+    '      <div class="staff-blacklist-heading">',
+    '        <p class="staff-gen-label">Working list (<span data-blacklist-count>0</span>)</p>',
+    '        <p class="staff-blacklist-status" data-blacklist-status>Waiting for the published list to load.</p>',
+    "      </div>",
+    '      <p class="staff-field-note" data-blacklist-empty>Load the published blacklist to see its entries, or add one above.</p>',
     '      <ul class="staff-blacklist-list" data-blacklist-list hidden></ul>',
     '      <div class="staff-actions">',
     '        <button class="btn btn-primary" type="button" data-blacklist-download>Download blacklist.json</button>',
@@ -989,11 +1006,17 @@
       blacklistType: layer.querySelector("[data-blacklist-type]"),
       blacklistDate: layer.querySelector("[data-blacklist-date]"),
       blacklistName: layer.querySelector("[data-blacklist-name]"),
+      blacklistNameLabel: layer.querySelector("[data-blacklist-name-label]"),
+      blacklistNameCount: layer.querySelector("[data-blacklist-name-count]"),
       blacklistReason: layer.querySelector("[data-blacklist-reason]"),
+      blacklistReasonCount: layer.querySelector("[data-blacklist-reason-count]"),
+      blacklistPreset: layer.querySelector("[data-blacklist-preset]"),
       blacklistAdd: layer.querySelector("[data-blacklist-add]"),
       blacklistPick: layer.querySelector("[data-blacklist-pick]"),
       blacklistFile: layer.querySelector("[data-blacklist-file]"),
       blacklistMsg: layer.querySelector("[data-blacklist-msg]"),
+      blacklistSummary: layer.querySelector("[data-blacklist-summary]"),
+      blacklistStatus: layer.querySelector("[data-blacklist-status]"),
       blacklistCount: layer.querySelector("[data-blacklist-count]"),
       blacklistEmpty: layer.querySelector("[data-blacklist-empty]"),
       blacklistList: layer.querySelector("[data-blacklist-list]"),
@@ -3395,12 +3418,84 @@
 
   var BLACKLIST_TYPES = { user: "User", company: "Company" };
 
+  var BLACKLIST_PRESETS = {
+    user: [
+      {
+        label: "Scam or fraud",
+        reason: "Scam or fraudulent activity involving RedFCU community members or services."
+      },
+      {
+        label: "Harassment or threats",
+        reason: "Harassment, threats, or targeted abuse toward RedFCU community members or staff."
+      },
+      {
+        label: "Ban evasion",
+        reason: "Evading a RedFCU blacklist or server ban with another account."
+      },
+      {
+        label: "Malicious links or files",
+        reason: "Sharing malicious links, files, or software in RedFCU programs or support servers."
+      },
+      {
+        label: "Impersonation",
+        reason: "Impersonating RedFCU staff, verified creators, or other community members."
+      },
+      {
+        label: "Sharing private information",
+        reason: "Sharing another person's private or personal information without permission."
+      },
+      {
+        label: "Repeated rule violations",
+        reason: "Repeated violations of RedFCU program or server rules after warnings."
+      },
+      {
+        label: "Spam or disruptive behavior",
+        reason: "Repeated spam, advertising, or disruptive behavior in RedFCU programs or support servers."
+      }
+    ],
+    company: [
+      {
+        label: "Scam or fraudulent service",
+        reason: "Operating or promoting a scam or fraudulent service to RedFCU community members."
+      },
+      {
+        label: "Malicious or modified software",
+        reason: "Distributing malicious, unsafe, or modified software through RedFCU programs or servers."
+      },
+      {
+        label: "Impersonation",
+        reason: "Impersonating RedFCU, its staff, or an affiliated program or partner."
+      },
+      {
+        label: "Deceptive practices",
+        reason: "Repeated deceptive or misleading practices involving RedFCU programs or community members."
+      },
+      {
+        label: "Unauthorized use of RedFCU assets",
+        reason: "Using RedFCU names, badges, or assets without permission or outside program rules."
+      },
+      {
+        label: "Failure to honor services or refunds",
+        reason: "Repeated failure to honor paid services, deliveries, or refunds after community reports."
+      },
+      {
+        label: "Repeated policy violations",
+        reason: "Repeated violations of RedFCU program or partnership rules after warnings."
+      },
+      {
+        label: "Spam or unsolicited promotion",
+        reason: "Repeated spam or unsolicited promotion in RedFCU programs or support servers."
+      }
+    ]
+  };
+
   var BLACKLIST_HELP =
     "This file is the public list of blacklisted users and companies shown on blacklist.html. " +
     "Each entry has type ('user' or 'company'), name (public username or company name), reason, " +
     "and date (YYYY-MM-DD). A listing restricts the person or company from every program " +
     "RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and " +
-    "company names belong here. Never add legal names, addresses, phone numbers, IP addresses, " +
+    "company names belong here, along with a short factual reason. Staff can choose a preset reason in the panel and " +
+    "edit it before adding an entry. Never add legal names, addresses, phone numbers, IP addresses, " +
     "identification numbers, or other private information. The staff panel (Left Alt + F2) writes " +
     "a copy of this file for you.";
 
@@ -3487,6 +3582,207 @@
     });
   }
 
+  function blacklistKey(entry) {
+    return entry.type + "|" + entry.name.toLowerCase();
+  }
+
+  function blacklistSignature(entry) {
+    return blacklistKey(entry) + "|" + entry.reason + "|" + entry.date;
+  }
+
+  function publishedEntryFor(entry) {
+    var key = blacklistKey(entry);
+
+    for (var i = 0; i < publishedBlacklist.length; i += 1) {
+      if (blacklistKey(publishedBlacklist[i]) === key) {
+        return publishedBlacklist[i];
+      }
+    }
+
+    return null;
+  }
+
+  function publishedHasSignature(entry) {
+    var signature = blacklistSignature(entry);
+
+    for (var i = 0; i < publishedBlacklist.length; i += 1) {
+      if (blacklistSignature(publishedBlacklist[i]) === signature) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function workingHasSignature(entry) {
+    var signature = blacklistSignature(entry);
+
+    for (var i = 0; i < blacklistEntries.length; i += 1) {
+      if (blacklistSignature(blacklistEntries[i]) === signature) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  function blacklistChangeCounts() {
+    var added = 0;
+    var removed = 0;
+
+    for (var i = 0; i < blacklistEntries.length; i += 1) {
+      if (!publishedHasSignature(blacklistEntries[i])) {
+        added += 1;
+      }
+    }
+
+    for (var j = 0; j < publishedBlacklist.length; j += 1) {
+      if (!workingHasSignature(publishedBlacklist[j])) {
+        removed += 1;
+      }
+    }
+
+    return {
+      added: added,
+      removed: removed,
+      total: added + removed,
+      changed: added + removed > 0
+    };
+  }
+
+  function blacklistPresets(type) {
+    return BLACKLIST_PRESETS[type === "company" ? "company" : "user"];
+  }
+
+  function updateBlacklistCounters() {
+    if (ui.blacklistNameCount) {
+      ui.blacklistNameCount.textContent = String(ui.blacklistName.value.length) + " / 80";
+    }
+
+    if (ui.blacklistReasonCount) {
+      ui.blacklistReasonCount.textContent = String(ui.blacklistReason.value.length) + " / 1000";
+    }
+  }
+
+  function updateBlacklistFieldLabels() {
+    if (!ui.blacklistType) {
+      return;
+    }
+
+    var company = ui.blacklistType.value === "company";
+
+    if (ui.blacklistNameLabel) {
+      ui.blacklistNameLabel.textContent = company ? "Company name" : "Public username";
+    }
+
+    if (ui.blacklistName) {
+      ui.blacklistName.placeholder = company ? "public company name" : "public username";
+    }
+  }
+
+  function renderBlacklistPresets(type) {
+    if (!ui.blacklistPreset) {
+      return;
+    }
+
+    var select = ui.blacklistPreset;
+    var current = select.value;
+    var presets = blacklistPresets(type);
+
+    while (select.options.length > 1) {
+      select.remove(1);
+    }
+
+    for (var i = 0; i < presets.length; i += 1) {
+      var option = document.createElement("option");
+      option.value = presets[i].reason;
+      option.textContent = presets[i].label;
+      select.appendChild(option);
+    }
+
+    var keep = false;
+
+    for (var j = 0; j < select.options.length; j += 1) {
+      if (select.options[j].value === current) {
+        keep = true;
+        break;
+      }
+    }
+
+    select.value = keep ? current : "";
+  }
+
+  function handleBlacklistPreset() {
+    if (!ui.blacklistPreset) {
+      return;
+    }
+
+    var text = ui.blacklistPreset.value;
+
+    if (!text) {
+      return;
+    }
+
+    ui.blacklistReason.value = text;
+    updateBlacklistCounters();
+    ui.blacklistReason.focus();
+
+    if (ui.blacklistReason.setSelectionRange) {
+      ui.blacklistReason.setSelectionRange(text.length, text.length);
+    }
+  }
+
+  function updateBlacklistStatus() {
+    if (!ui.blacklistStatus) {
+      return;
+    }
+
+    var counts = blacklistChangeCounts();
+    var status = ui.blacklistStatus;
+
+    status.classList.remove("is-dirty", "is-clean");
+
+    if (ui.blacklistSummary) {
+      ui.blacklistSummary.hidden = !(blacklistReady && counts.changed);
+    }
+
+    if (!blacklistReady) {
+      status.textContent = blacklistLoadFailed
+        ? "Published list could not be loaded. Use Load blacklist.json from disk."
+        : "Waiting for the published list to load.";
+
+      if (ui.blacklistEmpty) {
+        ui.blacklistEmpty.textContent = blacklistLoadFailed
+          ? "Load the published blacklist from disk to see its entries, or try reloading the page."
+          : "Load the published blacklist to see its entries, or add one after loading.";
+      }
+
+      return;
+    }
+
+    if (ui.blacklistEmpty) {
+      ui.blacklistEmpty.textContent =
+        "No entries in the working list yet. Add a user or company above.";
+    }
+
+    if (!counts.changed) {
+      status.textContent = "Matches the published list.";
+      status.classList.add("is-clean");
+      return;
+    }
+
+    status.textContent =
+      counts.total +
+      " unpublished " +
+      (counts.total === 1 ? "change" : "changes") +
+      " (" +
+      counts.added +
+      " added, " +
+      counts.removed +
+      " removed). Download blacklist.json to publish.";
+    status.classList.add("is-dirty");
+  }
+
   function blacklistPayload() {
     return { entries: sortBlacklist(blacklistEntries) };
   }
@@ -3533,7 +3829,8 @@
       ui.blacklistType,
       ui.blacklistDate,
       ui.blacklistName,
-      ui.blacklistReason
+      ui.blacklistReason,
+      ui.blacklistPreset
     ].forEach(function (field) {
       field.disabled = !enabled;
     });
@@ -3541,7 +3838,8 @@
     ui.blacklistAdd.disabled = !enabled;
     ui.blacklistDownload.disabled = !enabled;
     ui.blacklistCopy.disabled = !enabled;
-    ui.blacklistReset.disabled = !enabled;
+    ui.blacklistReset.disabled = !enabled || !blacklistChangeCounts().changed;
+    updateBlacklistStatus();
   }
 
   function renderBlacklistList() {
@@ -3564,21 +3862,39 @@
       var info = document.createElement("div");
       info.className = "staff-blacklist-info";
 
+      var head = document.createElement("div");
+      head.className = "staff-blacklist-head";
+
+      var tag = document.createElement("span");
+      tag.className = "staff-blacklist-tag staff-blacklist-tag-" + entry.type;
+      tag.textContent = BLACKLIST_TYPES[entry.type];
+
+      var meta = document.createElement("span");
+      meta.className = "staff-blacklist-meta";
+      meta.textContent = "Listed " + formatDate(entry.date);
+
+      head.appendChild(tag);
+      head.appendChild(meta);
+
+      var published = publishedEntryFor(entry);
+
+      if (!published || blacklistSignature(published) !== blacklistSignature(entry)) {
+        var flag = document.createElement("span");
+        flag.className = "staff-blacklist-flag";
+        flag.textContent = published ? "Edited" : "New";
+        head.appendChild(flag);
+      }
+
       var name = document.createElement("p");
       name.className = "staff-blacklist-name";
       name.textContent = entry.name;
-
-      var meta = document.createElement("p");
-      meta.className = "staff-blacklist-meta";
-      meta.textContent =
-        BLACKLIST_TYPES[entry.type] + " - listed " + formatDate(entry.date);
 
       var reason = document.createElement("p");
       reason.className = "staff-blacklist-reason";
       reason.textContent = entry.reason;
 
+      info.appendChild(head);
       info.appendChild(name);
-      info.appendChild(meta);
       info.appendChild(reason);
 
       var remove = document.createElement("button");
@@ -3600,8 +3916,11 @@
   function loadBlacklist() {
     var gen = blacklistGeneration;
 
+    blacklistLoadFailed = false;
+
     if (typeof window.fetch !== "function") {
       blacklistReady = false;
+      blacklistLoadFailed = true;
       setMessage(
         ui.blacklistMsg,
         "This browser cannot load assets/data/blacklist.json. Use Load blacklist.json from disk instead."
@@ -3631,6 +3950,7 @@
           ? sanitiseBlacklist({ entries: saved })
           : cloneBlacklist(publishedBlacklist);
         blacklistReady = true;
+        blacklistLoadFailed = false;
         persistBlacklistDraft();
 
         var restored = Boolean(readJSON(STORAGE_BLACKLIST_DRAFT));
@@ -3651,9 +3971,10 @@
         }
 
         blacklistReady = false;
+        blacklistLoadFailed = true;
         setMessage(
           ui.blacklistMsg,
-          "The published blacklist.json could not be loaded. If you opened this page from disk, use “Load blacklist.json from disk”. Adding entries is disabled until the list is loaded so existing entries are not overwritten."
+          "The published blacklist.json could not be loaded. If you opened this page from disk, use \"Load blacklist.json from disk\". Adding entries is disabled until the list is loaded so existing entries are not overwritten."
         );
         renderBlacklistList();
       });
@@ -3663,6 +3984,10 @@
     if (!ui.blacklistDate) {
       return;
     }
+
+    updateBlacklistFieldLabels();
+    renderBlacklistPresets(ui.blacklistType.value);
+    updateBlacklistCounters();
 
     var account = signedInAccount();
 
@@ -3689,6 +4014,7 @@
     publishedBlacklist = [];
     blacklistEntries = [];
     blacklistReady = false;
+    blacklistLoadFailed = false;
     blacklistLoadStarted = false;
 
     if (!ui.blacklistList) {
@@ -3702,6 +4028,8 @@
     ui.blacklistJSON.textContent = "";
     ui.blacklistName.value = "";
     ui.blacklistReason.value = "";
+    ui.blacklistPreset.value = "";
+    updateBlacklistCounters();
     setMessage(ui.blacklistMsg, "");
     syncBlacklistControls();
   }
@@ -3799,6 +4127,8 @@
     persistBlacklistDraft();
     ui.blacklistName.value = "";
     ui.blacklistReason.value = "";
+    ui.blacklistPreset.value = "";
+    updateBlacklistCounters();
     setMessage(
       ui.blacklistMsg,
       "Added " + name + " to the working list. Download blacklist.json to publish it.",
@@ -3931,6 +4261,7 @@
         publishedBlacklist = sanitiseBlacklist(parsed);
         blacklistEntries = cloneBlacklist(publishedBlacklist);
         blacklistReady = true;
+        blacklistLoadFailed = false;
         removeKey(STORAGE_BLACKLIST_DRAFT);
 
         var skipped = parsed.entries.length - publishedBlacklist.length;
@@ -4111,6 +4442,14 @@
 
     ui.withdrawKind.addEventListener("change", clearWithdrawResult);
 
+    ui.blacklistType.addEventListener("change", function () {
+      updateBlacklistFieldLabels();
+      renderBlacklistPresets(ui.blacklistType.value);
+    });
+
+    ui.blacklistPreset.addEventListener("change", handleBlacklistPreset);
+    ui.blacklistName.addEventListener("input", updateBlacklistCounters);
+    ui.blacklistReason.addEventListener("input", updateBlacklistCounters);
     ui.blacklistAdd.addEventListener("click", handleBlacklistAdd);
     ui.blacklistPick.addEventListener("click", function () {
       ui.blacklistFile.click();

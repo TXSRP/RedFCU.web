@@ -48,9 +48,9 @@
     "howToBlacklist": [
       "Only an account with role admin or owner can manage the public blacklist. A listing restricts the listed user or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
       "1. Sign in as an admin or owner and open \"Blacklisted users and companies\". The panel loads the published assets/data/blacklist.json automatically, or use \"Load blacklist.json from disk\" if the page is open from disk.",
-      "2. Choose User or Company, pick the date listed, and enter only the public username or company name, plus a short factual reason.",
-      "3. Press \"Add to list\". Entries appear in the working list and are kept in this browser only until you publish them.",
-      "4. Press \"Download blacklist.json\", replace assets/data/blacklist.json in the repository with the downloaded file, and commit it. \"Copy JSON\" copies the same list without the _help text.",
+      "2. Choose User or Company, pick the date listed, and enter only the public username or company name. Pick a preset reason if it fits, edit the wording as needed, and add any details needed for a short factual reason.",
+      "3. Press \"Add to list\". The working list marks new entries and shows whether it matches the published file or has unpublished changes. Unpublished changes are kept in this browser only until you publish them.",
+      "4. Press \"Download blacklist.json\", replace assets/data/blacklist.json in the repository with the downloaded file, and commit it. \"Copy JSON\" copies the same list without the _help text. \"Reset to published list\" stays disabled until there are unpublished changes.",
       "5. To remove an entry, press Remove beside it and download the updated file. \"Reset to published list\" discards unpublished changes in this browser.",
       "6. The public page blacklist.html reads assets/data/blacklist.json and shows only the type, public name, reason, and date listed."
     ],

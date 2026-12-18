@@ -95,7 +95,7 @@ RedFCU.web/
 - `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, SVG and PNG downloads, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
 - `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
@@ -517,10 +517,11 @@ A listing restricts the listed user or company from every program RedFCU operate
 Admins and owners manage the list in the staff panel under **Blacklisted users and companies**:
 
 1. Sign in as an admin or owner and open the section. Over HTTP the panel loads the published `blacklist.json` automatically. From disk, use **Load blacklist.json from disk** first; adding entries stays disabled until the published list is loaded so existing entries are not overwritten.
-2. Choose User or Company, pick the date listed, enter the public name and a short factual reason, and press **Add to list**. Duplicate type and name pairs are refused.
-3. Remove an entry with the **Remove** button beside it. **Reset to published list** discards unpublished changes. Unpublished changes are kept in this browser (`redfcu-blacklist-draft`) until downloaded or signed out.
+2. Choose User or Company (the name label and placeholder switch with the type), pick the date listed, and enter the public name. Pick a preset reason under **Preset reason** or write your own; choosing a preset fills the reason field with editable, public-safe wording. Live counters show the 80-character name and 1000-character reason limits. Duplicate type and name pairs are refused.
+3. Press **Add to list**. The working list tags each entry with its type, marks new entries, and shows whether the draft matches the published file or has unpublished changes. **Reset to published list** stays disabled until there are unpublished changes. Unpublished changes are kept in this browser (`redfcu-blacklist-draft`) until downloaded or signed out.
 4. Press **Download blacklist.json** and replace `assets/data/blacklist.json` in the repository with the downloaded file, then commit it. **Copy JSON** copies the same entries without the `_help` text.
-5. The public page shows the updated list after GitHub Pages republishes.
+5. Remove an entry with the **Remove** button beside it, or use **Reset to published list** to discard every unpublished change.
+6. The public page shows the updated list after GitHub Pages republishes.
 
 ### How a code is stored
 

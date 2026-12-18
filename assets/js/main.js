@@ -177,6 +177,11 @@
     {
       date: "2026-12-18",
       label: "December 18, 2026",
+      text: "Added preset reasons, live character counters, and clearer unpublished-change status to the staff blacklist tool."
+    },
+    {
+      date: "2026-12-18",
+      label: "December 18, 2026",
       text: "Clarified that the blacklist applies to every program RedFCU operates, including current, planned, and future programs, plus RedFCU-owned support servers."
     },
     {
