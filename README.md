@@ -19,6 +19,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
 | `programs.html` | Programs | The RedFCU programs, marked "Listed soon available", "Open for applications", or "Closed until further notice". |
+| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed. Linked from the main navigation and the footer. |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
@@ -48,6 +49,7 @@ RedFCU.web/
 ├── community.html
 ├── socials.html
 ├── programs.html
+├── blacklist.html
 ├── creator-apply.html
 ├── project-apply.html
 ├── community-apply.html
@@ -64,7 +66,8 @@ RedFCU.web/
     │   └── styles.css
     ├── data/
     │   ├── release.json
-    │   └── staff.json
+    │   ├── staff.json
+    │   └── blacklist.json
     ├── img/
     │   ├── red-fcu-logo.png
     │   ├── red-fcu-logo-192.png
@@ -81,6 +84,7 @@ RedFCU.web/
         ├── project-apply.js
         ├── community-apply.js
         ├── emojis.js
+        ├── blacklist.js
         └── staff.js
 ```
 
@@ -91,14 +95,16 @@ RedFCU.web/
 - `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, SVG and PNG downloads, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools plus the verification withdrawal message tool. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager. Nothing is sent anywhere.
+- `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
+- `assets/data/blacklist.json` - the public blacklist entries shown on `blacklist.html`. Each entry has `type` (`user` or `company`), `name` (public username or company name), `reason`, and `date` (`YYYY-MM-DD`). Only public names and reasons belong here, never private or personal information.
 - `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png`, `redfcu-verified-project-badge.png`, and `redfcu-verified-community-badge.png` are the three 512px badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are `true` because those PNGs are present. If either file is ever removed, set its constant back to `false` so the panel shows a note instead of requesting a missing file.
 - The homepage hero orbit is CSS and inline SVG decoration around the real RedFCU emblem (`assets/img/red-fcu-logo.png`), which is placed on the orbit ring as an image. All other decoration is CSS.
 - Pages that use custom icons carry a hidden inline SVG sprite at the bottom of the file (symbols named `i-mental`, `i-food`, `i-home`, and so on). `emojis.html` carries its own sprite of 72 downloadable symbols named `e-…`. Custom icons are referenced with `<use href="#i-…">` and emojis with `<use href="#e-…">`. There are no emoji fonts and no icon fonts anywhere: every glyph is a drawn SVG so it renders identically on Windows, macOS, Linux, Android, and iOS.
 
-Every page uses the same legal notice, header, navigation, and footer. Navigation labels are: Home, Getting Started, Downloads, FAQ, Troubleshooting, Community & Support, Socials, Programs, About. The desktop navigation collapses into the menu button below 1120px.
+Every page uses the same legal notice, header, navigation, and footer. Navigation labels are: Home, Getting Started, Downloads, FAQ, Troubleshooting, Community & Support, Socials, Programs, Blacklist, About. The desktop navigation collapses into the menu button below 1120px.
 
 ### The name and the notices
 
@@ -143,7 +149,7 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 - Each card is `<article class="emoji-card" data-emoji="name">`, and its artwork is `<use href="#e-name">`. The matching `<symbol id="e-name">` at the bottom of the page is the single source of truth: the card, the SVG download, and the PNG render all come from that one symbol. When adding an emoji, add the symbol, add the card, and keep the two names identical.
 - `assets/js/emojis.js` serializes the symbol into a standalone SVG, replaces any `currentColor` with the brand blue `#78a1ff` so the download keeps the same two-tone line style, and rasterizes it to a 256 × 256 PNG with a transparent background. SVG and PNG files are named `redfcu-emoji-name.svg` and `redfcu-emoji-name.png`.
 - The two "Download all" buttons build store-only ZIP archives in the browser, named `redfcu-emojis-svg.zip` and `redfcu-emojis-png.zip`. There is no server, no library, and no network request; the ZIP writer and CRC32 are implemented in `emojis.js`.
-- The page is linked from the footer of every standard page and from a resource block on `community.html`. It is not in the main navigation: a ninth navigation item overflows the header at 1100px.
+- The page is linked from the footer of every standard page and from a resource block on `community.html`. It is not in the main navigation: the desktop row already carries ten items and fits at 1120px only because the navigation links use tighter horizontal padding.
 - The download permission is stated on the page: free for Discord, videos, streams, and community projects; no resale, no redistribution as a competing pack, and no use that implies RedFCU endorsement. Keep that wording consistent with the RFCUFUL and the licensing page.
 
 ### Programs
@@ -174,7 +180,7 @@ Notes:
 - The theme toggle starts from your operating system's light/dark setting. Your manual choice is remembered in the browser.
 - Narrow the browser window (or use the browser's responsive view) to check the mobile navigation.
 - **`404.html` previews from disk like any other page.** Every link on it is relative, so it renders when opened straight from the folder. A small script in its `<head>` supplies the site root only when GitHub Pages answers for a missing address deeper than one folder (for example `…/RedFCU.web/old/page`), where relative links would otherwise resolve inside the missing path.
-- **The release numbers still work from disk, but the staff list does not load.** Browsers block `fetch` for files opened with `file://`, so `release.json` and `staff.json` cannot be read. The pages then keep the fallback numbers written into the HTML, which match `release.json` at the time of writing. The staff panel offers a **Load staff.json from disk** button for exactly this case. Everything works normally when the site is served over HTTP, as GitHub Pages does.
+- **The release numbers still work from disk, but the staff list does not load.** Browsers block `fetch` for files opened with `file://`, so `release.json` and `staff.json` cannot be read. The pages then keep the fallback numbers written into the HTML, which match `release.json` at the time of writing. The staff panel offers a **Load staff.json from disk** button for exactly this case. The Blacklist page cannot read `blacklist.json` from disk either and shows an explanation instead of the list; the staff panel's blacklist tool offers **Load blacklist.json from disk** for that case. Everything works normally when the site is served over HTTP, as GitHub Pages does.
 
 ---
 
@@ -227,7 +233,7 @@ This step is intentionally left to you. The site has not been published, and no 
 
 If a page looks wrong after an update, check that `assets/css/styles.css` and `assets/js/` are still at the same paths and that HTML files are still at the repository root.
 
-HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217c`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
+HTML files link to `assets/css/styles.css` and `assets/js/*.js` with a `?v=YYYYMMDD` query string (append a letter, such as `20261217d`, for a later change on the same day). Bump that value in every page when the stylesheet or a script changes, so browsers fetch the new file instead of reusing a cached copy. GitHub Pages also caches HTML for about ten minutes; a hard refresh (`Ctrl+F5`) picks up the new page immediately.
 
 ---
 
@@ -362,17 +368,17 @@ The generated code is six random words plus four digits, for example `sample-wor
 
 Ranks, weakest first. Each one adds exactly one power:
 
-| Rank | Preview release changes | Review applications | Withdraw verifications | Replace own code | Replace other codes | Hire |
-| --- | --- | --- | --- | --- | --- | --- |
-| `viewer` | no - read only | no | no | no | no | no |
-| `editor` | yes | no | no | no | no | no |
-| `maintainer` | yes | no | no | yes | no | no |
-| `admin` | yes | yes | yes | yes | yes, except the owner's | no |
-| `owner` | yes | yes | yes | yes | yes | yes |
+| Rank | Preview release changes | Review applications | Withdraw verifications | Manage blacklist | Replace own code | Replace other codes | Hire |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `viewer` | no - read only | no | no | no | no | no | no |
+| `editor` | yes | no | no | no | no | no | no |
+| `maintainer` | yes | no | no | no | yes | no | no |
+| `admin` | yes | yes | yes | yes | yes | yes, except the owner's | no |
+| `owner` | yes | yes | yes | yes | yes | yes | yes |
 
 An unknown or missing `role` is treated as `viewer`, so a typo never grants more than intended. Keep exactly one owner.
 
-The panel enforces the rank when someone signs in: a `viewer` sees the release numbers with every field disabled, an `editor` gets no **Replace a staff code** section, and the **New staff account** section only appears for the owner. The check runs in the browser against the public file, so it is a speed bump for casual use, not real access control. Someone who copies the site and edits their own copy can change the file; they still cannot change yours.
+The panel enforces the rank when someone signs in: a `viewer` sees the release numbers with every field disabled, an `editor` gets no **Replace a staff code** section, the **Blacklisted users and companies** section only appears for admin and owner, and the **New staff account** section only appears for the owner. The check runs in the browser against the public file, so it is a speed bump for casual use, not real access control. Someone who copies the site and edits their own copy can change the file; they still cannot change yours.
 
 **Before publishing the site, check the account list.** A name-only account (an empty `codeHash`) can be used by anyone who reads the file. The current list holds the owner account with a PBKDF2 code.
 
@@ -491,6 +497,31 @@ A badge image that has already been sent cannot be deleted or recalled. The staf
 
 The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX`, `RFCU-VP-YYYY-XXXXXX`, or `RFCU-VCM-YYYY-XXXXXX`. It cannot confirm that an ID was ever issued, because the site has no database, and it does not check that the ID prefix matches the program selected. Withdrawal is a permission change and a record-keeping action, not a technical deletion.
 
+### Managing the blacklist
+
+`blacklist.html` reads `assets/data/blacklist.json` and shows the public list. At launch the list is empty and the page shows a clear empty state. Each entry is one object:
+
+```json
+{
+  "type": "user",
+  "name": "public-username",
+  "reason": "Short factual reason shown on the public page.",
+  "date": "2026-12-17"
+}
+```
+
+`type` is `user` or `company`; `name` is the public username or company name (up to 80 characters); `reason` is up to 1000 characters; `date` is `YYYY-MM-DD`. Only public names and reasons belong in the file. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private or personal information.
+
+A listing restricts the listed user or company from RedFCU support programs and from RedFCU-owned Discord, Yapin, and other support servers only. It is an administrative decision, not a legal finding, and it does not by itself withdraw a verification badge.
+
+Admins and owners manage the list in the staff panel under **Blacklisted users and companies**:
+
+1. Sign in as an admin or owner and open the section. Over HTTP the panel loads the published `blacklist.json` automatically. From disk, use **Load blacklist.json from disk** first; adding entries stays disabled until the published list is loaded so existing entries are not overwritten.
+2. Choose User or Company, pick the date listed, enter the public name and a short factual reason, and press **Add to list**. Duplicate type and name pairs are refused.
+3. Remove an entry with the **Remove** button beside it. **Reset to published list** discards unpublished changes. Unpublished changes are kept in this browser (`redfcu-blacklist-draft`) until downloaded or signed out.
+4. Press **Download blacklist.json** and replace `assets/data/blacklist.json` in the repository with the downloaded file, then commit it. **Copy JSON** copies the same entries without the `_help` text.
+5. The public page shows the updated list after GitHub Pages republishes.
+
 ### How a code is stored
 
 An account's `codeHash` now holds one self-describing string:
@@ -568,7 +599,7 @@ What that means for editing the site:
 - Keep the two light-theme token blocks in `styles.css` in sync: one is for the system preference, the other for the manual toggle.
 - All internal links are relative, on every page including `404.html`, so the site works from disk and under any GitHub Pages subpath.
 - When adding a page, copy the legal notice, header, and footer from an existing page, update the `<title>`, meta description, Open Graph title/description, and `aria-current="page"`, and add the page to the navigation, the footer "Site" column, and the `404.html` links where appropriate.
-- The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1119px)` in `styles.css` and `window.innerWidth > 1119` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, and again from 1099px to 1119px when Socials became the ninth, because the row no longer fits at the old threshold. If navigation labels change, re-check the header at widths just above the breakpoint.
+- The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1119px)` in `styles.css` and `window.innerWidth > 1119` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, and again from 1099px to 1119px when Socials became the ninth. When Blacklist became the tenth item, the desktop header gaps and navigation link padding were tightened so all ten fit at 1120px without overflowing. If navigation labels change, re-check the header at widths just above the breakpoint.
 - External links should stay clearly marked, open in a new tab with `target="_blank"` and `rel="noopener"`, and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.

@@ -177,6 +177,11 @@
     {
       date: "2026-12-17",
       label: "December 17, 2026",
+      text: "Added the Blacklisted Users & Companies page, navigation and footer links, and a staff-panel tool to manage the public list."
+    },
+    {
+      date: "2026-12-17",
+      label: "December 17, 2026",
       text: "Updated the Yapin invite to the custom RedFCU link."
     },
     {

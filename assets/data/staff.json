@@ -1,6 +1,6 @@
 {
   "_help": {
-    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Verified Creator, Verified Project, and Verified Community application review tools, the verification withdrawal tool, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
+    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Verified Creator, Verified Project, and Verified Community application review tools, the verification withdrawal tool, blacklist management, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
     "whatItIsNot": "This is not a login service. The site has no backend and does not contact Discord, so an entry here cannot prove who someone is. It is an allowlist that keeps the panel out of casual hands, nothing more. Never put anything confidential behind it: the panel only changes what one browser displays.",
     "fields": {
       "username": "Discord username, without the @. Matched case-insensitively. Required unless you only use userId.",
@@ -14,7 +14,7 @@
       "viewer": "Read only. Opens the panel and sees the published release, but every field is disabled.",
       "editor": "Can preview release changes in the browser, and download or copy the release.json they produce.",
       "maintainer": "Everything editor can do, plus replacing their own staff code.",
-      "admin": "Everything maintainer can do, plus replacing any staff code except the owner's, reviewing Verified Creator, Verified Project, and Verified Community applications, and withdrawing a verification.",
+      "admin": "Everything maintainer can do, plus replacing any staff code except the owner's, reviewing Verified Creator, Verified Project, and Verified Community applications, withdrawing a verification, and managing the public blacklist.",
       "owner": "Everything admin can do, plus hiring new accounts and replacing the owner's own code. Keep exactly one owner."
     },
     "howToHire": "Only an account with role owner can hire. Sign in as the owner, fill in the new person's details, press Hire staff account, then re-enter the owner username and staff code. A different account or a wrong code is refused. The generated code is shown once; only its hash belongs in this file. The panel also generates the introduction to send: it uses the username or an optional first/public name and optional pronouns, and always writes rank, age, and favorites as Not Disclosed. Never ask for a last or middle name, address, phone number, IP address, Social Security number, or driver's license or state ID number.",
@@ -44,6 +44,15 @@
       "4. Copy the whole result. It looks like pbkdf2-sha256$600000$<salt>$<key> and is longer than 64 characters.",
       "5. Paste it into that account's codeHash field in this file, in quotes, and upload the file.",
       "6. A long, unique code is the only kind worth using, because this file is public and the value can be attacked offline. Generated codes are six words plus four digits."
+    ],
+    "howToBlacklist": [
+      "Only an account with role admin or owner can manage the public blacklist. A listing restricts the listed user or company from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
+      "1. Sign in as an admin or owner and open \"Blacklisted users and companies\". The panel loads the published assets/data/blacklist.json automatically, or use \"Load blacklist.json from disk\" if the page is open from disk.",
+      "2. Choose User or Company, pick the date listed, and enter only the public username or company name, plus a short factual reason.",
+      "3. Press \"Add to list\". Entries appear in the working list and are kept in this browser only until you publish them.",
+      "4. Press \"Download blacklist.json\", replace assets/data/blacklist.json in the repository with the downloaded file, and commit it. \"Copy JSON\" copies the same list without the _help text.",
+      "5. To remove an entry, press Remove beside it and download the updated file. \"Reset to published list\" discards unpublished changes in this browser.",
+      "6. The public page blacklist.html reads assets/data/blacklist.json and shows only the type, public name, reason, and date listed."
     ],
     "howToWithdrawAVerification": [
       "A badge that has already been sent cannot be deleted or recalled. Withdrawal ends the permission to use it and makes the verification ID invalid.",

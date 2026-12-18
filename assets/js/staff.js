@@ -5,7 +5,8 @@
  *   1. Load assets/data/release.json and fill every [data-release] element,
  *      so the current version lives in one file instead of five pages.
  *   2. Provide the staff panel behind Left Alt + F2: release preview,
- *      application review, verification withdrawal, and hiring.
+ *      application review, verification withdrawal, blacklist management,
+ *      and hiring.
  *
  * The panel is a local tool, not an authentication system. The
  * account list in assets/data/staff.json is a public file, and anything
@@ -17,8 +18,10 @@
 
   var RELEASE_PATH = "assets/data/release.json";
   var STAFF_PATH = "assets/data/staff.json";
+  var BLACKLIST_PATH = "assets/data/blacklist.json";
   var STORAGE_SESSION = "redfcu-staff";
   var STORAGE_DRAFT = "redfcu-release-draft";
+  var STORAGE_BLACKLIST_DRAFT = "redfcu-blacklist-draft";
   var SESSION_HOURS = 12;
 
   var VERSION_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
@@ -29,15 +32,15 @@
        editor      preview release changes
        maintainer  also replace their own staff code
        admin       also replace other people's codes (not the owner's),
-                   and review Verified Creator applications
+                   review applications, and manage the public blacklist
        owner       also hire, and replace the owner code
      An unknown or missing role falls back to viewer. */
   var RANKS = {
-    owner: { label: "Owner", level: 5, edit: true, rotate: "all", hire: true, review: true },
-    admin: { label: "Admin", level: 4, edit: true, rotate: "team", hire: false, review: true },
-    maintainer: { label: "Maintainer", level: 3, edit: true, rotate: "self", hire: false, review: false },
-    editor: { label: "Editor", level: 2, edit: true, rotate: "none", hire: false, review: false },
-    viewer: { label: "Viewer", level: 1, edit: false, rotate: "none", hire: false, review: false }
+    owner: { label: "Owner", level: 5, edit: true, rotate: "all", hire: true, review: true, blacklist: true },
+    admin: { label: "Admin", level: 4, edit: true, rotate: "team", hire: false, review: true, blacklist: true },
+    maintainer: { label: "Maintainer", level: 3, edit: true, rotate: "self", hire: false, review: false, blacklist: false },
+    editor: { label: "Editor", level: 2, edit: true, rotate: "none", hire: false, review: false, blacklist: false },
+    viewer: { label: "Viewer", level: 1, edit: false, rotate: "none", hire: false, review: false, blacklist: false }
   };
 
   var RANK_ORDER = ["viewer", "editor", "maintainer", "admin", "owner"];
@@ -78,6 +81,11 @@
   var ui = {};
   var badge = null;
   var review = null;
+  var publishedBlacklist = [];
+  var blacklistEntries = [];
+  var blacklistReady = false;
+  var blacklistLoadStarted = false;
+  var blacklistGeneration = 0;
   var lastFocused = null;
   var altSide = "AltLeft";
 
@@ -730,6 +738,52 @@
     "      </div>",
     "    </details>",
 
+    '    <details class="staff-details" data-staff-blacklist>',
+    "      <summary>Blacklisted users and companies</summary>",
+    "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, a reason, and the date it was listed. A listing limits the person or company from RedFCU support programs and RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
+    '      <div class="staff-grid">',
+    '        <div class="staff-field">',
+    '          <label for="staff-blacklist-type">Type</label>',
+    '          <select id="staff-blacklist-type" data-blacklist-type>',
+    '            <option value="user">User</option>',
+    '            <option value="company">Company</option>',
+    "          </select>",
+    "        </div>",
+    '        <div class="staff-field">',
+    '          <label for="staff-blacklist-date">Date listed</label>',
+    '          <input id="staff-blacklist-date" data-blacklist-date type="date">',
+    "        </div>",
+    "      </div>",
+    '      <div class="staff-field">',
+    '        <label for="staff-blacklist-name">Public username or company name</label>',
+    '        <input id="staff-blacklist-name" data-blacklist-name type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="username or company name">',
+    "      </div>",
+    '      <div class="staff-field">',
+    '        <label for="staff-blacklist-reason">Reason</label>',
+    '        <textarea id="staff-blacklist-reason" data-blacklist-reason rows="3" maxlength="1000" placeholder="Short, factual reason shown on the public page"></textarea>',
+    '        <p class="staff-field-note">Write a short, factual reason. Do not include private or personal information.</p>',
+    "      </div>",
+    '      <div class="staff-actions">',
+    '        <button class="btn btn-secondary" type="button" data-blacklist-add>Add to list</button>',
+    '        <button class="staff-linkbtn" type="button" data-blacklist-pick>Load blacklist.json from disk</button>',
+    '        <input type="file" accept="application/json,.json" data-blacklist-file hidden>',
+    "      </div>",
+    '      <p class="staff-msg" data-blacklist-msg role="status"></p>',
+    '      <p class="staff-gen-label">Working list (<span data-blacklist-count>0</span>)</p>',
+    '      <p class="staff-field-note" data-blacklist-empty>No entries yet.</p>',
+    '      <ul class="staff-blacklist-list" data-blacklist-list hidden></ul>',
+    '      <div class="staff-actions">',
+    '        <button class="btn btn-primary" type="button" data-blacklist-download>Download blacklist.json</button>',
+    '        <button class="btn btn-secondary" type="button" data-blacklist-copy>Copy JSON</button>',
+    '        <button class="btn btn-secondary" type="button" data-blacklist-reset>Reset to published list</button>',
+    "      </div>",
+    '      <details class="staff-details">',
+    "        <summary>How this list reaches visitors</summary>",
+    "        <p>Add or remove entries here, then press <strong>Download blacklist.json</strong>. Replace <code>assets/data/blacklist.json</code> in your copy of the site with the downloaded file, upload it to the repository at the same path, and commit. Visitors see the change after GitHub Pages republishes. Nothing is sent anywhere from this panel.</p>",
+    '        <pre class="staff-code" data-blacklist-json></pre>',
+    "      </details>",
+    "    </details>",
+
     '    <details class="staff-details" data-staff-hire>',
     "      <summary>New staff account</summary>",
     "      <p>Owner only. Fill this in once and copy the account entry into <code>staff.json</code>. A six-word staff code is generated for you and shown a single time. Only its PBKDF2 hash is written to the file. Give the code to the person privately; the file is public, so a short code can be attacked offline.</p>",
@@ -931,6 +985,22 @@
       replaceSection: layer.querySelector("[data-staff-replace]"),
       reviewSection: layer.querySelector("[data-staff-review]"),
       withdrawSection: layer.querySelector("[data-staff-withdraw]"),
+      blacklistSection: layer.querySelector("[data-staff-blacklist]"),
+      blacklistType: layer.querySelector("[data-blacklist-type]"),
+      blacklistDate: layer.querySelector("[data-blacklist-date]"),
+      blacklistName: layer.querySelector("[data-blacklist-name]"),
+      blacklistReason: layer.querySelector("[data-blacklist-reason]"),
+      blacklistAdd: layer.querySelector("[data-blacklist-add]"),
+      blacklistPick: layer.querySelector("[data-blacklist-pick]"),
+      blacklistFile: layer.querySelector("[data-blacklist-file]"),
+      blacklistMsg: layer.querySelector("[data-blacklist-msg]"),
+      blacklistCount: layer.querySelector("[data-blacklist-count]"),
+      blacklistEmpty: layer.querySelector("[data-blacklist-empty]"),
+      blacklistList: layer.querySelector("[data-blacklist-list]"),
+      blacklistDownload: layer.querySelector("[data-blacklist-download]"),
+      blacklistCopy: layer.querySelector("[data-blacklist-copy]"),
+      blacklistReset: layer.querySelector("[data-blacklist-reset]"),
+      blacklistJSON: layer.querySelector("[data-blacklist-json]"),
       reviewPick: layer.querySelector("[data-review-pick]"),
       reviewFile: layer.querySelector("[data-review-file]"),
       reviewMsg: layer.querySelector("[data-review-msg]"),
@@ -1437,6 +1507,7 @@
     ui.replaceSection.hidden = rank.rotate === "none";
     ui.reviewSection.hidden = !rank.review;
     ui.withdrawSection.hidden = !rank.review;
+    ui.blacklistSection.hidden = !rank.blacklist;
   }
 
   function enterEditor() {
@@ -1463,6 +1534,7 @@
     renderJSON(data);
     setMessage(ui.editMsg, "");
     applyPermissions(account);
+    initBlacklist();
   }
 
   function requireEdit() {
@@ -1528,6 +1600,7 @@
     session = null;
     draft = null;
     resetReviewUI();
+    resetBlacklist();
     removeKey(STORAGE_SESSION);
     removeKey(STORAGE_DRAFT);
     refreshPreview();
@@ -3316,6 +3389,585 @@
     ui.withdrawResult.focus();
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Blacklisted users and companies                                     */
+  /* ------------------------------------------------------------------ */
+
+  var BLACKLIST_TYPES = { user: "User", company: "Company" };
+
+  var BLACKLIST_HELP =
+    "This file is the public list of blacklisted users and companies shown on blacklist.html. " +
+    "Each entry has type ('user' or 'company'), name (public username or company name), reason, " +
+    "and date (YYYY-MM-DD). A listing restricts the person or company from RedFCU support programs " +
+    "and RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and " +
+    "company names belong here. Never add legal names, addresses, phone numbers, IP addresses, " +
+    "identification numbers, or other private information. The staff panel (Left Alt + F2) writes " +
+    "a copy of this file for you.";
+
+  function cleanListText(value) {
+    return String(value == null ? "" : value)
+      .replace(/\r\n?/g, "\n")
+      .trim();
+  }
+
+  function countLabel(count) {
+    return count + (count === 1 ? " entry" : " entries");
+  }
+
+  function sanitiseBlacklist(data) {
+    var source = data && Array.isArray(data.entries) ? data.entries : [];
+    var out = [];
+
+    for (var i = 0; i < source.length; i += 1) {
+      var item = source[i];
+
+      if (!item || typeof item !== "object") {
+        continue;
+      }
+
+      var type = String(item.type || "").trim().toLowerCase();
+      var name = cleanListText(item.name).replace(/\s+/g, " ");
+      var reason = cleanListText(item.reason);
+      var date = String(item.date || "").trim();
+
+      if (!BLACKLIST_TYPES[type] || !name || !reason || !isRealDate(date)) {
+        continue;
+      }
+
+      out.push({
+        type: type,
+        name: name.slice(0, 80),
+        reason: reason.slice(0, 1000),
+        date: date
+      });
+    }
+
+    return out;
+  }
+
+  function todayISO() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1);
+    var day = String(now.getDate());
+
+    return (
+      now.getFullYear() +
+      "-" +
+      (month.length < 2 ? "0" + month : month) +
+      "-" +
+      (day.length < 2 ? "0" + day : day)
+    );
+  }
+
+  function sortBlacklist(list) {
+    return list.slice().sort(function (left, right) {
+      if (left.date !== right.date) {
+        return left.date < right.date ? 1 : -1;
+      }
+
+      var a = left.name.toLowerCase();
+      var b = right.name.toLowerCase();
+
+      if (a < b) {
+        return -1;
+      }
+
+      return a > b ? 1 : 0;
+    });
+  }
+
+  function cloneBlacklist(list) {
+    return list.map(function (entry) {
+      return {
+        type: entry.type,
+        name: entry.name,
+        reason: entry.reason,
+        date: entry.date
+      };
+    });
+  }
+
+  function blacklistPayload() {
+    return { entries: sortBlacklist(blacklistEntries) };
+  }
+
+  function blacklistFileText() {
+    return (
+      JSON.stringify(
+        {
+          _help: BLACKLIST_HELP,
+          entries: sortBlacklist(blacklistEntries)
+        },
+        null,
+        2
+      ) + "\n"
+    );
+  }
+
+  function persistBlacklistDraft() {
+    var working = JSON.stringify(sortBlacklist(blacklistEntries));
+    var published = JSON.stringify(sortBlacklist(publishedBlacklist));
+
+    if (working === published) {
+      removeKey(STORAGE_BLACKLIST_DRAFT);
+    } else {
+      writeJSON(STORAGE_BLACKLIST_DRAFT, blacklistEntries);
+    }
+  }
+
+  function renderBlacklistJSON() {
+    if (ui.blacklistJSON) {
+      ui.blacklistJSON.textContent = JSON.stringify(blacklistPayload(), null, 2);
+    }
+  }
+
+  function syncBlacklistControls() {
+    if (!ui.blacklistAdd) {
+      return;
+    }
+
+    var account = signedInAccount();
+    var enabled = rankOf(account).blacklist && blacklistReady;
+
+    [
+      ui.blacklistType,
+      ui.blacklistDate,
+      ui.blacklistName,
+      ui.blacklistReason
+    ].forEach(function (field) {
+      field.disabled = !enabled;
+    });
+
+    ui.blacklistAdd.disabled = !enabled;
+    ui.blacklistDownload.disabled = !enabled;
+    ui.blacklistCopy.disabled = !enabled;
+    ui.blacklistReset.disabled = !enabled;
+  }
+
+  function renderBlacklistList() {
+    if (!ui.blacklistList) {
+      return;
+    }
+
+    var sorted = sortBlacklist(blacklistEntries);
+
+    ui.blacklistList.textContent = "";
+    ui.blacklistCount.textContent = String(sorted.length);
+    ui.blacklistEmpty.hidden = sorted.length > 0;
+    ui.blacklistList.hidden = sorted.length === 0;
+
+    for (var i = 0; i < sorted.length; i += 1) {
+      var entry = sorted[i];
+      var item = document.createElement("li");
+      item.className = "staff-blacklist-item";
+
+      var info = document.createElement("div");
+      info.className = "staff-blacklist-info";
+
+      var name = document.createElement("p");
+      name.className = "staff-blacklist-name";
+      name.textContent = entry.name;
+
+      var meta = document.createElement("p");
+      meta.className = "staff-blacklist-meta";
+      meta.textContent =
+        BLACKLIST_TYPES[entry.type] + " - listed " + formatDate(entry.date);
+
+      var reason = document.createElement("p");
+      reason.className = "staff-blacklist-reason";
+      reason.textContent = entry.reason;
+
+      info.appendChild(name);
+      info.appendChild(meta);
+      info.appendChild(reason);
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "staff-linkbtn";
+      remove.setAttribute("data-blacklist-remove", String(i));
+      remove.setAttribute("aria-label", "Remove " + entry.name + " from the working list");
+      remove.textContent = "Remove";
+
+      item.appendChild(info);
+      item.appendChild(remove);
+      ui.blacklistList.appendChild(item);
+    }
+
+    renderBlacklistJSON();
+    syncBlacklistControls();
+  }
+
+  function loadBlacklist() {
+    var gen = blacklistGeneration;
+
+    if (typeof window.fetch !== "function") {
+      blacklistReady = false;
+      setMessage(
+        ui.blacklistMsg,
+        "This browser cannot load assets/data/blacklist.json. Use Load blacklist.json from disk instead."
+      );
+      renderBlacklistList();
+      return;
+    }
+
+    window
+      .fetch(sitePath(BLACKLIST_PATH), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        return response.json();
+      })
+      .then(function (data) {
+        if (gen !== blacklistGeneration) {
+          return;
+        }
+
+        publishedBlacklist = sanitiseBlacklist(data);
+
+        var saved = readJSON(STORAGE_BLACKLIST_DRAFT);
+        blacklistEntries = Array.isArray(saved)
+          ? sanitiseBlacklist({ entries: saved })
+          : cloneBlacklist(publishedBlacklist);
+        blacklistReady = true;
+        persistBlacklistDraft();
+
+        var restored = Boolean(readJSON(STORAGE_BLACKLIST_DRAFT));
+
+        setMessage(
+          ui.blacklistMsg,
+          "Loaded " +
+            countLabel(publishedBlacklist.length) +
+            " from assets/data/blacklist.json." +
+            (restored ? " Restored your saved working copy in this browser." : ""),
+          true
+        );
+        renderBlacklistList();
+      })
+      .catch(function () {
+        if (gen !== blacklistGeneration) {
+          return;
+        }
+
+        blacklistReady = false;
+        setMessage(
+          ui.blacklistMsg,
+          "The published blacklist.json could not be loaded. If you opened this page from disk, use “Load blacklist.json from disk”. Adding entries is disabled until the list is loaded so existing entries are not overwritten."
+        );
+        renderBlacklistList();
+      });
+  }
+
+  function initBlacklist() {
+    if (!ui.blacklistDate) {
+      return;
+    }
+
+    var account = signedInAccount();
+
+    if (!rankOf(account).blacklist) {
+      syncBlacklistControls();
+      return;
+    }
+
+    if (!ui.blacklistDate.value) {
+      ui.blacklistDate.value = todayISO();
+    }
+
+    if (!blacklistLoadStarted) {
+      blacklistLoadStarted = true;
+      loadBlacklist();
+    } else {
+      renderBlacklistList();
+    }
+  }
+
+  function resetBlacklist() {
+    blacklistGeneration += 1;
+    removeKey(STORAGE_BLACKLIST_DRAFT);
+    publishedBlacklist = [];
+    blacklistEntries = [];
+    blacklistReady = false;
+    blacklistLoadStarted = false;
+
+    if (!ui.blacklistList) {
+      return;
+    }
+
+    ui.blacklistList.textContent = "";
+    ui.blacklistList.hidden = true;
+    ui.blacklistCount.textContent = "0";
+    ui.blacklistEmpty.hidden = false;
+    ui.blacklistJSON.textContent = "";
+    ui.blacklistName.value = "";
+    ui.blacklistReason.value = "";
+    setMessage(ui.blacklistMsg, "");
+    syncBlacklistControls();
+  }
+
+  function requireBlacklist() {
+    var account = signedInAccount();
+
+    if (!rankOf(account).blacklist) {
+      setMessage(
+        ui.blacklistMsg,
+        "Your rank (" +
+          rankLabel(account) +
+          ") cannot manage the blacklist. Admin or owner is required."
+      );
+      return false;
+    }
+
+    if (!blacklistReady) {
+      setMessage(
+        ui.blacklistMsg,
+        "Load blacklist.json first so existing entries are not overwritten."
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  function handleBlacklistAdd() {
+    if (!requireBlacklist()) {
+      return;
+    }
+
+    var type = ui.blacklistType.value === "company" ? "company" : "user";
+    var date = String(ui.blacklistDate.value || "").trim();
+    var name = cleanListText(ui.blacklistName.value).replace(/\s+/g, " ");
+    var reason = cleanListText(ui.blacklistReason.value);
+
+    if (!isRealDate(date)) {
+      setMessage(ui.blacklistMsg, "Pick a valid date listed.");
+      ui.blacklistDate.focus();
+      return;
+    }
+
+    if (!name) {
+      setMessage(ui.blacklistMsg, "Enter the public username or company name.");
+      ui.blacklistName.focus();
+      return;
+    }
+
+    if (name.length > 80) {
+      setMessage(
+        ui.blacklistMsg,
+        "Keep the public username or company name to 80 characters or fewer."
+      );
+      ui.blacklistName.focus();
+      return;
+    }
+
+    if (!reason) {
+      setMessage(ui.blacklistMsg, "Enter a reason for the listing.");
+      ui.blacklistReason.focus();
+      return;
+    }
+
+    if (reason.length > 1000) {
+      setMessage(ui.blacklistMsg, "Keep the reason to 1000 characters or fewer.");
+      ui.blacklistReason.focus();
+      return;
+    }
+
+    for (var i = 0; i < blacklistEntries.length; i += 1) {
+      if (
+        blacklistEntries[i].type === type &&
+        blacklistEntries[i].name.toLowerCase() === name.toLowerCase()
+      ) {
+        setMessage(
+          ui.blacklistMsg,
+          "That " +
+            (type === "company" ? "company" : "user") +
+            " is already on the working list. Remove the existing entry first to change it."
+        );
+        ui.blacklistName.focus();
+        ui.blacklistName.select();
+        return;
+      }
+    }
+
+    blacklistEntries.push({
+      type: type,
+      name: name,
+      reason: reason,
+      date: date
+    });
+    persistBlacklistDraft();
+    ui.blacklistName.value = "";
+    ui.blacklistReason.value = "";
+    setMessage(
+      ui.blacklistMsg,
+      "Added " + name + " to the working list. Download blacklist.json to publish it.",
+      true
+    );
+    renderBlacklistList();
+    ui.blacklistName.focus();
+  }
+
+  function handleBlacklistRemove(index) {
+    if (!requireBlacklist()) {
+      return;
+    }
+
+    var sorted = sortBlacklist(blacklistEntries);
+    var entry = sorted[index];
+
+    if (!entry) {
+      return;
+    }
+
+    var pos = blacklistEntries.indexOf(entry);
+
+    if (pos === -1) {
+      return;
+    }
+
+    blacklistEntries.splice(pos, 1);
+    persistBlacklistDraft();
+    setMessage(
+      ui.blacklistMsg,
+      "Removed " +
+        entry.name +
+        " from the working list. Download blacklist.json to publish it.",
+      true
+    );
+    renderBlacklistList();
+  }
+
+  function handleBlacklistDownload() {
+    if (!requireBlacklist()) {
+      return;
+    }
+
+    if (!window.Blob || !window.URL || !window.URL.createObjectURL) {
+      setMessage(
+        ui.blacklistMsg,
+        "This browser cannot download files from a page. Use Copy JSON instead."
+      );
+      return;
+    }
+
+    var blob = new window.Blob([blacklistFileText()], { type: "application/json" });
+    var link = document.createElement("a");
+
+    link.href = window.URL.createObjectURL(blob);
+    link.download = "blacklist.json";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    window.setTimeout(function () {
+      window.URL.revokeObjectURL(link.href);
+    }, 1000);
+
+    setMessage(
+      ui.blacklistMsg,
+      "Downloaded blacklist.json. Replace assets/data/blacklist.json with it and commit.",
+      true
+    );
+  }
+
+  function handleBlacklistCopy() {
+    if (!requireBlacklist()) {
+      return;
+    }
+
+    copyText(
+      JSON.stringify(blacklistPayload(), null, 2) + "\n",
+      function () {
+        setMessage(
+          ui.blacklistMsg,
+          "JSON copied. Paste it into assets/data/blacklist.json.",
+          true
+        );
+      },
+      function () {
+        setMessage(
+          ui.blacklistMsg,
+          "Copying is blocked in this browser. Select the JSON preview instead."
+        );
+      }
+    );
+  }
+
+  function handleBlacklistReset() {
+    if (!requireBlacklist()) {
+      return;
+    }
+
+    blacklistEntries = cloneBlacklist(publishedBlacklist);
+    removeKey(STORAGE_BLACKLIST_DRAFT);
+    renderBlacklistList();
+    setMessage(ui.blacklistMsg, "Showing the published blacklist again.", true);
+  }
+
+  function handleBlacklistFile() {
+    var account = signedInAccount();
+
+    if (!rankOf(account).blacklist) {
+      return;
+    }
+
+    var file = ui.blacklistFile.files && ui.blacklistFile.files[0];
+
+    if (!file) {
+      return;
+    }
+
+    var reader = new window.FileReader();
+
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+
+        if (!parsed || !Array.isArray(parsed.entries)) {
+          throw new Error("invalid");
+        }
+
+        publishedBlacklist = sanitiseBlacklist(parsed);
+        blacklistEntries = cloneBlacklist(publishedBlacklist);
+        blacklistReady = true;
+        removeKey(STORAGE_BLACKLIST_DRAFT);
+
+        var skipped = parsed.entries.length - publishedBlacklist.length;
+
+        setMessage(
+          ui.blacklistMsg,
+          "Loaded " +
+            countLabel(publishedBlacklist.length) +
+            " from " +
+            file.name +
+            (skipped > 0
+              ? " (" +
+                skipped +
+                " invalid " +
+                (skipped === 1 ? "entry was" : "entries were") +
+                " skipped)"
+              : "") +
+            ".",
+          true
+        );
+        renderBlacklistList();
+      } catch (error) {
+        setMessage(
+          ui.blacklistMsg,
+          "That file is not valid blacklist JSON with an entries list."
+        );
+      }
+    };
+
+    reader.onerror = function () {
+      setMessage(ui.blacklistMsg, "That file could not be read.");
+    };
+
+    reader.readAsText(file);
+    ui.blacklistFile.value = "";
+  }
+
   function bind() {
     ui.layer.addEventListener("click", function (event) {
       if (event.target.closest("[data-staff-close]")) {
@@ -3458,6 +4110,24 @@
     });
 
     ui.withdrawKind.addEventListener("change", clearWithdrawResult);
+
+    ui.blacklistAdd.addEventListener("click", handleBlacklistAdd);
+    ui.blacklistPick.addEventListener("click", function () {
+      ui.blacklistFile.click();
+    });
+    ui.blacklistFile.addEventListener("change", handleBlacklistFile);
+    ui.blacklistDownload.addEventListener("click", handleBlacklistDownload);
+    ui.blacklistCopy.addEventListener("click", handleBlacklistCopy);
+    ui.blacklistReset.addEventListener("click", handleBlacklistReset);
+    ui.blacklistList.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-blacklist-remove]");
+
+      if (!button) {
+        return;
+      }
+
+      handleBlacklistRemove(parseInt(button.getAttribute("data-blacklist-remove"), 10));
+    });
 
     document.addEventListener("click", function (event) {
       if (!session || !event.target.closest) {

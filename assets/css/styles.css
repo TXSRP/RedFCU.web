@@ -351,7 +351,7 @@ main:focus {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   min-height: var(--header-h);
 }
 
@@ -410,13 +410,13 @@ main:focus {
 .site-nav ul {
   display: flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.05rem;
   list-style: none;
 }
 
 .site-nav a {
   display: inline-block;
-  padding: 0.5rem 0.62rem;
+  padding: 0.5rem 0.38rem;
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 0.92rem;
@@ -4958,7 +4958,249 @@ body.staff-open {
 }
 
 /* --------------------------------------------------------------------------
-   21. Motion preferences
+   21. Blacklist page
+   -------------------------------------------------------------------------- */
+
+.blacklist-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.blacklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+
+.blacklist-head h2 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  letter-spacing: -0.02em;
+}
+
+.blacklist-count {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+}
+
+.blacklist-count:empty {
+  display: none;
+}
+
+.blacklist-toolbar {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, var(--surface-2), var(--surface));
+  box-shadow: var(--shadow);
+}
+
+.blacklist-loading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.blacklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blacklist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.blacklist-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.blacklist-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.blacklist-tag-user {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.blacklist-tag-company {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  color: var(--link);
+}
+
+.blacklist-date {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.blacklist-name {
+  margin-top: 0.15rem;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.blacklist-reason-label {
+  margin-top: 0.6rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.blacklist-reason {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.blacklist-empty {
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+  text-align: center;
+}
+
+.blacklist-empty h2 {
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.blacklist-empty p:not(.kicker) {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.blacklist-empty .btn {
+  margin-top: 1rem;
+}
+
+.blacklist-scope-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.9rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.blacklist-scope-list li::marker {
+  color: var(--blue);
+}
+
+.blacklist-scope-list strong {
+  color: var(--text);
+}
+
+/* Staff panel blacklist tool ---------------------------------------------- */
+
+.staff-blacklist-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.staff-blacklist-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.staff-blacklist-info {
+  min-width: 0;
+}
+
+.staff-blacklist-name {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.staff-blacklist-meta {
+  margin: 0.15rem 0 0;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
+.staff-blacklist-reason {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.staff-blacklist-item .staff-linkbtn {
+  flex: none;
+  font-size: 0.82rem;
+}
+
+.staff-details .staff-details {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   22. Motion preferences
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
