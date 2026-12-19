@@ -2351,7 +2351,8 @@
     ["authority", "Owner or authorized representative"],
     ["notLegal", "Understands this is not a legal determination"],
     ["notPlatform", "Understands the badge is RedFCU-issued only"],
-    ["mayDecline", "Understands RedFCU may decline"]
+    ["mayDecline", "Understands RedFCU may decline"],
+    ["serverSetup", "Will create and keep the RedFCU server setup"]
   ];
 
   function cleanText(value, max, required) {

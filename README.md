@@ -156,7 +156,9 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 `programs.html` describes eleven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. The other eight are marked **Listed soon available** or **Closed until further notice**: Verified Bot, Protected, Copyright Assistance, Open Source Help, Security Review, Recommended, Community Hosting, and Early Access. Those cards must not offer a form or submission route.
 
-Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (6)`). The five applicant confirmations belong to the application form's separate Confirmations section and are not listed or counted as requirements. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
+Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (7)`). The six applicant confirmations belong to the application form's separate Confirmations section and are not listed or counted as requirements. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
+
+Every program card also carries the RedFCU server setup requirement: the applicant creates and keeps a RedFCU category with a promotion channel for RedFCU (official RedFCU invite pinned) and an announcement channel that follows the official RedFCU announcement channel, which stays visible to members, lets only members with the RedFCU Staff role post, and has any message from anyone else deleted immediately; plus a RedFCU Staff role with Display role members separately from online members enabled and no Administrator or moderation permissions. Both are kept until the person leaves the program. The three open forms carry a sixth confirmation for this setup, and the staff reader in `assets/js/staff.js` requires `serverSetup: true` in the application file. The planned requirements list on `community-hosting.html` mirrors the Community Hosting card.
 
 When a program opens:
 
@@ -410,12 +412,13 @@ A Verified Creator file looks like this:
     "authority": true,
     "notLegal": true,
     "notPlatform": true,
-    "mayDecline": true
+    "mayDecline": true,
+    "serverSetup": true
   }
 }
 ```
 
-In all three schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Every URL must be an `https://` address with a dot in the host name; plain `http://` is rejected. The Verified Project schema also accepts an optional `creatorId`, which must be an existing Verified Creator ID in the form `RFCU-VC-YYYY-XXXXXX`.
+In all three schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Every URL must be an `https://` address with a dot in the host name; plain `http://` is rejected. The Verified Project schema also accepts an optional `creatorId`, which must be an existing Verified Creator ID in the form `RFCU-VC-YYYY-XXXXXX`. The `serverSetup` confirmation records the applicant's agreement to create and keep the RedFCU category and RedFCU Staff role requirement described on `programs.html`.
 
 A Verified Project file looks like this:
 
@@ -442,7 +445,8 @@ A Verified Project file looks like this:
     "authority": true,
     "notLegal": true,
     "notPlatform": true,
-    "mayDecline": true
+    "mayDecline": true,
+    "serverSetup": true
   }
 }
 ```
@@ -472,7 +476,8 @@ A Verified Community file looks like this:
     "authority": true,
     "notLegal": true,
     "notPlatform": true,
-    "mayDecline": true
+    "mayDecline": true,
+    "serverSetup": true
   }
 }
 ```
@@ -489,7 +494,7 @@ On accept, the tool creates a verification ID and a message to send, and offers 
 
 `PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are both `true` because the owner supplied all three badge PNGs. If either file is ever removed, set its constant to `false`: accepting that program then hides the badge preview and download link, shows a note naming the missing file, and the accept message says the badge will be sent separately once the artwork is available.
 
-The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, a Verified Creator ID in the right form when one is supplied, all five confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
+The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, a Verified Creator ID in the right form when one is supplied, all six confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed; a file downloaded before the `serverSetup` confirmation was added is refused too, so ask the applicant to download a fresh file. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
 
 ### Withdrawing a verification
 

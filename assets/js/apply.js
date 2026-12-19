@@ -43,7 +43,8 @@
     "confirmAuthority",
     "confirmNotLegal",
     "confirmNotPlatform",
-    "confirmDecision"
+    "confirmDecision",
+    "confirmServerSetup"
   ];
 
   function value(id) {
@@ -256,7 +257,7 @@
 
     for (var i = 0; i < REQUIRED_CHECKS.length; i += 1) {
       if (!checked(REQUIRED_CHECKS[i])) {
-        errors.push({ id: "confirmations-field", text: "All five confirmations are required." });
+        errors.push({ id: "confirmations-field", text: "All six confirmations are required." });
         break;
       }
     }
@@ -496,7 +497,8 @@
         authority: checked("confirmAuthority"),
         notLegal: checked("confirmNotLegal"),
         notPlatform: checked("confirmNotPlatform"),
-        mayDecline: checked("confirmDecision")
+        mayDecline: checked("confirmDecision"),
+        serverSetup: checked("confirmServerSetup")
       }
     };
   }

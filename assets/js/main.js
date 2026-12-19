@@ -177,6 +177,11 @@
     {
       date: "2026-12-18",
       label: "December 18, 2026",
+      text: "Added the RedFCU server setup requirement to all eleven program cards and a matching sixth confirmation to the three open application forms."
+    },
+    {
+      date: "2026-12-18",
+      label: "December 18, 2026",
       text: "Added preset reasons, live character counters, and clearer unpublished-change status to the staff blacklist tool."
     },
     {
