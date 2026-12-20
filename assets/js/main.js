@@ -177,6 +177,11 @@
     {
       date: "2026-12-20",
       label: "December 20, 2026",
+      text: "Added an FAQ question about modifying the plugin and posting mods online."
+    },
+    {
+      date: "2026-12-20",
+      label: "December 20, 2026",
       text: "Updated the Yapin invite to a new link, kept the old invite available, and added a staff panel switch to choose which Yapin invite the site shows."
     },
     {
