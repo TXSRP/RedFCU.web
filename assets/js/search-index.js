@@ -36,7 +36,7 @@ window.REDFCU_SEARCH_INDEX = [
     "u": "faq.html",
     "k": "FAQ",
     "d": "Answers about RedFCU: cost and license, the Unity plugin and upcoming AI antivirus and VS Code Assistant, local models, hardware, privacy, and sharing.",
-    "x": "Frequently asked questions FAQ Answers about RedFCU: cost and license, the Unity plugin and upcoming AI antivirus and VS Code Assistant, local models, hardware, privacy, and sharing. Short answers about installing the Unity plugin, running local models, upcoming products, the license, and this website. The project's Discord server holds the full setup walkthrough. FAQ - RedFCU FAQ Frequently asked questions Short answers about installing the Unity plugin, running local models, upcoming products, the license, and this website. The project's Discord server holds the full setup walkthrough. If something failed during setup, start with Troubleshooting. For anything else, Community & Support lists the project's Discord and issue tracker. Search and filter Find an answer quickly Filter by word, phrase, or topic. Each question also has its own link you can share or bookmark. Search the FAQ Clear Searches every question and answer on this page. Nothing is sent anywhere. All topics Getting started Models & hardware License Website & support Showing all 21 questions. No matches No questions match that search Try a shorter word or a different topic, or show every question. Search and topic filters need JavaScript. Every question below is still readable and has its own anchor link. Getting started Is RedFCU free? Yes. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use. Free does not mean open source. The RFCUFUL is a custom, source-available license that restricts public redistribution and the sale of copies. Read the license summary and full text. Do I need an account, an API key, or a subscription? No. The project's README describes RedFCU as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama. This website has no visitor accounts, no sign-in service, and no forms that send anything anywhere. A hidden panel for the project's own staff is described on Privacy; it is a local preview tool and never contacts Discord or any other service. Where do I download the current version? From the project's latest GitHub release (external site). The current release is v4.5.0, published on 6 December 2026, and the package is RedFCU-AI.unitypackage (about 385 KB). This site hosts no copy of the package and does not link to mirrors. A Unity Asset Store listing is in preparation, with no store link yet. Downloads lists the release and the requirements. Does RedFCU need an internet connection? The first..."
+    "x": "Frequently asked questions FAQ Answers about RedFCU: cost and license, the Unity plugin and upcoming AI antivirus and VS Code Assistant, local models, hardware, privacy, and sharing. Short answers about installing the Unity plugin, running local models, the AI antivirus and VS Code Assistant in development, the license, and this website. The project's Discord server holds the full setup walkthrough. FAQ - RedFCU FAQ Frequently asked questions Short answers about installing the Unity plugin, running local models, the AI antivirus and VS Code Assistant in development, the license, and this website. The project's Discord server holds the full setup walkthrough. If something failed during setup, start with Troubleshooting. For anything else, Community & Support lists the project's Discord and issue tracker. Search and filter Find an answer quickly Filter by word, phrase, or topic. Each question also has its own link you can share or bookmark. Search the FAQ Clear Searches every question and answer on this page. Nothing is sent anywhere. All topics Getting started Upcoming products Models & hardware License Website & support Showing all 26 questions. No matches No questions match that search Try a shorter word or a different topic, or show every question. Search and topic filters need JavaScript. Every question below is still readable and has its own anchor link. Getting started Is RedFCU free? Yes, for the current Unity Editor plugin. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use. Free does not mean open source. The RFCUFUL is a custom, source-available license that restricts public redistribution and the sale of copies. Read the license summary and full text. Pricing and licensing for the AI antivirus and VS Code Assistant have not been announced yet. Do I need an account, an API key, or a subscription? No, not for the current Unity Editor plugin. The project's README describes it as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama. This website has no visitor accounts, no sign-in service, and no forms that send anything anywhere. A hidden panel for the project's own staff is described on Privacy; it is a local preview tool and never contacts Discord or any other service. No account, API key, or subscription details have been announced for the AI antivirus or VS Code Assistant. Where do I download the current version? From the project's latest GitHub release (external..."
   },
   {
     "t": "Troubleshooting",
@@ -164,7 +164,7 @@ window.REDFCU_SEARCH_INDEX = [
     "u": "privacy.html",
     "k": "Privacy",
     "d": "How this website behaves: no analytics, no visitor accounts, no forms that send data, and a few local preferences stored in the visitor's browser.",
-    "x": "Privacy Privacy How this website behaves: no analytics, no visitor accounts, no forms that send data, and a few local preferences stored in the visitor's browser. This website is a set of static pages. It does not track you and it does not ask you for personal information. Privacy - RedFCU Privacy Privacy This website is a set of static pages. It does not track you and it does not ask you for personal information. What this site does not do No analytics, advertising, or tracking scripts. No visitor accounts and no sign-in service. The hidden staff panel described below compares a typed name with a public list of project accounts on this site, and never contacts Discord. No forms that send information anywhere. The Verified Creator, Verified Project, and Verified Community application forms build downloadable JSON files in your browser. The staff panel's fields stay in your browser. No cookies. No third-party fonts, embeds, or external scripts. No backend, database, or server-side code. The pages load their stylesheet, a few small scripts, the favicon, and two small data files from this website. No other network requests are made by the site itself. Theme preference stored in your browser If you use the light/dark toggle, your choice is saved in your browser's local storage under the key redfcu-theme, with the value light or dark. It stays on your device and is not sent anywhere. The site reads that value when a page loads so your chosen theme is applied straight away. Clearing site data, or browsing in a private window that clears storage, removes it. Nothing else is stored. If your browser blocks or limits local storage, the site does not break. It falls back to your operating system's color preference, and the toggle still changes the theme for the current page. What else can be stored in your browser Two more keys exist, and only staff write them. Both stay on the device: redfcu-staff - written only if a staff member unlocks the hidden staff panel. It holds the account name and an expiry time, so the panel does not ask again on that browser for twelve hours. redfcu-release-draft - written only if a staff member previews an edited release. It holds the version, date, package name, and size being previewed. These are not cookies, and no other site or service reads them. Clearing site data removes them. If storage is blocked, the panel still works but forgets the preview when the page reloads. Verified Creator, Verified Project, and Verified Community applications The Verified Creator, Verified Project, and Verified Community application forms do not..."
+    "x": "Privacy Privacy How this website behaves: no analytics, no visitor accounts, no forms that send data, and a few local preferences stored in the visitor's browser. This website is a set of static pages. It does not track you and it does not ask you for personal information. Privacy - RedFCU Privacy Privacy This website is a set of static pages. It does not track you and it does not ask you for personal information. What this site does not do No analytics, advertising, or tracking scripts. No visitor accounts and no sign-in service. The hidden staff panel described below compares a typed name with a public list of project accounts on this site, and never contacts Discord. No forms that send information anywhere. The Verified Creator, Verified Project, and Verified Community application forms build downloadable JSON files in your browser. The staff panel's fields stay in your browser. No cookies. No third-party fonts, embeds, or external scripts. No backend, database, or server-side code. The pages load their stylesheet, a few small scripts, the favicon, and a few small data files from this website. No other network requests are made by the site itself. Theme preference stored in your browser If you use the light/dark toggle, your choice is saved in your browser's local storage under the key redfcu-theme, with the value light or dark. It stays on your device and is not sent anywhere. The site reads that value when a page loads so your chosen theme is applied straight away. Clearing site data, or browsing in a private window that clears storage, removes it. Nothing else is stored. If your browser blocks or limits local storage, the site does not break. It falls back to your operating system's color preference, and the toggle still changes the theme for the current page. What else can be stored in your browser Four more keys exist, and only staff write them. All stay on the device: redfcu-staff - written only if a staff member unlocks the hidden staff panel. It holds the account name and an expiry time, so the panel does not ask again on that browser for twelve hours. redfcu-release-draft - written only if a staff member previews an edited release. It holds the version, date, package name, and size being previewed. redfcu-links-draft - written only if a staff member previews a different Yapin invite choice. It holds the chosen true/false setting. redfcu-blacklist-draft - written only if a staff member edits the blacklist working copy. It holds the unpublished list entries. These are not cookies, and no other site or service reads them. Clearing site data..."
   },
   {
     "t": "Licensing",
@@ -275,16 +275,16 @@ window.REDFCU_SEARCH_INDEX = [
     "c": "FAQ - Getting started",
     "u": "faq.html#faq-is-redfcu-free",
     "k": "FAQ",
-    "d": "Yes. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use.",
-    "x": "Is RedFCU free? Yes. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use. Free does not mean open source. The RFCUFUL is a custom, source-available license that restricts public redistribution and the sale of copies. Read the license summary and full text. FAQ - Getting started"
+    "d": "Yes, for the current Unity Editor plugin. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use.",
+    "x": "Is RedFCU free? Yes, for the current Unity Editor plugin. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use. Free does not mean open source. The RFCUFUL is a custom, source-available license that restricts public redistribution and the sale of copies. Read the license summary and full text. Pricing and licensing for the AI antivirus and VS Code Assistant have not been announced yet. FAQ - Getting started"
   },
   {
     "t": "Do I need an account, an API key, or a subscription?",
     "c": "FAQ - Getting started",
     "u": "faq.html#faq-account-api-key-subscription",
     "k": "FAQ",
-    "d": "No. The project's README describes RedFCU as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama.",
-    "x": "Do I need an account, an API key, or a subscription? No. The project's README describes RedFCU as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama. This website has no visitor accounts, no sign-in service, and no forms that send anything anywhere. A hidden panel for the project's own staff is described on Privacy; it is a local preview tool and never contacts Discord or any other service. FAQ - Getting started"
+    "d": "No, not for the current Unity Editor plugin. The project's README describes it as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama.",
+    "x": "Do I need an account, an API key, or a subscription? No, not for the current Unity Editor plugin. The project's README describes it as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama. This website has no visitor accounts, no sign-in service, and no forms that send anything anywhere. A hidden panel for the project's own staff is described on Privacy; it is a local preview tool and never contacts Discord or any other service. No account, API key, or subscription details have been announced for the AI antivirus or VS Code Assistant. FAQ - Getting started"
   },
   {
     "t": "Where do I download the current version?",
@@ -292,31 +292,79 @@ window.REDFCU_SEARCH_INDEX = [
     "u": "faq.html#faq-download-current-version",
     "k": "FAQ",
     "d": "From the project's latest GitHub release (external site). The current release is v4.5.0, published on 6 December 2026, and the package is RedFCU-AI.unitypackage (about 385 KB).",
-    "x": "Where do I download the current version? From the project's latest GitHub release (external site). The current release is v4.5.0, published on 6 December 2026, and the package is RedFCU-AI.unitypackage (about 385 KB). This site hosts no copy of the package and does not link to mirrors. A Unity Asset Store listing is in preparation, with no store link yet. Downloads lists the release and the requirements. FAQ - Getting started"
+    "x": "Where do I download the current version? From the project's latest GitHub release (external site). The current release is v4.5.0, published on 6 December 2026, and the package is RedFCU-AI.unitypackage (about 385 KB). This site hosts no copy of the package and does not link to mirrors. A Unity Asset Store listing is in preparation, with no store link yet. Downloads lists the release and the requirements. No download exists for the AI antivirus or VS Code Assistant yet. FAQ - Getting started"
   },
   {
     "t": "Does RedFCU need an internet connection?",
     "c": "FAQ - Getting started",
     "u": "faq.html#faq-internet-connection",
     "k": "FAQ",
-    "d": "The first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so RedFCU does not depend on a cloud AI service.",
-    "x": "Does RedFCU need an internet connection? The first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so RedFCU does not depend on a cloud AI service. This site does not claim that every feature works offline. What a model needs depends on the model and on your computer. FAQ - Getting started"
+    "d": "For the current Unity Editor plugin, the first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so the plugin does not depend on a cloud AI service.",
+    "x": "Does RedFCU need an internet connection? For the current Unity Editor plugin, the first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so the plugin does not depend on a cloud AI service. This site does not claim that every feature works offline. What a model needs depends on the model and on your computer. No connectivity details have been published for the AI antivirus or VS Code Assistant. FAQ - Getting started"
   },
   {
     "t": "Which Unity versions are supported?",
     "c": "FAQ - Getting started",
     "u": "faq.html#faq-unity-versions",
     "k": "FAQ",
-    "d": "The published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.",
-    "x": "Which Unity versions are supported? The published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended. The full requirements are in the project's Computer Specs file (external site), which takes precedence if it differs from this page. FAQ - Getting started"
+    "d": "For the current Unity Editor plugin, the published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.",
+    "x": "Which Unity versions are supported? For the current Unity Editor plugin, the published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended. The full requirements are in the project's Computer Specs file (external site), which takes precedence if it differs from this page. No requirements have been announced for the AI antivirus or VS Code Assistant. FAQ - Getting started"
   },
   {
     "t": "Does it work on macOS or Linux?",
     "c": "FAQ - Getting started",
     "u": "faq.html#faq-macos-linux",
     "k": "FAQ",
-    "d": "The published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published, so this site does not claim either works.",
-    "x": "Does it work on macOS or Linux? The published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published, so this site does not claim either works. If you want to run it on another platform, ask in the project's Discord before relying on it. FAQ - Getting started"
+    "d": "For the current Unity Editor plugin, the published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published for the plugin, so this site does not claim either works.",
+    "x": "Does it work on macOS or Linux? For the current Unity Editor plugin, the published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published for the plugin, so this site does not claim either works. If you want to run the plugin on another platform, ask in the project's Discord before relying on it. No platform support has been announced for the AI antivirus or VS Code Assistant. FAQ - Getting started"
+  },
+  {
+    "t": "Are other RedFCU products coming?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-upcoming-products",
+    "k": "FAQ",
+    "d": "Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development.",
+    "x": "Are other RedFCU products coming? Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development. No download, release date, feature list, requirements list, or setup guide has been published for either product yet. The only RedFCU download available today is the Unity Editor plugin on Downloads. FAQ - Upcoming products"
+  },
+  {
+    "t": "What is the RedFCU AI Antivirus?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-ai-antivirus",
+    "k": "FAQ",
+    "d": "RedFCU is building an AI antivirus. It is in development and announced as coming soon, but it is not available to download yet.",
+    "x": "What is the RedFCU AI Antivirus? RedFCU is building an AI antivirus. It is in development and announced as coming soon, but it is not available to download yet. No release date, feature list, requirements list, or setup guide has been published for it yet. This site makes no protection or performance claims for it. FAQ - Upcoming products"
+  },
+  {
+    "t": "What is the RedFCU VS Code Assistant?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-vscode-assistant",
+    "k": "FAQ",
+    "d": "RedFCU is building a VS Code Assistant. It is in development and announced as coming soon, but it is not available to download yet.",
+    "x": "What is the RedFCU VS Code Assistant? RedFCU is building a VS Code Assistant. It is in development and announced as coming soon, but it is not available to download yet. No release date, feature list, requirements list, or setup guide has been published for it yet. This site makes no claims about how it will work or which VS Code versions it will support. FAQ - Upcoming products"
+  },
+  {
+    "t": "Can I download the AI antivirus or VS Code Assistant yet?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-upcoming-download",
+    "k": "FAQ",
+    "d": "No. Both products are in development and coming soon. No download link, package, or setup guide exists for either of them yet.",
+    "x": "Can I download the AI antivirus or VS Code Assistant yet? No. Both products are in development and coming soon. No download link, package, or setup guide exists for either of them yet. The only RedFCU download available today is the current Unity Editor plugin on Downloads. This website has no pre-order, waitlist, or sign-up form for the upcoming products. FAQ - Upcoming products"
+  },
+  {
+    "t": "What will the AI antivirus and VS Code Assistant require?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-upcoming-requirements",
+    "k": "FAQ",
+    "d": "No requirements have been published for either product yet. That includes system requirements, hardware needs, platform support, and any model or runtime setup.",
+    "x": "What will the AI antivirus and VS Code Assistant require? No requirements have been published for either product yet. That includes system requirements, hardware needs, platform support, and any model or runtime setup. The requirements on Downloads apply only to the current Unity Editor plugin and Ollama. Do not assume the upcoming products need the same setup. FAQ - Upcoming products"
+  },
+  {
+    "t": "Will the AI antivirus and VS Code Assistant be free or use the same license?",
+    "c": "FAQ - Upcoming products",
+    "u": "faq.html#faq-upcoming-license",
+    "k": "FAQ",
+    "d": "The project has not announced pricing, licensing, or availability terms for either product yet, so that cannot be confirmed. The RedFCU Free Use License (RFCUFUL) 1.0.0 governs the current Unity Editor plugin and the materials expressly identified as governed by it.",
+    "x": "Will the AI antivirus and VS Code Assistant be free or use the same license? The project has not announced pricing, licensing, or availability terms for either product yet, so that cannot be confirmed. The RedFCU Free Use License (RFCUFUL) 1.0.0 governs the current Unity Editor plugin and the materials expressly identified as governed by it. Licensing explains the license and its scope. FAQ - Upcoming products"
   },
   {
     "t": "Which models can I use?",
@@ -331,16 +379,16 @@ window.REDFCU_SEARCH_INDEX = [
     "c": "FAQ - Models and hardware",
     "u": "faq.html#faq-gpu",
     "k": "FAQ",
-    "d": "No. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer.",
-    "x": "Do I need a GPU? No. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer. FAQ - Models and hardware"
+    "d": "No, not for the current Unity Editor plugin. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer.",
+    "x": "Do I need a GPU? No, not for the current Unity Editor plugin. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer. FAQ - Models and hardware"
   },
   {
     "t": "How much memory and disk space do I need?",
     "c": "FAQ - Models and hardware",
     "u": "faq.html#faq-memory-disk-space",
     "k": "FAQ",
-    "d": "The published minimum is 16 GB of RAM, with 32 GB recommended, and 100 GB of disk space. Windows 10 or 11, 64-bit, is required.",
-    "x": "How much memory and disk space do I need? The published minimum is 16 GB of RAM, with 32 GB recommended, and 100 GB of disk space. Windows 10 or 11, 64-bit, is required. Larger models need more memory than smaller ones. The Downloads page summarises the full requirements and links to the project's own file. FAQ - Models and hardware"
+    "d": "For the current Unity Editor plugin, the published minimum is 16 GB of RAM, with 32 GB recommended, and 100 GB of disk space. Windows 10 or 11, 64-bit, is required.",
+    "x": "How much memory and disk space do I need? For the current Unity Editor plugin, the published minimum is 16 GB of RAM, with 32 GB recommended, and 100 GB of disk space. Windows 10 or 11, 64-bit, is required. Larger models need more memory than smaller ones. The Downloads page summarises the full requirements and links to the project's own file. No requirements have been announced for the upcoming products. FAQ - Models and hardware"
   },
   {
     "t": "Why is the model slow?",
@@ -355,16 +403,16 @@ window.REDFCU_SEARCH_INDEX = [
     "c": "FAQ - Models and hardware",
     "u": "faq.html#faq-cloud-project-files",
     "k": "FAQ",
-    "d": "The project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required.",
-    "x": "Does RedFCU send my Unity project to the cloud? The project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required. This site repeats that description without independently auditing the plugin or Ollama. Their behaviour is described by the project's documentation and by Ollama's, not by this page. See Privacy for what the website itself does. FAQ - Models and hardware"
+    "d": "For the current Unity Editor plugin, the project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required.",
+    "x": "Does RedFCU send my Unity project to the cloud? For the current Unity Editor plugin, the project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required. This site repeats that description without independently auditing the plugin or Ollama. Their behaviour is described by the project's documentation and by Ollama's, not by this page. No data-handling details have been published for the AI antivirus or VS Code Assistant. See Privacy for what the website itself does. FAQ - Models and hardware"
   },
   {
     "t": "Can I use RedFCU for commercial work?",
     "c": "FAQ - License and sharing",
     "u": "faq.html#faq-commercial-use",
     "k": "FAQ",
-    "d": "Yes. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work.",
-    "x": "Can I use RedFCU for commercial work? Yes. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work. It does not permit selling, renting, or charging a fee for copies of RedFCU, including a fee disguised as packaging, access, or distribution. FAQ - License and sharing"
+    "d": "Yes, for the current Unity Editor plugin. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work.",
+    "x": "Can I use RedFCU for commercial work? Yes, for the current Unity Editor plugin. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work. It does not permit selling, renting, or charging a fee for copies of RedFCU, including a fee disguised as packaging, access, or distribution. No commercial-use or licensing terms have been announced for the AI antivirus or VS Code Assistant. FAQ - License and sharing"
   },
   {
     "t": "Can I share RedFCU with a friend?",
@@ -420,15 +468,7 @@ window.REDFCU_SEARCH_INDEX = [
     "u": "faq.html#faq-get-help",
     "k": "FAQ",
     "d": "The RedFCU Discord (external site) is the project's main support channel and holds the complete installation walkthrough. Bugs and feature requests can go to GitHub Issues (external site).",
-    "x": "Where do I get help? The RedFCU Discord (external site) is the project's main support channel and holds the complete installation walkthrough. Bugs and feature requests can go to GitHub Issues (external site). Security issues should be reported privately in Discord rather than in a public channel or issue. Community & Support lists every destination. FAQ - Website and support"
-  },
-  {
-    "t": "Are other RedFCU products coming?",
-    "c": "FAQ - Website and support",
-    "u": "faq.html#faq-upcoming-products",
-    "k": "FAQ",
-    "d": "Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development.",
-    "x": "Are other RedFCU products coming? Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development. No download, release date, requirements list, or setup guide has been published for either product yet. The only RedFCU download available today is the Unity Editor plugin on Downloads. FAQ - Website and support"
+    "x": "Where do I get help? The RedFCU Discord (external site) is the project's main support channel and holds the complete installation walkthrough. Bugs and feature requests can go to GitHub Issues (external site). Security issues should be reported privately in Discord rather than in a public channel or issue. Community & Support lists every destination. Support today covers the current Unity Editor plugin. The AI antivirus and VS Code Assistant are still in development and have no setup help or support details published yet. FAQ - Website and support"
   },
   {
     "t": "Is RedFCU on the Unity Asset Store?",

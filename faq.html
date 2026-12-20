@@ -25,11 +25,11 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261219b">
-  <script src="assets/js/theme.js?v=20261219b"></script>
-  <script src="assets/js/main.js?v=20261219b" defer></script>
-  <script src="assets/js/staff.js?v=20261219b" defer></script>
-  <script src="assets/js/faq.js?v=20261219b" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220a">
+  <script src="assets/js/theme.js?v=20261220a"></script>
+  <script src="assets/js/main.js?v=20261220a" defer></script>
+  <script src="assets/js/staff.js?v=20261220a" defer></script>
+  <script src="assets/js/faq.js?v=20261220a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -89,7 +89,7 @@
       <div class="container">
         <p class="kicker">FAQ</p>
         <h1>Frequently asked questions</h1>
-        <p class="lede">Short answers about installing the Unity plugin, running local models, upcoming products, the license, and this website. The project's Discord server holds the full setup walkthrough.</p>
+        <p class="lede">Short answers about installing the Unity plugin, running local models, the AI antivirus and VS Code Assistant in development, the license, and this website. The project's Discord server holds the full setup walkthrough.</p>
       </div>
     </div>
 
@@ -123,11 +123,12 @@
             <div class="emoji-filters" role="group" aria-label="Filter FAQ by topic">
               <button class="emoji-chip is-active" type="button" data-faq-topic="all" aria-pressed="true">All topics</button>
               <button class="emoji-chip" type="button" data-faq-topic="start" aria-pressed="false">Getting started</button>
+              <button class="emoji-chip" type="button" data-faq-topic="upcoming" aria-pressed="false">Upcoming products</button>
               <button class="emoji-chip" type="button" data-faq-topic="models" aria-pressed="false">Models &amp; hardware</button>
               <button class="emoji-chip" type="button" data-faq-topic="license" aria-pressed="false">License</button>
               <button class="emoji-chip" type="button" data-faq-topic="site" aria-pressed="false">Website &amp; support</button>
             </div>
-            <p class="faq-filter-status" data-faq-status role="status" aria-live="polite">Showing all 21 questions.</p>
+            <p class="faq-filter-status" data-faq-status role="status" aria-live="polite">Showing all 26 questions.</p>
             <div class="faq-empty" data-faq-empty hidden>
               <p class="kicker">No matches</p>
               <h3>No questions match that search</h3>
@@ -144,16 +145,18 @@
               <details class="faq-item" id="faq-is-redfcu-free">
                 <summary>Is RedFCU free?</summary>
                 <div class="faq-answer">
-                  <p>Yes. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use.</p>
+                  <p>Yes, for the current Unity Editor plugin. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use.</p>
                   <p>Free does not mean open source. The RFCUFUL is a custom, source-available license that restricts public redistribution and the sale of copies. <a href="licensing.html">Read the license summary and full text</a>.</p>
+                  <p>Pricing and licensing for the AI antivirus and VS Code Assistant have not been announced yet.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="faq-account-api-key-subscription">
                 <summary>Do I need an account, an API key, or a subscription?</summary>
                 <div class="faq-answer">
-                  <p>No. The project's README describes RedFCU as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama.</p>
+                  <p>No, not for the current Unity Editor plugin. The project's README describes it as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama.</p>
                   <p>This website has no visitor accounts, no sign-in service, and no forms that send anything anywhere. A hidden panel for the project's own staff is described on <a href="privacy.html">Privacy</a>; it is a local preview tool and never contacts Discord or any other service.</p>
+                  <p>No account, API key, or subscription details have been announced for the AI antivirus or VS Code Assistant.</p>
                 </div>
               </details>
 
@@ -162,30 +165,84 @@
                 <div class="faq-answer">
                   <p>From the project's <a href="https://github.com/TXSRP/CodePilot/releases/latest" target="_blank" rel="noopener">latest GitHub release<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. The current release is <span data-release="v-version">v4.5.0</span>, published on <span data-release="date">6 December 2026</span>, and the package is <code data-release="package">RedFCU-AI.unitypackage</code> (about <span data-release="size">385&nbsp;KB</span>).</p>
                   <p>This site hosts no copy of the package and does not link to mirrors. A Unity Asset Store listing is in preparation, with no store link yet. <a href="downloads.html">Downloads</a> lists the release and the requirements.</p>
+                  <p>No download exists for the AI antivirus or VS Code Assistant yet.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="faq-internet-connection">
                 <summary>Does RedFCU need an internet connection?</summary>
                 <div class="faq-answer">
-                  <p>The first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so RedFCU does not depend on a cloud AI service.</p>
-                  <p>This site does not claim that every feature works offline. What a model needs depends on the model and on your computer.</p>
+                  <p>For the current Unity Editor plugin, the first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so the plugin does not depend on a cloud AI service.</p>
+                  <p>This site does not claim that every feature works offline. What a model needs depends on the model and on your computer. No connectivity details have been published for the AI antivirus or VS Code Assistant.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="faq-unity-versions">
                 <summary>Which Unity versions are supported?</summary>
                 <div class="faq-answer">
-                  <p>The published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.</p>
-                  <p>The full requirements are in the project's <a href="https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md" target="_blank" rel="noopener">Computer Specs file<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>, which takes precedence if it differs from this page.</p>
+                  <p>For the current Unity Editor plugin, the published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.</p>
+                  <p>The full requirements are in the project's <a href="https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md" target="_blank" rel="noopener">Computer Specs file<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>, which takes precedence if it differs from this page. No requirements have been announced for the AI antivirus or VS Code Assistant.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="faq-macos-linux">
                 <summary>Does it work on macOS or Linux?</summary>
                 <div class="faq-answer">
-                  <p>The published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published, so this site does not claim either works.</p>
-                  <p>If you want to run it on another platform, ask in the project's Discord before relying on it.</p>
+                  <p>For the current Unity Editor plugin, the published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published for the plugin, so this site does not claim either works.</p>
+                  <p>If you want to run the plugin on another platform, ask in the project's Discord before relying on it. No platform support has been announced for the AI antivirus or VS Code Assistant.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="faq-group" data-faq-group="upcoming" aria-labelledby="faq-upcoming">
+            <h2 id="faq-upcoming">Upcoming products</h2>
+            <div class="faq-list">
+              <details class="faq-item" id="faq-upcoming-products">
+                <summary>Are other RedFCU products coming?</summary>
+                <div class="faq-answer">
+                  <p>Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development.</p>
+                  <p>No download, release date, feature list, requirements list, or setup guide has been published for either product yet. The only RedFCU download available today is the Unity Editor plugin on <a href="downloads.html">Downloads</a>.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-ai-antivirus">
+                <summary>What is the RedFCU AI Antivirus?</summary>
+                <div class="faq-answer">
+                  <p>RedFCU is building an AI antivirus. It is in development and announced as coming soon, but it is not available to download yet.</p>
+                  <p>No release date, feature list, requirements list, or setup guide has been published for it yet. This site makes no protection or performance claims for it.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-vscode-assistant">
+                <summary>What is the RedFCU VS Code Assistant?</summary>
+                <div class="faq-answer">
+                  <p>RedFCU is building a VS Code Assistant. It is in development and announced as coming soon, but it is not available to download yet.</p>
+                  <p>No release date, feature list, requirements list, or setup guide has been published for it yet. This site makes no claims about how it will work or which VS Code versions it will support.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-upcoming-download">
+                <summary>Can I download the AI antivirus or VS Code Assistant yet?</summary>
+                <div class="faq-answer">
+                  <p>No. Both products are in development and coming soon. No download link, package, or setup guide exists for either of them yet.</p>
+                  <p>The only RedFCU download available today is the current Unity Editor plugin on <a href="downloads.html">Downloads</a>. This website has no pre-order, waitlist, or sign-up form for the upcoming products.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-upcoming-requirements">
+                <summary>What will the AI antivirus and VS Code Assistant require?</summary>
+                <div class="faq-answer">
+                  <p>No requirements have been published for either product yet. That includes system requirements, hardware needs, platform support, and any model or runtime setup.</p>
+                  <p>The requirements on <a href="downloads.html">Downloads</a> apply only to the current Unity Editor plugin and Ollama. Do not assume the upcoming products need the same setup.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-upcoming-license">
+                <summary>Will the AI antivirus and VS Code Assistant be free or use the same license?</summary>
+                <div class="faq-answer">
+                  <p>The project has not announced pricing, licensing, or availability terms for either product yet, so that cannot be confirmed. The RedFCU Free Use License (RFCUFUL) 1.0.0 governs the current Unity Editor plugin and the materials expressly identified as governed by it.</p>
+                  <p><a href="licensing.html">Licensing</a> explains the license and its scope.</p>
                 </div>
               </details>
             </div>
@@ -205,15 +262,15 @@
               <details class="faq-item" id="faq-gpu">
                 <summary>Do I need a GPU?</summary>
                 <div class="faq-answer">
-                  <p>No. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer.</p>
+                  <p>No, not for the current Unity Editor plugin. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="faq-memory-disk-space">
                 <summary>How much memory and disk space do I need?</summary>
                 <div class="faq-answer">
-                  <p>The published minimum is 16&nbsp;GB of RAM, with 32&nbsp;GB recommended, and 100&nbsp;GB of disk space. Windows 10 or 11, 64-bit, is required.</p>
-                  <p>Larger models need more memory than smaller ones. The <a href="downloads.html">Downloads</a> page summarises the full requirements and links to the project's own file.</p>
+                  <p>For the current Unity Editor plugin, the published minimum is 16&nbsp;GB of RAM, with 32&nbsp;GB recommended, and 100&nbsp;GB of disk space. Windows 10 or 11, 64-bit, is required.</p>
+                  <p>Larger models need more memory than smaller ones. The <a href="downloads.html">Downloads</a> page summarises the full requirements and links to the project's own file. No requirements have been announced for the upcoming products.</p>
                 </div>
               </details>
 
@@ -228,8 +285,8 @@
               <details class="faq-item" id="faq-cloud-project-files">
                 <summary>Does RedFCU send my Unity project to the cloud?</summary>
                 <div class="faq-answer">
-                  <p>The project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required.</p>
-                  <p>This site repeats that description without independently auditing the plugin or Ollama. Their behaviour is described by the project's documentation and by Ollama's, not by this page. See <a href="privacy.html">Privacy</a> for what the website itself does.</p>
+                  <p>For the current Unity Editor plugin, the project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required.</p>
+                  <p>This site repeats that description without independently auditing the plugin or Ollama. Their behaviour is described by the project's documentation and by Ollama's, not by this page. No data-handling details have been published for the AI antivirus or VS Code Assistant. See <a href="privacy.html">Privacy</a> for what the website itself does.</p>
                 </div>
               </details>
             </div>
@@ -241,8 +298,8 @@
               <details class="faq-item" id="faq-commercial-use">
                 <summary>Can I use RedFCU for commercial work?</summary>
                 <div class="faq-answer">
-                  <p>Yes. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work.</p>
-                  <p>It does not permit selling, renting, or charging a fee for copies of RedFCU, including a fee disguised as packaging, access, or distribution.</p>
+                  <p>Yes, for the current Unity Editor plugin. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work.</p>
+                  <p>It does not permit selling, renting, or charging a fee for copies of RedFCU, including a fee disguised as packaging, access, or distribution. No commercial-use or licensing terms have been announced for the AI antivirus or VS Code Assistant.</p>
                 </div>
               </details>
 
@@ -304,14 +361,7 @@
                 <div class="faq-answer">
                   <p>The <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">RedFCU Discord<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> is the project's main support channel and holds the complete installation walkthrough. Bugs and feature requests can go to <a href="https://github.com/TXSRP/CodePilot/issues" target="_blank" rel="noopener">GitHub Issues<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>.</p>
                   <p>Security issues should be reported privately in Discord rather than in a public channel or issue. <a href="community.html">Community &amp; Support</a> lists every destination.</p>
-                </div>
-              </details>
-
-              <details class="faq-item" id="faq-upcoming-products">
-                <summary>Are other RedFCU products coming?</summary>
-                <div class="faq-answer">
-                  <p>Yes. RedFCU is developing an AI antivirus and a VS Code Assistant. Both are announced as coming soon and are still in development.</p>
-                  <p>No download, release date, requirements list, or setup guide has been published for either product yet. The only RedFCU download available today is the Unity Editor plugin on <a href="downloads.html">Downloads</a>.</p>
+                  <p>Support today covers the current Unity Editor plugin. The AI antivirus and VS Code Assistant are still in development and have no setup help or support details published yet.</p>
                 </div>
               </details>
 
@@ -361,7 +411,7 @@
           <h2>Socials</h2>
           <ul>
             <li><a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
-            <li><a href="https://yapin.gg/invite/RedFCU" target="_blank" rel="noopener">Yapin<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://www.youtube.com/@Red-Federal-Code-Union" target="_blank" rel="noopener">YouTube<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://x.com/Red_FCU" target="_blank" rel="noopener">X<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://github.com/TXSRP/Red-Federal-Code-Union" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>

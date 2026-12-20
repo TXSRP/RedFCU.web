@@ -1,0 +1,8 @@
+{
+  "_help": "This file controls the Yapin invite link shown across the site. Both the new and old invite links stay listed here so staff can switch between them. Set \"useNewInvite\" to true to show the new invite link, or false to show the old link again. Edit it, commit it, and GitHub Pages publishes the change. The staff panel (Left Alt + F2) previews the switch and writes a copy of this file for you.",
+  "yapin": {
+    "newInvite": "https://yapin.gg/invite/CKgjRGCWEQ",
+    "oldInvite": "https://yapin.gg/invite/RedFCU",
+    "useNewInvite": true
+  }
+}

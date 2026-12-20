@@ -1,6 +1,6 @@
 {
   "_help": {
-    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Verified Creator, Verified Project, and Verified Community application review tools, the verification withdrawal tool, blacklist management, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
+    "whatThisFileIs": "The list of accounts that may open the hidden staff panel (Left Alt + F2), which covers the release preview, the Yapin invite link switch, the Verified Creator, Verified Project, and Verified Community application review tools, the verification withdrawal tool, blacklist management, and hiring. It is a plain public file, so it must never contain passwords, tokens, email addresses, or anything private. Only public profile details belong here.",
     "whatItIsNot": "This is not a login service. The site has no backend and does not contact Discord, so an entry here cannot prove who someone is. It is an allowlist that keeps the panel out of casual hands, nothing more. Never put anything confidential behind it: the panel only changes what one browser displays.",
     "fields": {
       "username": "Discord username, without the @. Matched case-insensitively. Required unless you only use userId.",
@@ -12,7 +12,7 @@
     },
     "ranks": {
       "viewer": "Read only. Opens the panel and sees the published release, but every field is disabled.",
-      "editor": "Can preview release changes in the browser, and download or copy the release.json they produce.",
+      "editor": "Can preview release changes and the Yapin invite link switch in the browser, and download or copy the release.json and links.json they produce.",
       "maintainer": "Everything editor can do, plus replacing their own staff code.",
       "admin": "Everything maintainer can do, plus replacing any staff code except the owner's, reviewing Verified Creator, Verified Project, and Verified Community applications, withdrawing a verification, and managing the public blacklist.",
       "owner": "Everything admin can do, plus hiring new accounts and replacing the owner's own code. Keep exactly one owner."

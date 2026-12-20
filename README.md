@@ -14,7 +14,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `home.html` | Home | Product homepage: what RedFCU is, the AI antivirus and VS Code Assistant in development, Unity/Ollama setup flow, and the current release. |
 | `getting-started.html` | Getting Started | Import the current Unity package, install Ollama, pull a model, and connect the two. Scoped to the Unity plugin; the upcoming products are not covered. |
 | `downloads.html` | Downloads | Current RedFCU Unity Editor plugin from GitHub, its SHA-256 checksum, release history table, requirements summary, Ollama listed separately, and a coming-soon notice for the AI antivirus and VS Code Assistant with no download files. |
-| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, upcoming products, and what the name does and does not mean. Includes in-page search, topic filters, and a shareable direct link on every question. |
+| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, the AI antivirus and VS Code Assistant in development, and what the name does and does not mean. Includes in-page search, topic filters, and a shareable direct link on every question. |
 | `troubleshooting.html` | Troubleshooting | Setup checks, Ollama connection, performance, and what to include in a report. |
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
@@ -80,6 +80,7 @@ RedFCU.web/
     │   └── styles.css
     ├── data/
     │   ├── release.json
+    │   ├── links.json
     │   ├── staff.json
     │   └── blacklist.json
     ├── img/
@@ -120,9 +121,10 @@ RedFCU.web/
 - `assets/js/graphics.js` - drives the random color picker on `graphics-guide.html`: random base color, HEX/RGB/HSL values, a five-color palette, and copyable CSS variables. Runs entirely in the browser.
 - `assets/js/search-index.js` - the embedded local search index used by `search.html`. It is plain JavaScript (not a fetched JSON file) so search works from `file://` as well as GitHub Pages. Regenerate or edit it when page titles, FAQ answers, or programs change.
 - `assets/js/search.js` - reads the local index, matches queries in the browser, and renders results. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, applies the active Yapin invite link from `links.json` to every `[data-yapin-link]` anchor, builds the hidden staff panel (Left Alt + F2), and provides the editor Yapin link switch, the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
 - `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
+- `assets/data/links.json` - the Yapin invite links. It keeps both the new invite (`https://yapin.gg/invite/CKgjRGCWEQ`) and the old invite (`https://yapin.gg/invite/RedFCU`), and `yapin.useNewInvite` chooses which one appears on `socials.html` and every footer. Set it to `true` for the new link or `false` for the old link. Every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
 - `assets/data/blacklist.json` - the public blacklist entries shown on `blacklist.html`. Each entry has `type` (`user` or `company`), `name` (public username or company name), `reason`, and `date` (`YYYY-MM-DD`). Only public names and reasons belong here, never private or personal information.
 - `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png`, `redfcu-verified-project-badge.png`, and `redfcu-verified-community-badge.png` are the three 512px badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are `true` because those PNGs are present. If either file is ever removed, set its constant back to `false` so the panel shows a note instead of requesting a missing file.
@@ -148,9 +150,10 @@ The long name uses words, but the site only ever renders the **short** name in t
 - `RedFCU-AI.unitypackage` - the actual package file name in the current release. Releases before 4.0 used `Codepilot-AI.unitypackage`, which stays as it is in those older downloads.
 - `https://github.com/TXSRP/CodePilot` (and its `/releases`, `/issues` paths) - the actual repository.
 - `CodePilot-Unity.AI@proton.me` - the real contact address.
-- `codepilot-theme`, `codepilot-staff`, `codepilot-release-draft` - local storage keys. Renaming them would silently sign staff out and reset visitor themes.
 
-The license is not on that list. It is the **RedFCU Free Use License (RFCUFUL) 1.0.0**, reproduced in full on `licensing.html`. Only the repository URL, the package file name, the contact address, and the storage keys still carry the earlier name.
+Local storage keys use the current `redfcu-` prefix: `redfcu-theme`, `redfcu-staff`, `redfcu-release-draft`, `redfcu-links-draft`, and `redfcu-blacklist-draft`. Renaming them would silently sign staff out and reset visitor themes.
+
+The license is not on that list. It is the **RedFCU Free Use License (RFCUFUL) 1.0.0**, reproduced in full on `licensing.html`. Only the repository URL, the package file name, and the contact address still carry the earlier name.
 
 `downloads.html` carries a short note saying that the repository and the package file name still use the earlier name, so the mismatch is explained rather than hidden. `licensing.html` reproduces the license text as supplied by the rights holder.
 
@@ -196,7 +199,7 @@ When a program opens:
 
 ### FAQ search, site search, and reporting guidance
 
-- `faq.html` keeps all 21 questions in four topic groups (`data-faq-group="start"`, `models`, `license`, `site`). `assets/js/faq.js` adds the search box, topic chips, result status, and empty state. Every question is a `<details class="faq-item">` with its own `id` (for example `faq-is-redfcu-free` and `faq-which-models`); the script appends a visible direct link to each answer and opens the matching question when a `#faq-...` URL is opened. Do not reuse a topic heading's `id` on a question. The FAQ search always runs in the browser against the page's own text.
+- `faq.html` keeps all 26 questions in five topic groups (`data-faq-group="start"`, `upcoming`, `models`, `license`, `site`). `assets/js/faq.js` adds the search box, topic chips, result status, and empty state. Every question is a `<details class="faq-item">` with its own `id` (for example `faq-is-redfcu-free` and `faq-which-models`); the script appends a visible direct link to each answer and opens the matching question when a `#faq-...` URL is opened. Do not reuse a topic heading's `id` on a question. The FAQ search always runs in the browser against the page's own text. The `upcoming` group answers questions about the AI antivirus and VS Code Assistant without announcing downloads, release dates, requirements, features, pricing, or license terms that the project has not published.
 - `search.html` uses `assets/js/search-index.js` and `assets/js/search.js`. The index is a plain JavaScript array covering all public pages plus individual entries for each FAQ question and each program card, so results can deep-link straight to a question or card. Because it is a script rather than a fetched JSON file, search works from `file://`. Regenerate the index (or edit it by hand) when page titles, descriptions, FAQ answers, or programs change.
 - `blacklist.html` includes a **How to report** section (`#how-to-report`) with three cards: what to send staff, what never to send, and what happens with a report, plus where to send a report. Keep it consistent with the legal notice and the blacklist scope list. The section never asks for physical addresses, phone numbers, IP addresses, SSNs, driver's license/state ID numbers, last names, or middle names.
 - `graphics-guide.html` teaches how to make thumbnails, PFPs, and icons with free apps, includes a random color picker (`assets/js/graphics.js`), lists AI image maker websites with warnings about their terms, private uploads, and badge forgery, and keeps the badge rules linked to `verification.html`. External app and AI-site links open in a new tab with `rel="noopener"`; RedFCU does not control or endorse those services.
@@ -217,7 +220,7 @@ Notes:
 - The theme toggle starts from your operating system's light/dark setting. Your manual choice is remembered in the browser.
 - Narrow the browser window (or use the browser's responsive view) to check the mobile navigation.
 - **`404.html` previews from disk like any other page.** Every link on it is relative, so it renders when opened straight from the folder. A small script in its `<head>` supplies the site root only when GitHub Pages answers for a missing address deeper than one folder (for example `…/RedFCU.web/old/page`), where relative links would otherwise resolve inside the missing path.
-- **The release numbers still work from disk, but the staff list does not load.** Browsers block `fetch` for files opened with `file://`, so `release.json` and `staff.json` cannot be read. The pages then keep the fallback numbers written into the HTML, which match `release.json` at the time of writing. The staff panel offers a **Load staff.json from disk** button for exactly this case. The Blacklist page cannot read `blacklist.json` from disk either and shows an explanation instead of the list; the staff panel's blacklist tool offers **Load blacklist.json from disk** for that case. Everything works normally when the site is served over HTTP, as GitHub Pages does.
+- **The release numbers and Yapin link still work from disk, but the staff list does not load.** Browsers block `fetch` for files opened with `file://`, so `release.json`, `links.json`, and `staff.json` cannot be read. The pages then keep the fallback numbers written into the HTML, which match `release.json` at the time of writing, and the new Yapin invite written into the HTML. The staff panel offers **Load staff.json from disk** and **Load links.json from disk** for exactly this case. The Blacklist page cannot read `blacklist.json` from disk either and shows an explanation instead of the list; the staff panel's blacklist tool offers **Load blacklist.json from disk** for that case. Everything works normally when the site is served over HTTP, as GitHub Pages does.
 
 ---
 
@@ -300,12 +303,14 @@ These are the destinations the site uses. They are all real, public pages, verif
 | Computer specs | `https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md` | `downloads.html`, `faq.html`, `troubleshooting.html` |
 | README | `https://github.com/TXSRP/CodePilot#readme` | `getting-started.html` |
 | Discord (main support server) | `https://discord.gg/Hj7wKR7rqj` | `getting-started.html`, `community.html`, `faq.html`, `troubleshooting.html`, `socials.html`, and the footer |
-| Yapin (second support server) | `https://yapin.gg/invite/RedFCU` | `socials.html` and the footer |
+| Yapin (second support server) | `https://yapin.gg/invite/CKgjRGCWEQ` (active) | `socials.html` and the footer |
 | YouTube | `https://www.youtube.com/@Red-Federal-Code-Union` | `socials.html` and the footer |
 | X | `https://x.com/Red_FCU` | `socials.html` and the footer |
 | GitHub (RedFCU organization) | `https://github.com/TXSRP/Red-Federal-Code-Union` | `socials.html` and the footer |
 
 There is no longer an affiliation link. `codepilot.com` is not referenced anywhere on the site, because the project is no longer presented as a near-namesake of that company: it has its own name, and the notice warns against confusion with any similarly named organisation instead.
+
+The Yapin invite is controlled by `assets/data/links.json`. It stores both invites: `newInvite` is `https://yapin.gg/invite/CKgjRGCWEQ` and `oldInvite` is `https://yapin.gg/invite/RedFCU`. When `useNewInvite` is `true`, every Yapin link on the site uses the new invite. When it is `false`, every Yapin link switches back to the old invite from the same file without either address being deleted. Staff editors can preview either choice in the panel and download `links.json` to publish it.
 
 The download buttons point at `releases/latest` rather than at a file, so they keep working after every new release. That is deliberate: do not replace them with a link to a single `.unitypackage` unless you want that version pinned forever.
 
@@ -364,6 +369,25 @@ The Ollama installer link (`https://ollama.com/download/OllamaSetup.exe`) and th
 
 The text between the tags is the fallback used when JavaScript is off. Keep it roughly current, but do not hand-edit it on every release.
 
+### Yapin invite link
+
+`assets/data/links.json` holds both Yapin invites and the boolean that chooses between them:
+
+```json
+{
+  "yapin": {
+    "newInvite": "https://yapin.gg/invite/CKgjRGCWEQ",
+    "oldInvite": "https://yapin.gg/invite/RedFCU",
+    "useNewInvite": true
+  }
+}
+```
+
+- `useNewInvite: true` shows the new invite everywhere. `useNewInvite: false` shows the old invite everywhere.
+- Both URLs stay in the file so the old link can be turned back on later, or the new one brought back, without editing the HTML.
+- Every Yapin anchor carries `data-yapin-link`, and `staff.js` applies the active URL from this file. The `href` written into the HTML is the fallback for JavaScript being off or the page being opened from disk.
+- Editor rank and above can open the panel, choose `true` or `false`, preview the change on the page, and select **Download links.json** to replace the file in the repository.
+
 ### The staff panel
 
 Press **Left Alt + F2** on any page. The panel is built by `staff.js`, so pages need no extra markup, and it stays out of the way until someone uses the key combination.
@@ -372,7 +396,8 @@ Press **Left Alt + F2** on any page. The panel is built by `staff.js`, so pages 
 2. If that account has a `codeHash`, the panel asks for its staff code.
 3. Change the version, date, package name, size, and SHA-256 checksum. **Preview on this page** applies them immediately and remembers them in that browser.
 4. **Download release.json** produces the exact file to replace `assets/data/release.json` in the repository. Commit it, and GitHub Pages publishes the change for everyone.
-5. **Sign out**, or wait twelve hours, and the browser shows the published values again.
+5. Open **Yapin invite link** and choose `true` for the new invite or `false` for the old invite. The change previews immediately on the page. **Download links.json** produces the exact file to replace `assets/data/links.json`, then commit it.
+6. **Sign out**, or wait twelve hours, and the browser shows the published values again.
 
 While a preview is active, a "Staff preview" button sits in the bottom-left corner, and every version number on the page is dotted-underlined and clicks back to the panel.
 
@@ -384,7 +409,7 @@ Be clear about this with anyone who asks:
 
 - **It is not Discord sign-in.** There is no OAuth, no client ID, and no request to Discord. The site has no backend, and adding one would break the static-file constraint.
 - **It is not authentication.** `staff.json` is public. Anyone can read which names are allowed, and a name-only account can be used by anyone who types it. Do not put anything private behind the panel; there is nothing private to put there.
-- **It is not publishing.** Edits live in one browser's local storage. Visitors see a change only after `release.json` is committed.
+- **It is not publishing.** Edits live in one browser's local storage. Visitors see a change only after `release.json` or `links.json` is committed.
 - **The optional staff code is a speed bump, not a password.** Codes are stored as PBKDF2-SHA256 values with 600,000 iterations and a per-account salt, so the public file cannot be used to read a code back and an offline guess is deliberately expensive. It is still a browser-only check with no backend, so treat it as a lock on a cupboard, not on a vault.
 
 If real sign-in is ever required, it needs a backend or a GitHub token flow, and the Privacy page and the "no accounts" wording would have to change with it.
@@ -410,7 +435,7 @@ The generated code is six random words plus four digits, for example `sample-wor
 
 Ranks, weakest first. Each one adds exactly one power:
 
-| Rank | Preview release changes | Review applications | Withdraw verifications | Manage blacklist | Replace own code | Replace other codes | Hire |
+| Rank | Preview release and Yapin link | Review applications | Withdraw verifications | Manage blacklist | Replace own code | Replace other codes | Hire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `viewer` | no - read only | no | no | no | no | no | no |
 | `editor` | yes | no | no | no | no | no | no |
@@ -420,7 +445,7 @@ Ranks, weakest first. Each one adds exactly one power:
 
 An unknown or missing `role` is treated as `viewer`, so a typo never grants more than intended. Keep exactly one owner.
 
-The panel enforces the rank when someone signs in: a `viewer` sees the release numbers with every field disabled, an `editor` gets no **Replace a staff code** section, the **Blacklisted users and companies** section only appears for admin and owner, and the **New staff account** section only appears for the owner. The check runs in the browser against the public file, so it is a speed bump for casual use, not real access control. Someone who copies the site and edits their own copy can change the file; they still cannot change yours.
+The panel enforces the rank when someone signs in: a `viewer` sees the release numbers with every field disabled and no Yapin link switch, an `editor` gets no **Replace a staff code** section, the **Blacklisted users and companies** section only appears for admin and owner, and the **New staff account** section only appears for the owner. The check runs in the browser against the public file, so it is a speed bump for casual use, not real access control. Someone who copies the site and edits their own copy can change the file; they still cannot change yours.
 
 **Before publishing the site, check the account list.** A name-only account (an empty `codeHash`) can be used by anyone who reads the file. The current list holds the owner account with a PBKDF2 code.
 
@@ -641,7 +666,7 @@ What that means for editing the site:
 
 - Keep pages static. Do not add a framework, build step, package manager, or backend.
 - Do not add analytics, advertising, tracking pixels, contact forms, accounts, cookies, or third-party scripts. The Privacy page describes the current behavior and would need updating if that changes. The staff panel is the one form-like element, it is local-only, and it is documented in section 10.
-- Three local storage keys exist, all written inside `try`/`catch` blocks so blocked storage does not break the page: `codepilot-theme` (`light` or `dark`), `codepilot-staff` (staff session, twelve hours), and `codepilot-release-draft` (a local preview of edited release numbers).
+- Five local storage keys exist, all written inside `try`/`catch` blocks so blocked storage does not break the page: `redfcu-theme` (`light` or `dark`), `redfcu-staff` (staff session, twelve hours), `redfcu-release-draft` (a local preview of edited release numbers), `redfcu-links-draft` (a local preview of the chosen Yapin invite), and `redfcu-blacklist-draft` (a local working copy of blacklist entries).
 - Keep the two light-theme token blocks in `styles.css` in sync: one is for the system preference, the other for the manual toggle.
 - All internal links are relative, on every page including `404.html`, so the site works from disk and under any GitHub Pages subpath.
 - When adding a page, copy the legal notice, header, and footer from an existing page, update the `<title>`, meta description, Open Graph title/description, and `aria-current="page"`, and add the page to the navigation, the footer "Site" column, and the `404.html` links where appropriate.
@@ -650,6 +675,7 @@ What that means for editing the site:
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`, `sha256`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
+- Yapin invite links come from `assets/data/links.json` (section 10). Do not hard-code a Yapin invite URL in new anchors: add `data-yapin-link` and let `staff.js` apply the active URL. The `href` in the HTML is only the fallback.
 - When page content changes, refresh `assets/js/search-index.js` and keep `sitemap.xml` current when pages are added or renamed. Keep the absolute URLs in the canonical links, Open Graph/Twitter tags, `sitemap.xml`, and `robots.txt` pointed at `https://txsrp.github.io/RedFCU.web/`.
 - External AI image websites and graphics apps on `graphics-guide.html` are linked as unaffiliated third parties with `target="_blank" rel="noopener"`. Do not claim RedFCU owns them or guarantees their terms, pricing, or output.
 - The floating `?` button at the bottom right is built by `main.js` on every page, including `index.html`. Its dated changelog entries and quick links are the `changelogEntries` and `quickLinks` arrays near the bottom of `main.js`; update them when site changes or release details change. The panel closes with Escape, its close button, or a click outside it.

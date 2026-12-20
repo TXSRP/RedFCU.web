@@ -1,35 +1,42 @@
 /*
- * RedFCU website - release data and the hidden staff panel.
+ * RedFCU website - release and link data and the hidden staff panel.
  *
  * Two jobs:
- *   1. Load assets/data/release.json and fill every [data-release] element,
- *      so the current version lives in one file instead of five pages.
+ *   1. Load assets/data/release.json and assets/data/links.json and fill
+ *      every [data-release] element and [data-yapin-link] anchor, so the
+ *      current version and active Yapin invite live in data files.
  *   2. Provide the staff panel behind Left Alt + F2: release preview,
- *      application review, verification withdrawal, blacklist management,
- *      and hiring.
+ *      Yapin invite link switch, application review, verification
+ *      withdrawal, blacklist management, and hiring.
  *
  * The panel is a local tool, not an authentication system. The
  * account list in assets/data/staff.json is a public file, and anything
- * edited here is stored in this browser only until release.json is
+ * edited here is stored in this browser only until the data files are
  * published. Nothing is sent anywhere; every request is same-origin.
  */
 (function () {
   "use strict";
 
   var RELEASE_PATH = "assets/data/release.json";
+  var LINKS_PATH = "assets/data/links.json";
   var STAFF_PATH = "assets/data/staff.json";
   var BLACKLIST_PATH = "assets/data/blacklist.json";
   var STORAGE_SESSION = "redfcu-staff";
   var STORAGE_DRAFT = "redfcu-release-draft";
+  var STORAGE_LINKS_DRAFT = "redfcu-links-draft";
   var STORAGE_BLACKLIST_DRAFT = "redfcu-blacklist-draft";
   var SESSION_HOURS = 12;
+
+  var YAPIN_NEW_INVITE = "https://yapin.gg/invite/CKgjRGCWEQ";
+  var YAPIN_OLD_INVITE = "https://yapin.gg/invite/RedFCU";
+  var YAPIN_INVITE_RE = /^https:\/\/yapin\.gg\/invite\/[A-Za-z0-9_-]+$/;
 
   var VERSION_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
   var DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
   /* Staff ranks, weakest first. Each step adds exactly one power:
        viewer      read the panel only
-       editor      preview release changes
+       editor      preview release changes and the Yapin invite link
        maintainer  also replace their own staff code
        admin       also replace other people's codes (not the owner's),
                    review applications, and manage the public blacklist
@@ -60,6 +67,14 @@
     sha256: "ed3e8d31fc37a453163e718c297c4beae04d93822895595045aa50d0baedbbb9"
   };
 
+  var FALLBACK_LINKS = {
+    yapin: {
+      newInvite: YAPIN_NEW_INVITE,
+      oldInvite: YAPIN_OLD_INVITE,
+      useNewInvite: true
+    }
+  };
+
   var root = document.documentElement;
   var body = document.body;
 
@@ -78,6 +93,8 @@
   var session = null;
   var baseRelease = FALLBACK_RELEASE;
   var draft = null;
+  var baseLinks = FALLBACK_LINKS;
+  var linksDraft = null;
   var roster = null;
   var ui = {};
   var badge = null;
@@ -204,6 +221,101 @@
       sizeKB: size,
       sha256: digest
     };
+  }
+
+  function isYapinInvite(url) {
+    return YAPIN_INVITE_RE.test(String(url || "").trim());
+  }
+
+  function sanitiseLinks(data) {
+    if (!data || typeof data !== "object") {
+      return null;
+    }
+
+    var yapin = data.yapin && typeof data.yapin === "object" ? data.yapin : null;
+
+    if (!yapin) {
+      return null;
+    }
+
+    var newInvite = String(yapin.newInvite || "").trim();
+    var oldInvite = String(yapin.oldInvite || "").trim();
+
+    if (!isYapinInvite(newInvite) || !isYapinInvite(oldInvite)) {
+      return null;
+    }
+
+    if (newInvite === oldInvite || typeof yapin.useNewInvite !== "boolean") {
+      return null;
+    }
+
+    return {
+      yapin: {
+        newInvite: newInvite,
+        oldInvite: oldInvite,
+        useNewInvite: yapin.useNewInvite
+      }
+    };
+  }
+
+  function cloneLinks(links) {
+    return {
+      yapin: {
+        newInvite: links.yapin.newInvite,
+        oldInvite: links.yapin.oldInvite,
+        useNewInvite: links.yapin.useNewInvite
+      }
+    };
+  }
+
+  function linksPayload(links) {
+    var yapin = links.yapin;
+
+    return {
+      yapin: {
+        newInvite: yapin.newInvite,
+        oldInvite: yapin.oldInvite,
+        useNewInvite: Boolean(yapin.useNewInvite)
+      }
+    };
+  }
+
+  function linksSignature(links) {
+    var yapin = links.yapin;
+    return (
+      yapin.newInvite +
+      "|" +
+      yapin.oldInvite +
+      "|" +
+      (yapin.useNewInvite ? "true" : "false")
+    );
+  }
+
+  function activeYapinInvite(links) {
+    var yapin = links.yapin;
+    return yapin.useNewInvite ? yapin.newInvite : yapin.oldInvite;
+  }
+
+  var LINKS_HELP =
+    "This file controls the Yapin invite link shown across the site. Both the new and old invite " +
+    "links stay listed here so staff can switch between them. Set \"useNewInvite\" to true to show " +
+    "the new invite link, or false to show the old link again. Edit it, commit it, and GitHub Pages " +
+    "publishes the change. The staff panel (Left Alt + F2) previews the switch and writes a copy of " +
+    "this file for you.";
+
+  function linksFileText(links) {
+    var payload = linksPayload(links);
+
+    return (
+      JSON.stringify(
+        {
+          _help: LINKS_HELP,
+          yapin: payload.yapin
+        },
+        null,
+        2
+      ) + "\n"
+    );
   }
 
   var KDF = {
@@ -432,6 +544,62 @@
     return session && draft ? draft : baseRelease;
   }
 
+  function activeLinks() {
+    return session && linksDraft ? linksDraft : baseLinks;
+  }
+
+  function linksIsPreviewing() {
+    return Boolean(
+      session &&
+        linksDraft &&
+        linksSignature(linksDraft) !== linksSignature(baseLinks)
+    );
+  }
+
+  function applyYapinLinks(links) {
+    var url = activeYapinInvite(links);
+    var nodes = document.querySelectorAll("[data-yapin-link]");
+
+    for (var i = 0; i < nodes.length; i += 1) {
+      nodes[i].setAttribute("href", url);
+    }
+  }
+
+  function syncLinksUI() {
+    if (!ui.linksUseNew) {
+      return;
+    }
+
+    var active = activeLinks();
+    var previewing = linksIsPreviewing();
+
+    ui.linksUseNew.value = active.yapin.useNewInvite ? "true" : "false";
+
+    if (ui.linksActive) {
+      ui.linksActive.textContent = activeYapinInvite(active);
+    }
+
+    if (ui.linksPublished) {
+      ui.linksPublished.textContent = baseLinks.yapin.useNewInvite
+        ? "true (new link)"
+        : "false (old link)";
+    }
+
+    if (ui.linksSummary) {
+      ui.linksSummary.hidden = !previewing;
+    }
+
+    if (ui.linksReset) {
+      ui.linksReset.disabled = !previewing;
+    }
+  }
+
+  function refreshLinks() {
+    applyYapinLinks(activeLinks());
+    syncLinksUI();
+    refreshStaffBadge();
+  }
+
   function setStaffOn(on) {
     if (on) {
       root.classList.add("staff-on");
@@ -440,7 +608,7 @@
     }
   }
 
-  function showBadge(data) {
+  function ensureBadge() {
     if (!badge) {
       badge = document.createElement("button");
       badge.type = "button";
@@ -451,12 +619,28 @@
       document.body.appendChild(badge);
     }
 
-    badge.textContent = "Staff preview: v" + data.version;
-    badge.setAttribute(
+    return badge;
+  }
+
+  function showBadge(data) {
+    var node = ensureBadge();
+
+    node.textContent = "Staff preview: v" + data.version;
+    node.setAttribute(
       "aria-label",
       "Open the staff panel. This browser is previewing version " +
         data.version +
         "."
+    );
+  }
+
+  function showLinksBadge() {
+    var node = ensureBadge();
+
+    node.textContent = "Staff preview: Yapin link";
+    node.setAttribute(
+      "aria-label",
+      "Open the staff panel. This browser is previewing a Yapin invite link."
     );
   }
 
@@ -468,17 +652,22 @@
     badge = null;
   }
 
+  function refreshStaffBadge() {
+    if (session && draft) {
+      showBadge(activeRelease());
+    } else if (linksIsPreviewing()) {
+      showLinksBadge();
+    } else {
+      hideBadge();
+    }
+  }
+
   function refreshPreview() {
     var data = activeRelease();
 
     applyRelease(data, Boolean(session && draft));
     setStaffOn(Boolean(session && draft));
-
-    if (session && draft) {
-      showBadge(data);
-    } else {
-      hideBadge();
-    }
+    refreshStaffBadge();
   }
 
   function restoreSession() {
@@ -495,6 +684,7 @@
 
     session = saved;
     draft = sanitiseRelease(readJSON(STORAGE_DRAFT));
+    linksDraft = sanitiseLinks(readJSON(STORAGE_LINKS_DRAFT));
   }
 
   function loadRelease() {
@@ -528,6 +718,45 @@
       })
       .catch(function () {
         /* Keep the values already written into the HTML. */
+      });
+  }
+
+  function loadLinks() {
+    if (typeof window.fetch !== "function") {
+      refreshLinks();
+      return;
+    }
+
+    window
+      .fetch(sitePath(LINKS_PATH), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        return response.json();
+      })
+      .then(function (data) {
+        var clean = sanitiseLinks(data);
+
+        if (!clean) {
+          return;
+        }
+
+        baseLinks = clean;
+
+        if (
+          linksDraft &&
+          linksSignature(linksDraft) === linksSignature(baseLinks)
+        ) {
+          linksDraft = null;
+          removeKey(STORAGE_LINKS_DRAFT);
+        }
+
+        refreshLinks();
+      })
+      .catch(function () {
+        /* Keep the new Yapin link already written into the HTML. */
       });
   }
 
@@ -615,6 +844,30 @@
     "        <li>Upload it to the repository at the same path and commit. GitHub Pages republishes within a minute or two.</li>",
     "      </ol>",
     '      <pre class="staff-code" data-staff-json></pre>',
+    "    </details>",
+
+    '    <details class="staff-details" data-staff-links>',
+    '      <summary>Yapin invite link <span class="staff-summary-badge" data-links-summary hidden>Previewing</span></summary>',
+    "      <p>Editor and above. Switch the invite link used by every Yapin link on the site. Both the new and old links stay in <code>assets/data/links.json</code>, so the old link can be turned back on later. Changes preview in this browser only until <code>links.json</code> is published.</p>",
+    '      <div class="staff-field">',
+    '        <label for="staff-yapin-use-new">Use new Yapin invite (true / false)</label>',
+    '        <select id="staff-yapin-use-new" data-links-use-new>',
+    '          <option value="true">true - show new invite (CKgjRGCWEQ)</option>',
+    '          <option value="false">false - show old invite (RedFCU)</option>',
+    "        </select>",
+    '        <p class="staff-field-note">true uses <code>https://yapin.gg/invite/CKgjRGCWEQ</code>. false uses the old <code>https://yapin.gg/invite/RedFCU</code> link again.</p>',
+    "      </div>",
+    '      <p class="staff-field-note">Active link: <code data-links-active></code></p>',
+    '      <p class="staff-field-note">Published in <code>assets/data/links.json</code>: <span data-links-published></span></p>',
+    '      <p class="staff-msg" data-links-msg role="status"></p>',
+    '      <div class="staff-actions">',
+    '        <button class="btn btn-secondary" type="button" data-links-download>Download links.json</button>',
+    '        <button class="btn btn-secondary" type="button" data-links-copy>Copy JSON</button>',
+    '        <button class="btn btn-secondary" type="button" data-links-reset disabled>Reset to published link</button>',
+    '        <button class="staff-linkbtn" type="button" data-links-pick>Load links.json from disk</button>',
+    '        <input type="file" accept="application/json,.json" data-links-file hidden>',
+    "      </div>",
+    '      <p class="staff-field-note">After downloading, replace <code>assets/data/links.json</code> in the repository with the file and commit it. GitHub Pages then shows the chosen link to visitors.</p>',
     "    </details>",
 
     '    <details class="staff-details" data-staff-review>',
@@ -1022,6 +1275,17 @@
       reviewSection: layer.querySelector("[data-staff-review]"),
       withdrawSection: layer.querySelector("[data-staff-withdraw]"),
       blacklistSection: layer.querySelector("[data-staff-blacklist]"),
+      linksSection: layer.querySelector("[data-staff-links]"),
+      linksUseNew: layer.querySelector("[data-links-use-new]"),
+      linksActive: layer.querySelector("[data-links-active]"),
+      linksPublished: layer.querySelector("[data-links-published]"),
+      linksSummary: layer.querySelector("[data-links-summary]"),
+      linksMsg: layer.querySelector("[data-links-msg]"),
+      linksDownload: layer.querySelector("[data-links-download]"),
+      linksCopy: layer.querySelector("[data-links-copy]"),
+      linksReset: layer.querySelector("[data-links-reset]"),
+      linksPick: layer.querySelector("[data-links-pick]"),
+      linksFile: layer.querySelector("[data-links-file]"),
       blacklistType: layer.querySelector("[data-blacklist-type]"),
       blacklistDate: layer.querySelector("[data-blacklist-date]"),
       blacklistName: layer.querySelector("[data-blacklist-name]"),
@@ -1558,6 +1822,8 @@
     ui.reviewSection.hidden = !rank.review;
     ui.withdrawSection.hidden = !rank.review;
     ui.blacklistSection.hidden = !rank.blacklist;
+    ui.linksSection.hidden = !editable;
+    ui.linksUseNew.disabled = !editable;
   }
 
   function enterEditor() {
@@ -1585,6 +1851,7 @@
     setMessage(ui.editMsg, "");
     applyPermissions(account);
     initBlacklist();
+    syncLinksUI();
   }
 
   function requireEdit() {
@@ -1646,14 +1913,183 @@
     setMessage(ui.editMsg, "Showing the published values again.", true);
   }
 
+  function requireLinksEdit() {
+    var account = signedInAccount();
+
+    if (rankOf(account).edit) {
+      return true;
+    }
+
+    setMessage(
+      ui.linksMsg,
+      "Your rank (" + rankLabel(account) + ") is read-only, so it cannot change the Yapin invite link."
+    );
+
+    return false;
+  }
+
+  function handleLinksChange() {
+    if (!requireLinksEdit()) {
+      syncLinksUI();
+      return;
+    }
+
+    var next = cloneLinks(baseLinks);
+    next.yapin.useNewInvite = ui.linksUseNew.value === "true";
+
+    if (linksSignature(next) === linksSignature(baseLinks)) {
+      linksDraft = null;
+      removeKey(STORAGE_LINKS_DRAFT);
+      refreshLinks();
+      setMessage(ui.linksMsg, "Showing the published Yapin link again.", true);
+      return;
+    }
+
+    linksDraft = next;
+    writeJSON(STORAGE_LINKS_DRAFT, linksDraft);
+    refreshLinks();
+    setMessage(
+      ui.linksMsg,
+      linksDraft.yapin.useNewInvite
+        ? "Previewing the new Yapin invite link in this browser. Download links.json to publish it."
+        : "Previewing the old Yapin invite link in this browser. Download links.json to publish it.",
+      true
+    );
+  }
+
+  function handleLinksReset() {
+    if (!requireLinksEdit()) {
+      return;
+    }
+
+    linksDraft = null;
+    removeKey(STORAGE_LINKS_DRAFT);
+    refreshLinks();
+    setMessage(ui.linksMsg, "Showing the published Yapin link again.", true);
+  }
+
+  function handleLinksDownload() {
+    if (!requireLinksEdit()) {
+      return;
+    }
+
+    if (!window.Blob || !window.URL || !window.URL.createObjectURL) {
+      setMessage(
+        ui.linksMsg,
+        "This browser cannot download files from a page. Use Copy JSON instead."
+      );
+      return;
+    }
+
+    var blob = new window.Blob([linksFileText(activeLinks())], {
+      type: "application/json"
+    });
+    var link = document.createElement("a");
+
+    link.href = window.URL.createObjectURL(blob);
+    link.download = "links.json";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    window.setTimeout(function () {
+      window.URL.revokeObjectURL(link.href);
+    }, 1000);
+
+    setMessage(
+      ui.linksMsg,
+      "Downloaded links.json. Replace assets/data/links.json with it and commit.",
+      true
+    );
+  }
+
+  function handleLinksCopy() {
+    if (!requireLinksEdit()) {
+      return;
+    }
+
+    copyText(
+      linksFileText(activeLinks()),
+      function () {
+        setMessage(
+          ui.linksMsg,
+          "JSON copied. Paste it into assets/data/links.json.",
+          true
+        );
+      },
+      function () {
+        setMessage(
+          ui.linksMsg,
+          "Copying is blocked in this browser. Select the link file text from links.json instead."
+        );
+      }
+    );
+  }
+
+  function handleLinksFile() {
+    if (!requireLinksEdit()) {
+      ui.linksFile.value = "";
+      return;
+    }
+
+    var file = ui.linksFile.files && ui.linksFile.files[0];
+
+    if (!file) {
+      return;
+    }
+
+    var reader = new window.FileReader();
+
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var clean = sanitiseLinks(parsed);
+
+        if (!clean) {
+          throw new Error("invalid");
+        }
+
+        baseLinks = clean;
+        linksDraft = null;
+        removeKey(STORAGE_LINKS_DRAFT);
+        refreshLinks();
+        setMessage(
+          ui.linksMsg,
+          "Loaded " +
+            file.name +
+            ". Published value: " +
+            (clean.yapin.useNewInvite ? "true (new link)" : "false (old link)") +
+            ".",
+          true
+        );
+      } catch (error) {
+        setMessage(
+          ui.linksMsg,
+          "That file is not valid links JSON. It needs Yapin newInvite and oldInvite links and a true/false useNewInvite value."
+        );
+      }
+    };
+
+    reader.onerror = function () {
+      setMessage(ui.linksMsg, "That file could not be read.");
+    };
+
+    reader.readAsText(file);
+    ui.linksFile.value = "";
+  }
+
   function handleSignOut() {
     session = null;
     draft = null;
+    linksDraft = null;
     resetReviewUI();
     resetBlacklist();
     removeKey(STORAGE_SESSION);
     removeKey(STORAGE_DRAFT);
+    removeKey(STORAGE_LINKS_DRAFT);
     refreshPreview();
+    refreshLinks();
+    setMessage(ui.linksMsg, "");
     showSignin();
     ui.code.value = "";
     ui.user.value = "";
@@ -4497,6 +4933,15 @@
       handleBlacklistRemove(parseInt(button.getAttribute("data-blacklist-remove"), 10));
     });
 
+    ui.linksUseNew.addEventListener("change", handleLinksChange);
+    ui.linksDownload.addEventListener("click", handleLinksDownload);
+    ui.linksCopy.addEventListener("click", handleLinksCopy);
+    ui.linksReset.addEventListener("click", handleLinksReset);
+    ui.linksPick.addEventListener("click", function () {
+      ui.linksFile.click();
+    });
+    ui.linksFile.addEventListener("change", handleLinksFile);
+
     document.addEventListener("click", function (event) {
       if (!session || !event.target.closest) {
         return;
@@ -4569,10 +5014,12 @@
   bind();
 
   restoreSession();
+  refreshLinks();
 
   if (session) {
     refreshPreview();
   }
 
   loadRelease();
+  loadLinks();
 })();

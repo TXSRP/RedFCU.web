@@ -175,6 +175,16 @@
 
   var changelogEntries = [
     {
+      date: "2026-12-20",
+      label: "December 20, 2026",
+      text: "Updated the Yapin invite to a new link, kept the old invite available, and added a staff panel switch to choose which Yapin invite the site shows."
+    },
+    {
+      date: "2026-12-19",
+      label: "December 19, 2026",
+      text: "Expanded the FAQ with an Upcoming products topic covering the AI antivirus and VS Code Assistant in development, download availability, requirements, and license status, and scoped the plugin answers to the current Unity Editor plugin."
+    },
+    {
       date: "2026-12-19",
       label: "December 19, 2026",
       text: "Announced two upcoming RedFCU products in development, an AI antivirus and a VS Code Assistant, on the homepage, Downloads, About, Getting Started, FAQ, and footer."
