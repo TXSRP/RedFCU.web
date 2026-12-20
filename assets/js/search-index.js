@@ -428,15 +428,15 @@ window.REDFCU_SEARCH_INDEX = [
     "u": "faq.html#faq-publish-modified-version",
     "k": "FAQ",
     "d": "Not without prior written permission from the rights holder. You may modify RedFCU for your own use, keep private forks and backups, and share a modified version privately and free of charge.",
-    "x": "Can I publish my modified version? Not without prior written permission from the rights holder. You may modify RedFCU for your own use, keep private forks and backups, and share a modified version privately and free of charge. Public publication or distribution of a modified version needs permission. Licensing explains how to ask. FAQ - License and sharing"
+    "x": "Can I publish my modified version? Not without prior written permission from the rights holder. You may modify RedFCU for your own use, keep private forks and backups, and share a modified version privately and free of charge. Public publication or distribution of a modified version needs permission. That includes posting the whole plugin or a renamed copy. The RFCUFUL also does not separately allow posting standalone mods or modded parts. See the mods FAQ answer and Licensing for how to ask. FAQ - License and sharing"
   },
   {
     "t": "Can I mod the plugin and post the mods online?",
     "c": "FAQ - Website and support",
     "u": "faq.html#faq-mod-plugin-post-online",
     "k": "FAQ",
-    "d": "Not online unless you have prior written permission from the rights holder. For the current Unity Editor plugin, you may modify it for your own use and share a modified copy privately and free of charge.",
-    "x": "Can I mod the plugin and post the mods online? Not online unless you have prior written permission from the rights holder. For the current Unity Editor plugin, you may modify it for your own use and share a modified copy privately and free of charge. The RFCUFUL applies the same public distribution restriction to modified versions, so posting mods on a public website, repository, or download platform needs permission. Modifications also cannot be sold or charged for. See Licensing for how to ask. FAQ - Website and support"
+    "d": "For the current Unity Editor plugin, you can modify it for your own use and share a modified copy privately and free of charge. The RFCUFUL does not separately allow posting mods online.",
+    "x": "Can I mod the plugin and post the mods online? For the current Unity Editor plugin, you can modify it for your own use and share a modified copy privately and free of charge. The RFCUFUL does not separately allow posting mods online. The license defines a Modified Version as software that has been changed, adapted, extended, or combined with other code. Sections 4 and 6 prohibit publishing or publicly distributing a Modified Version without prior written permission from the rights holder. It does not carve out standalone mods or modded parts, so posting them online is not clearly permitted either. Renaming the plugin does not get around this, and posting the whole plugin, modified or renamed, also needs permission. Ask the rights holder through Licensing if you want to publish a mod. FAQ - Website and support"
   },
   {
     "t": "Can I sell copies of RedFCU?",

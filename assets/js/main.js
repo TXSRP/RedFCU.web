@@ -177,7 +177,7 @@
     {
       date: "2026-12-20",
       label: "December 20, 2026",
-      text: "Added an FAQ question about modifying the plugin and posting mods online."
+      text: "Added an FAQ question explaining that modifying the plugin is allowed for personal use, while publishing modded parts or a modified plugin online needs prior written permission under the RFCUFUL."
     },
     {
       date: "2026-12-20",
