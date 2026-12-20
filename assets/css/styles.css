@@ -6216,6 +6216,80 @@ body.staff-open {
   box-shadow: inset 0 0 0 1px var(--blue), 0 18px 34px -26px rgba(0, 0, 0, 0.9);
 }
 
+/* Upcoming products (home and downloads) */
+
+.pill-soon {
+  color: var(--link);
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.upcoming-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.upcoming-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.upcoming-head h3 {
+  min-width: 0;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.upcoming-tag {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.upcoming-card > p:not(.upcoming-tag):not(.note),
+.upcoming-foot {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.upcoming-card .note {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--faint);
+  font-size: 0.83rem;
+}
+
+.upcoming-foot {
+  margin-top: 1.25rem;
+}
+
+.upcoming-callout {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .upcoming-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .section-head:has(.section-lede) {
     grid-template-columns: 1fr;

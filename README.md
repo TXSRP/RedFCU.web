@@ -1,6 +1,6 @@
 # RedFCU website
 
-The official static website for **RedFCU**, a Unity Editor AI assistant project with support for locally run models through Ollama.
+The official static website for **RedFCU**, an independent software project that publishes a Unity Editor AI assistant and is developing an AI antivirus and a VS Code Assistant.
 
 The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, package manager, build step, backend, analytics, or external service. It can be uploaded to GitHub as-is and served with GitHub Pages.
 
@@ -11,10 +11,10 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | File | Page | Purpose |
 | --- | --- | --- |
 | `index.html` | Welcome | Pre-entry public resources screen. Crisis contacts, food, housing, healthcare, financial help, family safety, and general services. The "Continue to RedFCU" button at the very bottom opens `home.html`. |
-| `home.html` | Home | Introduction, Unity/Ollama relationship, setup flow, current release. |
-| `getting-started.html` | Getting Started | Import the package, install Ollama, pull a model, connect the two. |
-| `downloads.html` | Downloads | Latest RedFCU release from GitHub, the package's SHA-256 checksum, a published release history table, a requirements summary, and Ollama listed separately. |
-| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, and what the name does and does not mean. Includes in-page search, topic filters, and a shareable direct link on every question. |
+| `home.html` | Home | Product homepage: what RedFCU is, the AI antivirus and VS Code Assistant in development, Unity/Ollama setup flow, and the current release. |
+| `getting-started.html` | Getting Started | Import the current Unity package, install Ollama, pull a model, and connect the two. Scoped to the Unity plugin; the upcoming products are not covered. |
+| `downloads.html` | Downloads | Current RedFCU Unity Editor plugin from GitHub, its SHA-256 checksum, release history table, requirements summary, Ollama listed separately, and a coming-soon notice for the AI antivirus and VS Code Assistant with no download files. |
+| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, upcoming products, and what the name does and does not mean. Includes in-page search, topic filters, and a shareable direct link on every question. |
 | `troubleshooting.html` | Troubleshooting | Setup checks, Ollama connection, performance, and what to include in a report. |
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
@@ -29,12 +29,14 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `verification.html` | Badge & verification guidelines | How official RedFCU badges and verification IDs work, how to display a badge, misuse and forged badges, confirming an ID, withdrawals, and what staff never ask for. Linked from the footer, Programs chooser, and Graphics guide. |
 | `accessibility.html` | Accessibility statement | What the site does for keyboard access, themes, zoom, and reduced motion, known limitations, compatibility, and how to report an accessibility barrier. Linked from the footer. |
 | `search.html` | Search | Site-wide search using the embedded local index in `assets/js/search-index.js`. Results work from disk and nothing is sent anywhere. |
-| `about.html` | About | Purpose, relationship with Unity and Ollama, and what the project publishes. |
+| `about.html` | About | Purpose, the Unity plugin available now, the AI antivirus and VS Code Assistant in development, relationship with Ollama, and what the project publishes. |
 | `privacy.html` | Privacy | What the site does and does not do, including the theme preference stored in the browser. |
 | `licensing.html` | Licensing | RFCUFUL summary, plus the full license text reproduced on the page. |
 | `404.html` | Not found | Shown by GitHub Pages for missing addresses. Links back to the main pages. |
 
 `index.html` is deliberately not the project homepage any more. It is the welcome and public-resources screen, and every "Home" link on the site points to `home.html`. Keep those two roles separate when editing: a change to the welcome portal belongs in `index.html`, and a change to the product homepage belongs in `home.html`.
+
+The **AI antivirus** and **VS Code Assistant** are announced as in development only. Their status is **coming soon**: no download links, release dates, capabilities, requirements, or setup guides have been published for either product. `home.html#upcoming` carries the announcement cards, and the FAQ question `faq-upcoming-products` repeats it. Keep that scope on the homepage, Downloads, About, and Getting Started until the project publishes real details.
 
 Every page also carries a legal notice above the header. It states that RedFCU is an independent software project; that it is not a bank, credit union, or financial institution; that it is not a government body, law-enforcement agency, or federal authority; and that it is not affiliated with or endorsed by any government, regulator, police force, or financial institution. It also states that the project may offer verification, protection, copyright-assistance, and recommendation programs, and that those programs are informational and administrative only. Keep that notice on new pages. It is a disclaimer, not decoration.
 
@@ -194,7 +196,7 @@ When a program opens:
 
 ### FAQ search, site search, and reporting guidance
 
-- `faq.html` keeps all 20 questions in four topic groups (`data-faq-group="start"`, `models`, `license`, `site`). `assets/js/faq.js` adds the search box, topic chips, result status, and empty state. Every question is a `<details class="faq-item">` with its own `id` (for example `faq-is-redfcu-free` and `faq-which-models`); the script appends a visible direct link to each answer and opens the matching question when a `#faq-...` URL is opened. Do not reuse a topic heading's `id` on a question. The FAQ search always runs in the browser against the page's own text.
+- `faq.html` keeps all 21 questions in four topic groups (`data-faq-group="start"`, `models`, `license`, `site`). `assets/js/faq.js` adds the search box, topic chips, result status, and empty state. Every question is a `<details class="faq-item">` with its own `id` (for example `faq-is-redfcu-free` and `faq-which-models`); the script appends a visible direct link to each answer and opens the matching question when a `#faq-...` URL is opened. Do not reuse a topic heading's `id` on a question. The FAQ search always runs in the browser against the page's own text.
 - `search.html` uses `assets/js/search-index.js` and `assets/js/search.js`. The index is a plain JavaScript array covering all public pages plus individual entries for each FAQ question and each program card, so results can deep-link straight to a question or card. Because it is a script rather than a fetched JSON file, search works from `file://`. Regenerate the index (or edit it by hand) when page titles, descriptions, FAQ answers, or programs change.
 - `blacklist.html` includes a **How to report** section (`#how-to-report`) with three cards: what to send staff, what never to send, and what happens with a report, plus where to send a report. Keep it consistent with the legal notice and the blacklist scope list. The section never asks for physical addresses, phone numbers, IP addresses, SSNs, driver's license/state ID numbers, last names, or middle names.
 - `graphics-guide.html` teaches how to make thumbnails, PFPs, and icons with free apps, includes a random color picker (`assets/js/graphics.js`), lists AI image maker websites with warnings about their terms, private uploads, and badge forgery, and keeps the badge rules linked to `verification.html`. External app and AI-site links open in a new tab with `rel="noopener"`; RedFCU does not control or endorse those services.

@@ -177,6 +177,11 @@
     {
       date: "2026-12-19",
       label: "December 19, 2026",
+      text: "Announced two upcoming RedFCU products in development, an AI antivirus and a VS Code Assistant, on the homepage, Downloads, About, Getting Started, FAQ, and footer."
+    },
+    {
+      date: "2026-12-19",
+      label: "December 19, 2026",
       text: "Added the Graphics guide with thumbnail, PFP, and icon tutorials, a random color picker, and AI image site notes, plus the Badge and verification guidelines and Accessibility statement pages."
     },
     {
