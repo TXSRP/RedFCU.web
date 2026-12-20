@@ -1,4 +1,11 @@
 {
   "_help": "This file is the public list of blacklisted users and companies shown on blacklist.html. Each entry has type ('user' or 'company'), name (public username or company name), reason, and date (YYYY-MM-DD). A listing restricts the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and company names belong here, along with a short factual reason. Staff can choose a preset reason in the panel and edit it before adding an entry. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information. The staff panel (Left Alt + F2) writes a copy of this file for you.",
-  "entries": []
+  "entries": [
+    {
+      "type": "company",
+      "name": "novalabs",
+      "reason": "NovaLabs.top has been blacklisted following a review by Red Federal Code Union (RedFCU) concerning documented issues involving its moderation practices, administrative conduct, public handling of disputes, and treatment of external inquiries. Concerns include the use of inappropriate and personally directed language in a suspension notice, conflicting public statements surrounding allegations of targeted harassment, acknowledged historical shortcomings in privacy and moderation practices, and the issuance of a moderation warning to a RedFCU representative for attempting to open a ticket to request Nova's account of the publicly discussed incident. RedFCU considers the overall documented conduct and unresolved concerns inconsistent with the standards of professionalism, accountability, and administrative conduct expected of projects participating in RedFCU-operated programs. This restriction applies to all RedFCU programs and RedFCU-owned support communities.",
+      "date": "2026-12-19"
+    }
+  ]
 }
