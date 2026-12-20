@@ -13,18 +13,22 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `index.html` | Welcome | Pre-entry public resources screen. Crisis contacts, food, housing, healthcare, financial help, family safety, and general services. The "Continue to RedFCU" button at the very bottom opens `home.html`. |
 | `home.html` | Home | Introduction, Unity/Ollama relationship, setup flow, current release. |
 | `getting-started.html` | Getting Started | Import the package, install Ollama, pull a model, connect the two. |
-| `downloads.html` | Downloads | Latest RedFCU release from GitHub, a requirements summary, and Ollama listed separately. |
-| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, and what the name does and does not mean. |
+| `downloads.html` | Downloads | Latest RedFCU release from GitHub, the package's SHA-256 checksum, a published release history table, a requirements summary, and Ollama listed separately. |
+| `faq.html` | FAQ | Cost and license, Unity versions, models, hardware, privacy, sharing, and what the name does and does not mean. Includes in-page search, topic filters, and a shareable direct link on every question. |
 | `troubleshooting.html` | Troubleshooting | Setup checks, Ollama connection, performance, and what to include in a report. |
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
-| `programs.html` | Programs | The RedFCU programs, marked "Listed soon available", "Open for applications", or "Closed until further notice". |
-| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed. Linked from the main navigation and the footer. |
+| `programs.html` | Programs | The eleven RedFCU programs with status and requirements, a "Which program should I apply for?" chooser, and a comparison table. Every card has its own anchor. |
+| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed, plus a "How to report" section. Linked from the main navigation and the footer. |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-hosting.html` | Community Hosting | A planned managed hosting program for approved Discord bots, software projects, and community projects. Closed until further notice, with no form or application route. |
-| `emojis.html` | Emoji Library | The custom RedFCU emoji set: 72 two-tone line icons in the site's own style. Search, filter, and download individual emojis as SVG or PNG, copy SVG code, or download the whole set as a ZIP. Logos, wordmarks, and verification badges are not included. |
+| `emojis.html` | Emoji Library | The custom RedFCU emoji set: 72 two-tone line icons in the site's own style. Search, filter, tick individual emojis to build a custom ZIP, and download individual emojis as SVG or PNG, copy SVG code, or download the whole set as a ZIP. Logos, wordmarks, and verification badges are not included. |
+| `graphics-guide.html` | Graphics guide | Beginner guide to making thumbnails, PFPs, and icons with free apps such as Paint, Paint.NET, GIMP, Krita, Inkscape, Canva, Photopea, and Piskel, with a random color picker and notes on AI image maker websites. Linked from the footer and search. |
+| `verification.html` | Badge & verification guidelines | How official RedFCU badges and verification IDs work, how to display a badge, misuse and forged badges, confirming an ID, withdrawals, and what staff never ask for. Linked from the footer, Programs chooser, and Graphics guide. |
+| `accessibility.html` | Accessibility statement | What the site does for keyboard access, themes, zoom, and reduced motion, known limitations, compatibility, and how to report an accessibility barrier. Linked from the footer. |
+| `search.html` | Search | Site-wide search using the embedded local index in `assets/js/search-index.js`. Results work from disk and nothing is sent anywhere. |
 | `about.html` | About | Purpose, relationship with Unity and Ollama, and what the project publishes. |
 | `privacy.html` | Privacy | What the site does and does not do, including the theme preference stored in the browser. |
 | `licensing.html` | Licensing | RFCUFUL summary, plus the full license text reproduced on the page. |
@@ -35,6 +39,8 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 Every page also carries a legal notice above the header. It states that RedFCU is an independent software project; that it is not a bank, credit union, or financial institution; that it is not a government body, law-enforcement agency, or federal authority; and that it is not affiliated with or endorsed by any government, regulator, police force, or financial institution. It also states that the project may offer verification, protection, copyright-assistance, and recommendation programs, and that those programs are informational and administrative only. Keep that notice on new pages. It is a disclaimer, not decoration.
 
 Privacy and Licensing are linked from the footer on every page. The footer also carries a Socials column with the official Discord, Yapin, YouTube, X, and GitHub links, plus a copyright line: "© 2026 RedFCU. All rights reserved for original website content, design, graphics, and branding, except where otherwise stated. Unauthorized reproduction or redistribution of protected website materials is prohibited without permission." Keep it on new pages, and keep the Licensing page's "This website's content" paragraph consistent with it.
+
+Standard pages also link to **Search**, **Graphics guide**, **Badge guidelines**, and **Accessibility** from the footer's Project column, after Emojis. `index.html` keeps its own footer and does not include these links, and none of the four is in the main navigation. Every page carries `rel="canonical"`, Open Graph and Twitter card tags, and the shared local preview image `assets/img/og-card.png` (1200 × 630). `sitemap.xml` lists every public page except `404.html`, and `robots.txt` points to it.
 
 ## 2. Files and folders
 
@@ -58,7 +64,13 @@ RedFCU.web/
 ├── privacy.html
 ├── licensing.html
 ├── emojis.html
+├── graphics-guide.html
+├── verification.html
+├── accessibility.html
+├── search.html
 ├── 404.html
+├── sitemap.xml
+├── robots.txt
 ├── LICENSE
 ├── README.md
 └── assets/
@@ -75,6 +87,7 @@ RedFCU.web/
     │   ├── redfcu-verified-creator-badge.png
     │   ├── redfcu-verified-project-badge.png
     │   ├── redfcu-verified-community-badge.png
+    │   ├── og-card.png
     │   ├── favicon-32.png
     │   └── apple-touch-icon.png
     └── js/
@@ -85,6 +98,11 @@ RedFCU.web/
         ├── community-apply.js
         ├── emojis.js
         ├── blacklist.js
+        ├── programs.js
+        ├── faq.js
+        ├── graphics.js
+        ├── search-index.js
+        ├── search.js
         └── staff.js
 ```
 
@@ -94,8 +112,13 @@ RedFCU.web/
 - `assets/js/apply.js` - validates the Verified Creator application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
-- `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, SVG and PNG downloads, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, and size from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
+- `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, per-emoji selection checkboxes, selected-only SVG and PNG ZIP downloads, SVG and PNG downloads for the whole set, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
+- `assets/js/programs.js` - drives the "Which program should I apply for?" chooser on `programs.html`. It shows each program's status, requirement count, and card link; only open programs get an application button, and planned or closed programs are never given a form or email route.
+- `assets/js/faq.js` - adds search, topic filters, and direct links to each question on `faq.html`, and opens the linked question when a `#faq-...` anchor is visited. Nothing is sent anywhere.
+- `assets/js/graphics.js` - drives the random color picker on `graphics-guide.html`: random base color, HEX/RGB/HSL values, a five-color palette, and copyable CSS variables. Runs entirely in the browser.
+- `assets/js/search-index.js` - the embedded local search index used by `search.html`. It is plain JavaScript (not a fetched JSON file) so search works from `file://` as well as GitHub Pages. Regenerate or edit it when page titles, FAQ answers, or programs change.
+- `assets/js/search.js` - reads the local index, matches queries in the browser, and renders results. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, builds the hidden staff panel (Left Alt + F2), and provides the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
 - `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
@@ -148,13 +171,15 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 - Each card is `<article class="emoji-card" data-emoji="name">`, and its artwork is `<use href="#e-name">`. The matching `<symbol id="e-name">` at the bottom of the page is the single source of truth: the card, the SVG download, and the PNG render all come from that one symbol. When adding an emoji, add the symbol, add the card, and keep the two names identical.
 - `assets/js/emojis.js` serializes the symbol into a standalone SVG, replaces any `currentColor` with the brand blue `#78a1ff` so the download keeps the same two-tone line style, and rasterizes it to a 256 × 256 PNG with a transparent background. SVG and PNG files are named `redfcu-emoji-name.svg` and `redfcu-emoji-name.png`.
-- The two "Download all" buttons build store-only ZIP archives in the browser, named `redfcu-emojis-svg.zip` and `redfcu-emojis-png.zip`. There is no server, no library, and no network request; the ZIP writer and CRC32 are implemented in `emojis.js`.
+- The two "Download all" buttons build store-only ZIP archives in the browser, named `redfcu-emojis-svg.zip` and `redfcu-emojis-png.zip`. Each card also has a checkbox: **Select shown**, **Clear selection**, and the two **Download selected** buttons build `redfcu-emojis-selected-svg.zip` or `redfcu-emojis-selected-png.zip` with only the ticked emojis. Selection follows the search and category filters. There is no server, no library, and no network request; the ZIP writer and CRC32 are implemented in `emojis.js`.
 - The page is linked from the footer of every standard page and from a resource block on `community.html`. It is not in the main navigation: the desktop row already carries ten items and fits at 1120px only because the navigation links use tighter horizontal padding.
 - The download permission is stated on the page: free for Discord, videos, streams, and community projects; no resale, no redistribution as a competing pack, and no use that implies RedFCU endorsement. Keep that wording consistent with the RFCUFUL and the licensing page.
 
 ### Programs
 
 `programs.html` describes eleven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. The other eight are marked **Listed soon available** or **Closed until further notice**: Verified Bot, Protected, Copyright Assistance, Open Source Help, Security Review, Recommended, Community Hosting, and Early Access. Those cards must not offer a form or submission route.
+
+The page opens with a **Which program should I apply for?** chooser (`assets/js/programs.js`) that matches one stated goal to a program and shows its status, requirement count, and link to the matching card. Below it, a collapsible comparison table lists all eleven programs with status, best fit, requirement count, and route. Only the three open programs get an application link; planned and closed programs show **View card** and a clear not-accepting/closed note. Every card has a stable anchor: `#verified-creator`, `#verified-project`, `#verified-community`, `#protected`, `#copyright-assistance`, `#community-hosting`, `#recommended`, `#verified-bot`, `#open-source-help`, `#security-review`, and `#early-access`. Keep the chooser data and comparison counts in step with the cards when a program changes.
 
 Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (7)`). The six applicant confirmations belong to the application form's separate Confirmations section and are not listed or counted as requirements. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
 
@@ -166,6 +191,14 @@ When a program opens:
 2. Replace the "not open yet" notice with the real process.
 3. Update its requirements from planned wording to the real process, and keep the card's own **Notice**. Those sentences limit what the program claims.
 4. Keep the "What these programs are not" block. It mirrors the site-wide banner and the `about.html#name` full notice, and all three should agree.
+
+### FAQ search, site search, and reporting guidance
+
+- `faq.html` keeps all 20 questions in four topic groups (`data-faq-group="start"`, `models`, `license`, `site`). `assets/js/faq.js` adds the search box, topic chips, result status, and empty state. Every question is a `<details class="faq-item">` with its own `id` (for example `faq-is-redfcu-free` and `faq-which-models`); the script appends a visible direct link to each answer and opens the matching question when a `#faq-...` URL is opened. Do not reuse a topic heading's `id` on a question. The FAQ search always runs in the browser against the page's own text.
+- `search.html` uses `assets/js/search-index.js` and `assets/js/search.js`. The index is a plain JavaScript array covering all public pages plus individual entries for each FAQ question and each program card, so results can deep-link straight to a question or card. Because it is a script rather than a fetched JSON file, search works from `file://`. Regenerate the index (or edit it by hand) when page titles, descriptions, FAQ answers, or programs change.
+- `blacklist.html` includes a **How to report** section (`#how-to-report`) with three cards: what to send staff, what never to send, and what happens with a report, plus where to send a report. Keep it consistent with the legal notice and the blacklist scope list. The section never asks for physical addresses, phone numbers, IP addresses, SSNs, driver's license/state ID numbers, last names, or middle names.
+- `graphics-guide.html` teaches how to make thumbnails, PFPs, and icons with free apps, includes a random color picker (`assets/js/graphics.js`), lists AI image maker websites with warnings about their terms, private uploads, and badge forgery, and keeps the badge rules linked to `verification.html`. External app and AI-site links open in a new tab with `rel="noopener"`; RedFCU does not control or endorse those services.
+- `verification.html` is the badge and verification guidelines page; `accessibility.html` is the accessibility statement. Neither is in the main navigation.
 
 ---
 
@@ -283,14 +316,18 @@ Edit one file: `assets/data/release.json`.
   "version": "4.6.0",
   "released": "2027-01-15",
   "package": "RedFCU-AI.unitypackage",
-  "sizeKB": 392
+  "sizeKB": 392,
+  "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 }
 ```
 
 - `version` has no leading `v`. Pages add one where the text needs it.
 - `released` is always `YYYY-MM-DD`, and is displayed as `15 January 2027`.
 - `sizeKB` is a plain number. The site writes the `KB` itself.
+- `sha256` is the 64-character hexadecimal SHA-256 checksum of the current package file. It appears on `downloads.html` and in the staff panel editor.
 - `_help` is a note to whoever opens the file. It is ignored by the site.
+
+`downloads.html` also carries a static release history table with older GitHub releases, their package names, sizes, checksums, and release page links. It is plain HTML so it stays readable without JavaScript; update it by hand when a new release is published. Use the package's real checksum, not a placeholder.
 
 The version appears on five pages: `downloads.html`, `getting-started.html`, `home.html`, `faq.html`, and `troubleshooting.html`. All of them read the same file, so they cannot fall out of step. The download links in the table above do not change between releases, because they point at `releases/latest`.
 
@@ -321,6 +358,7 @@ The Ollama installer link (`https://ollama.com/download/OllamaSetup.exe`) and th
 | `date` | `6 December 2026` | Downloads, FAQ |
 | `package` | `RedFCU-AI.unitypackage` | Downloads, Getting Started, FAQ, Troubleshooting |
 | `size` | `385 KB` | Downloads, FAQ, Troubleshooting |
+| `sha256` | `ed3e8d31...edbbb9` | Downloads |
 
 The text between the tags is the fallback used when JavaScript is off. Keep it roughly current, but do not hand-edit it on every release.
 
@@ -330,7 +368,7 @@ Press **Left Alt + F2** on any page. The panel is built by `staff.js`, so pages 
 
 1. Type a Discord username, or a Discord or Yapin user ID, from `assets/data/staff.json`.
 2. If that account has a `codeHash`, the panel asks for its staff code.
-3. Change the version, date, package name, and size. **Preview on this page** applies them immediately and remembers them in that browser.
+3. Change the version, date, package name, size, and SHA-256 checksum. **Preview on this page** applies them immediately and remembers them in that browser.
 4. **Download release.json** produces the exact file to replace `assets/data/release.json` in the repository. Commit it, and GitHub Pages publishes the change for everyone.
 5. **Sign out**, or wait twelve hours, and the browser shows the published values again.
 
@@ -569,7 +607,7 @@ The old code stops working as soon as the new hash is published. Whoever can upl
 1. **Unity Asset Store listing** - the download page says a listing is in preparation, with no link. When the store page exists, add it to `downloads.html` (and the homepage notice if you want it there) and remove the "in preparation" sentence.
 2. **Creator attribution** - the site names no individual. It credits "the project team". Adjust only if you want a public name or handle on the About page.
 3. **Screenshots** - the site uses no product screenshots, so it cannot show an interface that is out of date. The repository has screenshots; if you want them here, save the images into `assets/` and add them with real captions. Do not hotlink GitHub.
-4. **Repository name and production URL** - assumed to be `RedFCU.web`. There is no `sitemap.xml`, `robots.txt`, `og:url`, or canonical link because the final address is not known. Add them once it is.
+4. **Repository name and production URL** - done for `https://txsrp.github.io/RedFCU.web/` on 2026-12-19. Every page has a canonical link, Open Graph and Twitter metadata, and a local 1200 × 630 preview image at `assets/img/og-card.png`; `sitemap.xml` and `robots.txt` list the site and its pages. If the repository or production URL ever changes, update those absolute URLs together with the JSON-LD `url` values if any are added.
 5. **Free-project wording** - the site describes RedFCU as free to use under the RFCUFUL. Adjust if the Asset Store release changes that.
 6. **Repository license file** - the `LICENSE` file in the GitHub repository still contains the earlier MIT-style text. A matching `LICENSE` now exists in this copy: it is the RFCUFUL 1.0.0, extracted word for word from the full text on `licensing.html`. Upload it to the repository root and commit so the repository and the site agree.
 7. **Logo** - done. The supplied emblem is in `assets/img/`, wired into the header, footer, browser tab, iOS home screen, and the About page. If the artwork changes, replace `red-fcu-logo.png` and regenerate the other sizes from it. One caution: the emblem is badge-shaped with a star and the word "Federal", which reinforces the official-agency reading the notices exist to deny. A less badge-like mark would carry less risk of confusion.
@@ -609,5 +647,7 @@ What that means for editing the site:
 - External links should stay clearly marked, open in a new tab with `target="_blank"` and `rel="noopener"`, and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
-- Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
+- Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`, `sha256`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
+- When page content changes, refresh `assets/js/search-index.js` and keep `sitemap.xml` current when pages are added or renamed. Keep the absolute URLs in the canonical links, Open Graph/Twitter tags, `sitemap.xml`, and `robots.txt` pointed at `https://txsrp.github.io/RedFCU.web/`.
+- External AI image websites and graphics apps on `graphics-guide.html` are linked as unaffiliated third parties with `target="_blank" rel="noopener"`. Do not claim RedFCU owns them or guarantees their terms, pricing, or output.
 - The floating `?` button at the bottom right is built by `main.js` on every page, including `index.html`. Its dated changelog entries and quick links are the `changelogEntries` and `quickLinks` arrays near the bottom of `main.js`; update them when site changes or release details change. The panel closes with Escape, its close button, or a click outside it.

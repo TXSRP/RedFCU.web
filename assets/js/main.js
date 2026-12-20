@@ -175,6 +175,16 @@
 
   var changelogEntries = [
     {
+      date: "2026-12-19",
+      label: "December 19, 2026",
+      text: "Added the Graphics guide with thumbnail, PFP, and icon tutorials, a random color picker, and AI image site notes, plus the Badge and verification guidelines and Accessibility statement pages."
+    },
+    {
+      date: "2026-12-19",
+      label: "December 19, 2026",
+      text: "Added site-wide search, FAQ search with direct question links, the program chooser and comparison table, release checksums and history, reporting guidance on the Blacklist page, and an emoji selection ZIP picker."
+    },
+    {
       date: "2026-12-18",
       label: "December 18, 2026",
       text: "Added the RedFCU server setup requirement to all eleven program cards and a matching sixth confirmation to the three open application forms."
@@ -230,9 +240,13 @@
     { href: "getting-started.html", label: "Getting Started" },
     { href: "downloads.html", label: "Downloads" },
     { href: "faq.html", label: "FAQ" },
+    { href: "search.html", label: "Search" },
     { href: "troubleshooting.html", label: "Troubleshooting" },
     { href: "socials.html", label: "Socials" },
     { href: "community.html", label: "Community & Support" },
+    { href: "graphics-guide.html", label: "Graphics guide" },
+    { href: "verification.html", label: "Badge guidelines" },
+    { href: "accessibility.html", label: "Accessibility" },
     {
       href: "https://github.com/TXSRP/CodePilot/releases",
       label: "RedFCU release notes",

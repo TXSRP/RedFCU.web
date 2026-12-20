@@ -11,13 +11,25 @@
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="FAQ - RedFCU">
   <meta property="og:description" content="Short answers about RedFCU: cost and license, Unity versions, local models, hardware, privacy, and sharing.">
+  <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/faq.html">
+  <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ - RedFCU">
+  <meta name="twitter:description" content="Short answers about RedFCU: cost and license, Unity versions, local models, hardware, privacy, and sharing.">
+  <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/faq.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
-  <script src="assets/js/theme.js?v=20261218c"></script>
-  <script src="assets/js/main.js?v=20261218c" defer></script>
-  <script src="assets/js/staff.js?v=20261218c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+  <script src="assets/js/theme.js?v=20261219a"></script>
+  <script src="assets/js/main.js?v=20261219a" defer></script>
+  <script src="assets/js/staff.js?v=20261219a" defer></script>
+  <script src="assets/js/faq.js?v=20261219a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,10 +98,50 @@
         <div class="prose">
           <p>If something failed during setup, start with <a href="troubleshooting.html">Troubleshooting</a>. For anything else, <a href="community.html">Community &amp; Support</a> lists the project's Discord and issue tracker.</p>
 
-          <section class="faq-group" aria-labelledby="faq-start">
+          <section class="faq-tools" aria-labelledby="faq-tools-title">
+            <div class="faq-tools-head">
+              <div>
+                <p class="kicker">Search and filter</p>
+                <h2 id="faq-tools-title">Find an answer quickly</h2>
+              </div>
+              <p>Filter by word, phrase, or topic. Each question also has its own link you can share or bookmark.</p>
+            </div>
+            <form class="faq-search-form" role="search" data-faq-form>
+              <label for="faq-filter">Search the FAQ</label>
+              <div class="faq-search-row">
+                <div class="emoji-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <circle cx="10.7" cy="10.7" r="6"></circle>
+                    <path d="m15.2 15.2 4.6 4.6"></path>
+                  </svg>
+                  <input id="faq-filter" type="search" placeholder="Try license, GPU, download&hellip;" autocomplete="off" spellcheck="false" data-faq-search aria-describedby="faq-filter-hint">
+                </div>
+                <button class="btn btn-secondary" type="button" data-faq-clear>Clear</button>
+              </div>
+              <p class="search-hint" id="faq-filter-hint">Searches every question and answer on this page. Nothing is sent anywhere.</p>
+            </form>
+            <div class="emoji-filters" role="group" aria-label="Filter FAQ by topic">
+              <button class="emoji-chip is-active" type="button" data-faq-topic="all" aria-pressed="true">All topics</button>
+              <button class="emoji-chip" type="button" data-faq-topic="start" aria-pressed="false">Getting started</button>
+              <button class="emoji-chip" type="button" data-faq-topic="models" aria-pressed="false">Models &amp; hardware</button>
+              <button class="emoji-chip" type="button" data-faq-topic="license" aria-pressed="false">License</button>
+              <button class="emoji-chip" type="button" data-faq-topic="site" aria-pressed="false">Website &amp; support</button>
+            </div>
+            <p class="faq-filter-status" data-faq-status role="status" aria-live="polite">Showing all 20 questions.</p>
+            <div class="faq-empty" data-faq-empty hidden>
+              <p class="kicker">No matches</p>
+              <h3>No questions match that search</h3>
+              <p>Try a shorter word or a different topic, or <button class="emoji-link-btn" type="button" data-faq-reset>show every question</button>.</p>
+            </div>
+            <noscript>
+              <p class="callout">Search and topic filters need JavaScript. Every question below is still readable and has its own anchor link.</p>
+            </noscript>
+          </section>
+
+          <section class="faq-group" data-faq-group="start" aria-labelledby="faq-start">
             <h2 id="faq-start">Getting started</h2>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="faq-is-redfcu-free">
                 <summary>Is RedFCU free?</summary>
                 <div class="faq-answer">
                   <p>Yes. It is free to obtain and use under the RedFCU Free Use License (RFCUFUL) 1.0.0, which permits personal, educational, research, and commercial development use.</p>
@@ -97,7 +149,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-account-api-key-subscription">
                 <summary>Do I need an account, an API key, or a subscription?</summary>
                 <div class="faq-answer">
                   <p>No. The project's README describes RedFCU as working without a cloud AI service, API keys, subscriptions, or AI credits. It talks to a model running locally through Ollama.</p>
@@ -105,7 +157,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-download-current-version">
                 <summary>Where do I download the current version?</summary>
                 <div class="faq-answer">
                   <p>From the project's <a href="https://github.com/TXSRP/CodePilot/releases/latest" target="_blank" rel="noopener">latest GitHub release<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. The current release is <span data-release="v-version">v4.5.0</span>, published on <span data-release="date">6 December 2026</span>, and the package is <code data-release="package">RedFCU-AI.unitypackage</code> (about <span data-release="size">385&nbsp;KB</span>).</p>
@@ -113,7 +165,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-internet-connection">
                 <summary>Does RedFCU need an internet connection?</summary>
                 <div class="faq-answer">
                   <p>The first setup needs an internet connection to download Ollama and a model. After that, the model runs on your own computer through Ollama, so RedFCU does not depend on a cloud AI service.</p>
@@ -121,7 +173,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-unity-versions">
                 <summary>Which Unity versions are supported?</summary>
                 <div class="faq-answer">
                   <p>The published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.</p>
@@ -129,7 +181,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-macos-linux">
                 <summary>Does it work on macOS or Linux?</summary>
                 <div class="faq-answer">
                   <p>The published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published, so this site does not claim either works.</p>
@@ -139,10 +191,10 @@
             </div>
           </section>
 
-          <section class="faq-group" aria-labelledby="faq-models">
+          <section class="faq-group" data-faq-group="models" aria-labelledby="faq-models">
             <h2 id="faq-models">Models and hardware</h2>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="faq-which-models">
                 <summary>Which models can I use?</summary>
                 <div class="faq-answer">
                   <p>The current release lists Qwen 2.5 Coder 7B, 14B, and 32B, and DeepSeek LLM 7B and 33B as examples. The models are downloaded and run through Ollama, separately from RedFCU.</p>
@@ -150,14 +202,14 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-gpu">
                 <summary>Do I need a GPU?</summary>
                 <div class="faq-answer">
                   <p>No. The published requirements state that a GPU is not required. Speed still depends on the model you choose and on the rest of your computer.</p>
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-memory-disk-space">
                 <summary>How much memory and disk space do I need?</summary>
                 <div class="faq-answer">
                   <p>The published minimum is 16&nbsp;GB of RAM, with 32&nbsp;GB recommended, and 100&nbsp;GB of disk space. Windows 10 or 11, 64-bit, is required.</p>
@@ -165,7 +217,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-model-slow">
                 <summary>Why is the model slow?</summary>
                 <div class="faq-answer">
                   <p>Model performance depends on the model size and on your hardware. A larger model needs more memory and usually takes longer to respond.</p>
@@ -173,7 +225,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-cloud-project-files">
                 <summary>Does RedFCU send my Unity project to the cloud?</summary>
                 <div class="faq-answer">
                   <p>The project's README says that project files are processed through the locally running Ollama instance rather than a RedFCU cloud server, and that no external AI API key or cloud subscription is required.</p>
@@ -183,10 +235,10 @@
             </div>
           </section>
 
-          <section class="faq-group" aria-labelledby="faq-license">
+          <section class="faq-group" data-faq-group="license" aria-labelledby="faq-license">
             <h2 id="faq-license">License and sharing</h2>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="faq-commercial-use">
                 <summary>Can I use RedFCU for commercial work?</summary>
                 <div class="faq-answer">
                   <p>Yes. The RFCUFUL permits use for personal, educational, research, and commercial development activities. That covers using the plugin in your own development work.</p>
@@ -194,7 +246,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-share-with-friend">
                 <summary>Can I share RedFCU with a friend?</summary>
                 <div class="faq-answer">
                   <p>Yes, privately and free of charge. You may give a copy directly to a friend or another individual recipient, as long as it is not made publicly available.</p>
@@ -202,7 +254,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-publish-modified-version">
                 <summary>Can I publish my modified version?</summary>
                 <div class="faq-answer">
                   <p>Not without prior written permission from the rights holder. You may modify RedFCU for your own use, keep private forks and backups, and share a modified version privately and free of charge.</p>
@@ -210,14 +262,14 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-sell-copies">
                 <summary>Can I sell copies of RedFCU?</summary>
                 <div class="faq-answer">
                   <p>No. The license prohibits selling, renting, sublicensing, or charging a fee specifically for copies of RedFCU or modified versions.</p>
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-open-source">
                 <summary>Is RedFCU open source?</summary>
                 <div class="faq-answer">
                   <p>No. It is free to use, but the RFCUFUL is a custom source-available license, not an OSI-approved open-source license and not the MIT, Apache 2.0, or GNU GPL license.</p>
@@ -227,10 +279,10 @@
             </div>
           </section>
 
-          <section class="faq-group" aria-labelledby="faq-site">
+          <section class="faq-group" data-faq-group="site" aria-labelledby="faq-site">
             <h2 id="faq-site">This website and support</h2>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="faq-bank-government">
                 <summary>Is RedFCU a bank, a credit union, or a government body?</summary>
                 <div class="faq-answer">
                   <p>No. "Red Federal Code Union" is a product name, and "RedFCU" is its short form. The project is a free Unity Editor plugin published <a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">on GitHub<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>.</p>
@@ -239,7 +291,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-website-data">
                 <summary>Does this website collect any data?</summary>
                 <div class="faq-answer">
                   <p>No analytics, advertising, visitor accounts, forms that submit data, or cookies. Your light or dark theme choice is stored in your browser under <code>redfcu-theme</code>, and it is never sent anywhere. A staff preview of an edited release can add two more local keys, also never sent anywhere; <a href="privacy.html">Privacy</a> lists them.</p>
@@ -247,7 +299,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-get-help">
                 <summary>Where do I get help?</summary>
                 <div class="faq-answer">
                   <p>The <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">RedFCU Discord<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> is the project's main support channel and holds the complete installation walkthrough. Bugs and feature requests can go to <a href="https://github.com/TXSRP/CodePilot/issues" target="_blank" rel="noopener">GitHub Issues<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>.</p>
@@ -255,7 +307,7 @@
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="faq-unity-asset-store">
                 <summary>Is RedFCU on the Unity Asset Store?</summary>
                 <div class="faq-answer">
                   <p>Not yet. A listing is in preparation and there is no store link. The GitHub release is the current way to get the package.</p>
@@ -315,6 +367,10 @@
             <li><a href="licensing.html">Licensing</a></li>
             <li><a href="index.html">Public resources</a></li>
             <li><a href="emojis.html">Emojis</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="graphics-guide.html">Graphics guide</a></li>
+            <li><a href="verification.html">Badge guidelines</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
             <li><a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">GitHub repository<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama website<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
           </ul>

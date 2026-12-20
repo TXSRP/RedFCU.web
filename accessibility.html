@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility Statement - RedFCU</title>
+  <meta name="description" content="RedFCU's accessibility statement: keyboard access, themes, zoom, reduced motion, known limitations, compatibility, and how to report an accessibility barrier.">
+  <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RedFCU">
+  <meta property="og:title" content="Accessibility Statement - RedFCU">
+  <meta property="og:description" content="How the RedFCU website is built for keyboard, screen reader, zoom, and reduced-motion use, plus how to report a barrier.">
+  <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/accessibility.html">
+  <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Accessibility Statement - RedFCU">
+  <meta name="twitter:description" content="How the RedFCU website is built for keyboard, screen reader, zoom, and reduced-motion use, plus how to report a barrier.">
+  <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/accessibility.html">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+  <script src="assets/js/theme.js?v=20261219a"></script>
+  <script src="assets/js/main.js?v=20261219a" defer></script>
+  <script src="assets/js/staff.js?v=20261219a" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="site-banner" aria-label="Important notice">
+    <p class="container"><strong>Independent software project.</strong> Red Federal Code Union (RedFCU) is <strong>not</strong> a bank, credit union, or financial institution, and offers no financial products or services. It is <strong>not</strong> a government body, law-enforcement agency, or federal authority, and is <strong>not</strong> affiliated with, endorsed by, or acting for any government, regulator, police force, or financial institution. The name is branding only. RedFCU may offer project verification, creator verification, copyright assistance, project protection, and recommendation programs. These programs are informational and administrative in nature only. They do not constitute legal services, legal advice, legal representation, government certification, copyright registration, trademark registration, law-enforcement activity, or any determination of legal rights. <a href="about.html#name">Full notice</a>.</p>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html" aria-label="RedFCU home">
+        <img src="assets/img/red-fcu-logo-96.png" alt="" width="28" height="28">
+        <span class="brand-name">Red<span class="brand-accent">FCU</span></span>
+      </a>
+
+      <div class="header-tools">
+        <button class="theme-toggle icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <svg class="nav-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"></path>
+          </svg>
+          <svg class="nav-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+          <span data-nav-label>Menu</span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="community.html">Community &amp; Support</a></li>
+          <li><a href="socials.html">Socials</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="blacklist.html">Blacklist</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-hero">
+      <div class="container">
+        <p class="kicker">Accessibility</p>
+        <h1>Accessibility statement</h1>
+        <p class="lede">How this website is built to work with keyboards, screen readers, zoom, and reduced-motion settings, what is not yet perfect, and how to report a barrier.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container">
+        <div class="status-panel">
+          <span class="status-icon status-icon-accent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <circle cx="12" cy="4.2" r="1.8"></circle>
+              <path d="M4.4 8.6c2.5.7 5 1 7.6 1s5.1-.3 7.6-1M12 9.6v4.2M8.2 20l3.8-6.2L15.8 20"></path>
+            </svg>
+          </span>
+          <div>
+            <h2>Our goal</h2>
+            <p>This site is designed with the Web Content Accessibility Guidelines (WCAG) 2.2 level AA in mind. It is a hand-built static website with no tracking, no visitor accounts, and no required downloads to read the pages.</p>
+            <p><strong>Last reviewed:</strong> 18 December 2026. This is a good-faith statement based on the site's design and testing. It is not a claim of formal certification.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <section aria-labelledby="what-we-do">
+            <h2 id="what-we-do">What the site does</h2>
+            <ul>
+              <li><strong>Keyboard access.</strong> Pages include a skip link, logical heading order, visible focus outlines, and controls that work without a mouse. The mobile menu, theme toggle, FAQ filter, program chooser, search, and download buttons are native HTML controls.</li>
+              <li><strong>Readable structure.</strong> Pages use landmarks, lists, tables with headings, descriptive links, and labelled form fields. Decorative graphics are hidden from assistive technology, and meaningful images have text alternatives.</li>
+              <li><strong>Color and theme.</strong> A dark theme is the default and a light theme is available. The theme follows the operating system preference unless you choose one. Color is not the only way information is conveyed; statuses, swatches, and the random color picker also show text labels and values.</li>
+              <li><strong>Zoom and reflow.</strong> Layouts use relative sizing and wrap on narrow screens. Content is intended to reflow at 320 CSS pixels wide and at 200% zoom without page-level horizontal scrolling. Wide tables sit inside a scrollable region.</li>
+              <li><strong>Reduced motion.</strong> When your system requests reduced motion, animations, smooth scrolling, and hover movement are disabled or shortened through CSS media queries.</li>
+              <li><strong>Feedback and errors.</strong> Interactive tools announce status updates in live regions. Application forms show text error messages and move focus to the error summary so problems are not signaled by color alone.</li>
+              <li><strong>No surprises.</strong> Links to other websites open in a new tab and are marked as external. The site has no autoplaying media, pop-ups, countdowns, or flashing content.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="known-limitations">
+            <h2 id="known-limitations">Known limitations</h2>
+            <ul>
+              <li><strong>No formal audit.</strong> The site has not been audited by an independent accessibility specialist and has not been tested with every screen reader, browser, or assistive technology combination. Automated checks and manual browser checks catch some issues, not all.</li>
+              <li><strong>JavaScript is required for some tools.</strong> Site search, FAQ filtering, the program chooser, the random color picker, emoji ZIP downloads, application file creation, and the staff panel need JavaScript. Where practical, pages still provide readable content and plain links without it. The staff panel is optional and is not needed to read or use the site.</li>
+              <li><strong>Downloads depend on the browser.</strong> SVG, PNG, ZIP, and JSON downloads use browser file APIs. If your browser blocks downloads or canvas rendering, the page shows an error message and suggests another route, such as downloading an SVG instead or copying text.</li>
+              <li><strong>Clipboard access can be blocked.</strong> Copy buttons fall back to a manual copy method where possible and announce when copying fails.</li>
+              <li><strong>Third-party websites are separate.</strong> External links, including Discord, Yapin, GitHub, Ollama, graphics apps, and AI image websites, are not controlled by RedFCU and are not covered by this statement.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="compatibility">
+            <h2 id="compatibility">Compatibility and testing</h2>
+            <p>The site is tested in current Chromium-based browsers at desktop and mobile widths, including 320px, 390px, 768px, and wider layouts. Testing covers keyboard navigation, focus visibility, light and dark themes, reduced-motion preferences, text zoom, screen-reader-friendly labels, and the no-JavaScript fallbacks that are available. Testing is ongoing when pages or tools change.</p>
+            <p>The site uses standard HTML, CSS, and vanilla JavaScript. It does not require a specific operating system, app store, or plugin. For best results, keep your browser and assistive technology up to date.</p>
+          </section>
+
+          <section aria-labelledby="feedback">
+            <h2 id="feedback">Report an accessibility barrier</h2>
+            <p>If something on this website is difficult to use or blocks you, please tell us. You can open an issue on the <a href="https://github.com/TXSRP/CodePilot/issues" target="_blank" rel="noopener">GitHub issue tracker<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or ask in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a href="https://yapin.gg/invite/RedFCU" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>.</p>
+            <p>Helpful details include the page address, what you were trying to do, your browser and device, any assistive technology you use, and what happened. Do not include private information such as your address, phone number, IP address, government ID numbers, or passwords. A report does not guarantee a particular fix or timeline, but it will be reviewed.</p>
+            <p class="btn-row"><a class="btn btn-primary" href="community.html">Community &amp; Support</a><a class="btn btn-secondary" href="search.html">Search the site</a></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="home.html" aria-label="RedFCU home">
+            <img src="assets/img/red-fcu-logo-96.png" alt="" width="28" height="28">
+            <span class="brand-name">Red<span class="brand-accent">FCU</span></span>
+          </a>
+          <p>AI-assisted development inside the Unity Editor, with locally run models through Ollama.</p>
+          <p class="footer-note">A free project. No analytics, no accounts, no tracking on this site.</p>
+          <p class="footer-note">Independent project. Not a bank or financial institution. Not a government, law-enforcement, or federal agency.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer site navigation">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="community.html">Community &amp; Support</a></li>
+            <li><a href="socials.html">Socials</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="blacklist.html">Blacklist</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2>Socials</h2>
+          <ul>
+            <li><a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://yapin.gg/invite/RedFCU" target="_blank" rel="noopener">Yapin<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://www.youtube.com/@Red-Federal-Code-Union" target="_blank" rel="noopener">YouTube<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://x.com/Red_FCU" target="_blank" rel="noopener">X<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://github.com/TXSRP/Red-Federal-Code-Union" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licensing.html">Licensing</a></li>
+            <li><a href="index.html">Public resources</a></li>
+            <li><a href="emojis.html">Emojis</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="graphics-guide.html">Graphics guide</a></li>
+            <li><a href="verification.html">Badge guidelines</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">GitHub repository<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama website<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 RedFCU. All rights reserved for original website content, design, graphics, and branding, except where otherwise stated. Unauthorized reproduction or redistribution of protected website materials is prohibited without permission.</p>
+        <p>RedFCU &middot; <span data-year>2026</span></p>
+        <p>Static site, hand-built. <a href="privacy.html">Privacy details</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 {
-  "_help": "This file is the single source for the release details shown across the site. Every page fills its version, date, package name and size from here. Edit it, commit it, and GitHub Pages publishes the change. The staff panel (Left Alt + F2) writes a copy of this file for you.",
+  "_help": "This file is the single source for the release details shown across the site. Every page fills its version, date, package name, size, and SHA-256 checksum from here. Edit it, commit it, and GitHub Pages publishes the change. The staff panel (Left Alt + F2) writes a copy of this file for you.",
   "version": "4.5.0",
   "released": "2026-12-06",
   "package": "RedFCU-AI.unitypackage",
-  "sizeKB": 385
+  "sizeKB": 385,
+  "sha256": "ed3e8d31fc37a453163e718c297c4beae04d93822895595045aa50d0baedbbb9"
 }

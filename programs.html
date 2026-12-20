@@ -11,13 +11,25 @@
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="Programs - RedFCU">
   <meta property="og:description" content="Verification, protection, assistance, hosting, and community programs for creators, communities, and projects. Three programs are open and eight are planned or closed; requirements are listed for every program.">
+  <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/programs.html">
+  <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Programs - RedFCU">
+  <meta name="twitter:description" content="Verification, protection, assistance, hosting, and community programs for creators, communities, and projects. Three programs are open and eight are planned or closed; requirements are listed for every program.">
+  <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/programs.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
-  <script src="assets/js/theme.js?v=20261218c"></script>
-  <script src="assets/js/main.js?v=20261218c" defer></script>
-  <script src="assets/js/staff.js?v=20261218c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+  <script src="assets/js/theme.js?v=20261219a"></script>
+  <script src="assets/js/main.js?v=20261219a" defer></script>
+  <script src="assets/js/staff.js?v=20261219a" defer></script>
+  <script src="assets/js/programs.js?v=20261219a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,8 +106,136 @@
           </div>
         </div>
 
+        <section class="program-chooser" data-program-chooser aria-labelledby="program-chooser-title">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Program chooser</p>
+              <h2 id="program-chooser-title">Which program should I apply for?</h2>
+            </div>
+            <p class="section-lede">Answer one question to see which program matches your goal. Only Verified Creator, Verified Project, and Verified Community are open for applications. The other eight programs are planned or closed until further notice, so the chooser is a guide only.</p>
+          </div>
+          <div class="chooser-form">
+            <label for="program-need">What do you want to do?</label>
+            <div class="chooser-row">
+              <select id="program-need" data-program-need>
+                <option value="">Choose the closest match&hellip;</option>
+                <option value="creator">Verify a creator, team, or studio that owns a project</option>
+                <option value="project">Verify a specific project, app, or product</option>
+                <option value="community">Verify an online community or server</option>
+                <option value="protected">Organize ownership records for a verified project</option>
+                <option value="copyright">Get help with copied, redistributed, or impersonated work</option>
+                <option value="hosting">Find hosting for an approved bot or software project</option>
+                <option value="recommended">Get a verified project recognized as recommended</option>
+                <option value="bot">Verify a public Discord or other supported bot</option>
+                <option value="open-source">Get help with open-source docs, licensing, or reporting</option>
+                <option value="security">Request a manual safety and privacy review of a project</option>
+                <option value="early-access">Try pre-release builds and send feedback</option>
+              </select>
+              <button class="btn btn-secondary" type="button" data-program-clear>Clear</button>
+            </div>
+            <div class="chooser-result" data-program-result role="status" aria-live="polite">
+              <p>Choose an option to see the matching program, its status, and its requirements.</p>
+            </div>
+            <noscript>
+              <p class="chooser-noscript">The chooser needs JavaScript. You can compare every program in the table below and read each card's requirements.</p>
+            </noscript>
+          </div>
+
+          <details class="chooser-table" open>
+            <summary>Compare all eleven programs</summary>
+            <div class="table-wrap">
+              <table class="data-table chooser-compare">
+                <caption>RedFCU programs, status, best fit, and requirement counts</caption>
+                <thead>
+                  <tr><th scope="col">Program</th><th scope="col">Status</th><th scope="col">Best fit</th><th scope="col">Requirements</th><th scope="col">Route</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><a href="#verified-creator">Verified Creator</a></th>
+                    <td><span class="pill pill-ok">Open</span></td>
+                    <td>A creator, team, studio, or organization that owns and can speak for a project.</td>
+                    <td>7</td>
+                    <td><a href="creator-apply.html">Apply</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#verified-project">Verified Project</a></th>
+                    <td><span class="pill pill-ok">Open</span></td>
+                    <td>A specific project or product whose authenticity and control you want reviewed.</td>
+                    <td>8</td>
+                    <td><a href="project-apply.html">Apply</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#verified-community">Verified Community</a></th>
+                    <td><span class="pill pill-ok">Open</span></td>
+                    <td>An online community or server on a supported platform.</td>
+                    <td>8</td>
+                    <td><a href="community-apply.html">Apply</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#protected">Protected</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A verified creator or project organizing ownership records for disputes.</td>
+                    <td>9</td>
+                    <td><a href="#protected">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#copyright-assistance">Copyright Assistance</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A creator whose work was copied, redistributed, or impersonated.</td>
+                    <td>9</td>
+                    <td><a href="#copyright-assistance">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#community-hosting">Community Hosting</a></th>
+                    <td><span class="pill pill-warn">Closed</span></td>
+                    <td>An approved Discord bot or software project seeking RedFCU hosting.</td>
+                    <td>9</td>
+                    <td><a href="#community-hosting">View card</a> - closed until further notice</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#recommended">Recommended</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A verified project seeking RedFCU's internal recommendation designation.</td>
+                    <td>9</td>
+                    <td><a href="#recommended">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#verified-bot">Verified Bot</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A developer of a public Discord or other supported bot.</td>
+                    <td>9</td>
+                    <td><a href="#verified-bot">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#open-source-help">Open Source Help</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A maintainer seeking documentation, licensing, and security-reporting help.</td>
+                    <td>9</td>
+                    <td><a href="#open-source-help">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#security-review">Security Review</a></th>
+                    <td><span class="pill">Planned</span></td>
+                    <td>A project owner seeking a manual safety, privacy, and permissions review.</td>
+                    <td>8</td>
+                    <td><a href="#security-review">View card</a> - not accepting applications</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><a href="#early-access">Early Access</a></th>
+                    <td><span class="pill pill-warn">Closed</span></td>
+                    <td>A tester who wants to try pre-release builds and send feedback.</td>
+                    <td>8</td>
+                    <td><a href="#early-access">View card</a> - closed until further notice</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="chooser-note">Planned and closed programs are not accepting applications and have no application form or email route. Each card shows the full requirements and a notice on what the program does and does not claim. Badge display rules are in the <a href="verification.html">Badge and verification guidelines</a>.</p>
+          </details>
+        </section>
+
         <div class="program-grid">
-          <article class="program-card">
+          <article class="program-card" id="verified-creator">
             <div class="program-head">
               <span class="icon-tile" aria-hidden="true">
                 <svg class="icon" focusable="false"><use href="#i-creator"></use></svg>
@@ -126,7 +266,7 @@
             <p class="program-more"><a class="btn btn-primary" href="creator-apply.html">Apply for Verified Creator</a></p>
           </article>
 
-          <article class="program-card">
+          <article class="program-card" id="verified-project">
             <div class="program-head">
               <span class="icon-tile" aria-hidden="true">
                 <svg class="icon" focusable="false"><use href="#i-project"></use></svg>
@@ -202,7 +342,7 @@
             <p class="program-more"><a class="btn btn-primary" href="community-apply.html">Apply for Verified Community</a></p>
           </article>
 
-          <article class="program-card">
+          <article class="program-card" id="protected">
             <div class="program-head">
               <span class="icon-tile" aria-hidden="true">
                 <svg class="icon" focusable="false"><use href="#i-protected"></use></svg>
@@ -236,7 +376,7 @@
             <p class="program-notice"><strong>Notice.</strong> Protected status does not guarantee legal protection or legal outcomes.</p>
           </article>
 
-          <article class="program-card">
+          <article class="program-card" id="copyright-assistance">
             <div class="program-head">
               <span class="icon-tile" aria-hidden="true">
                 <svg class="icon" focusable="false"><use href="#i-copyright"></use></svg>
@@ -306,7 +446,7 @@
             <p class="program-more"><a class="btn btn-secondary" href="community-hosting.html">View Community Hosting</a></p>
           </article>
 
-          <article class="program-card program-card-wide">
+          <article class="program-card program-card-wide" id="recommended">
             <div class="program-head">
               <span class="icon-tile" aria-hidden="true">
                 <svg class="icon" focusable="false"><use href="#i-recommended"></use></svg>
@@ -538,6 +678,10 @@
             <li><a href="licensing.html">Licensing</a></li>
             <li><a href="index.html">Public resources</a></li>
             <li><a href="emojis.html">Emojis</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="graphics-guide.html">Graphics guide</a></li>
+            <li><a href="verification.html">Badge guidelines</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
             <li><a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">GitHub repository<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama website<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
           </ul>

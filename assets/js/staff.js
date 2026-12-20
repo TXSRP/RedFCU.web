@@ -56,7 +56,8 @@
     version: "4.5.0",
     released: "2026-12-06",
     package: "RedFCU-AI.unitypackage",
-    sizeKB: 385
+    sizeKB: 385,
+    sha256: "ed3e8d31fc37a453163e718c297c4beae04d93822895595045aa50d0baedbbb9"
   };
 
   var root = document.documentElement;
@@ -179,6 +180,10 @@
     var released = String(data.released || "").trim();
     var pkg = String(data.package || "").trim();
     var size = parseInt(data.sizeKB, 10);
+    var digest = String(data.sha256 || "")
+      .trim()
+      .replace(/^sha256:/i, "")
+      .toLowerCase();
 
     if (!VERSION_RE.test(version) || !isRealDate(released) || !pkg) {
       return null;
@@ -188,11 +193,16 @@
       return null;
     }
 
+    if (digest && !/^[a-f0-9]{64}$/.test(digest)) {
+      return null;
+    }
+
     return {
       version: version,
       released: released,
       package: pkg,
-      sizeKB: size
+      sizeKB: size,
+      sha256: digest
     };
   }
 
@@ -391,6 +401,9 @@
     },
     size: function (data) {
       return data.sizeKB + "\u00a0KB";
+    },
+    sha256: function (data) {
+      return data.sha256 || "Not published";
     }
   };
 
@@ -576,6 +589,11 @@
     '        <div class="staff-field">',
     '          <label for="staff-size">Size in KB</label>',
     '          <input id="staff-size" type="number" min="1" step="1" inputmode="numeric" placeholder="360">',
+    "        </div>",
+    '        <div class="staff-field staff-field-wide">',
+    '          <label for="staff-sha256">SHA-256 checksum of the package</label>',
+    '          <input id="staff-sha256" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="64 hexadecimal characters">',
+    '          <p class="staff-field-note">Required. Use the SHA-256 of the published package file, with or without a leading "sha256:".</p>',
     "        </div>",
     "      </div>",
     '      <p class="staff-msg" data-staff-edit-msg role="status"></p>',
@@ -957,6 +975,7 @@
       date: layer.querySelector("#staff-date"),
       package: layer.querySelector("#staff-package"),
       size: layer.querySelector("#staff-size"),
+      sha: layer.querySelector("#staff-sha256"),
       json: layer.querySelector("[data-staff-json]"),
       save: layer.querySelector("[data-staff-save]"),
       copy: layer.querySelector("[data-staff-copy]"),
@@ -1461,6 +1480,7 @@
     ui.date.value = data.released;
     ui.package.value = data.package;
     ui.size.value = String(data.sizeKB);
+    ui.sha.value = data.sha256 || "";
   }
 
   function readEditor() {
@@ -1468,6 +1488,7 @@
     var released = ui.date.value.trim();
     var pkg = ui.package.value.trim();
     var size = parseInt(ui.size.value, 10);
+    var digest = ui.sha.value.trim().replace(/^sha256:/i, "").toLowerCase();
     var errors = [];
 
     if (!VERSION_RE.test(version)) {
@@ -1486,6 +1507,10 @@
       errors.push("Size must be a positive number of KB.");
     }
 
+    if (!/^[a-f0-9]{64}$/.test(digest)) {
+      errors.push("Checksum must be the 64-character SHA-256 of the package file.");
+    }
+
     return {
       ok: errors.length === 0,
       errors: errors,
@@ -1493,7 +1518,8 @@
         version: version,
         released: released,
         package: pkg,
-        sizeKB: size
+        sizeKB: size,
+        sha256: digest
       }
     };
   }
@@ -1505,7 +1531,8 @@
           version: data.version,
           released: data.released,
           package: data.package,
-          sizeKB: data.sizeKB
+          sizeKB: data.sizeKB,
+          sha256: data.sha256
         },
         null,
         2
@@ -1517,7 +1544,7 @@
     var rank = rankOf(account);
     var editable = rank.edit;
 
-    [ui.version, ui.date, ui.package, ui.size].forEach(function (field) {
+    [ui.version, ui.date, ui.package, ui.size, ui.sha].forEach(function (field) {
       field.disabled = !editable;
     });
 
@@ -1648,11 +1675,12 @@
 
     var text =
       "{\n" +
-      '  "_help": "This file is the single source for the release details shown across the site. Every page fills its version, date, package name and size from here. Edit it, commit it, and GitHub Pages publishes the change. The staff panel (Left Alt + F2) writes a copy of this file for you.",\n' +
+      '  "_help": "This file is the single source for the release details shown across the site. Every page fills its version, date, package name, size, and SHA-256 checksum from here. Edit it, commit it, and GitHub Pages publishes the change. The staff panel (Left Alt + F2) writes a copy of this file for you.",\n' +
       '  "version": ' + JSON.stringify(result.data.version) + ",\n" +
       '  "released": ' + JSON.stringify(result.data.released) + ",\n" +
       '  "package": ' + JSON.stringify(result.data.package) + ",\n" +
-      '  "sizeKB": ' + result.data.sizeKB + "\n" +
+      '  "sizeKB": ' + result.data.sizeKB + ",\n" +
+      '  "sha256": ' + JSON.stringify(result.data.sha256) + "\n" +
       "}\n";
 
     if (!window.Blob || !window.URL || !window.URL.createObjectURL) {

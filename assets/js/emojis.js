@@ -26,9 +26,14 @@
   var sections = Array.prototype.slice.call(library.querySelectorAll("[data-emoji-section]"));
   var cards = Array.prototype.slice.call(library.querySelectorAll("[data-emoji]"));
   var bulkButtons = Array.prototype.slice.call(library.querySelectorAll("[data-emoji-download-all]"));
+  var selectedButtons = Array.prototype.slice.call(library.querySelectorAll("[data-emoji-download-selected]"));
+  var selectedCountNode = library.querySelector("[data-emoji-selected-count]");
+  var selectVisibleButton = library.querySelector("[data-emoji-select-visible]");
+  var clearSelectionButton = library.querySelector("[data-emoji-clear-selection]");
 
   var activeFilter = "all";
   var statusTimer = 0;
+  var selection = [];
 
   sections.forEach(function (section) {
     section.setAttribute("data-total", String(section.querySelectorAll("[data-emoji]").length));
@@ -349,44 +354,86 @@
     });
   }
 
-  function downloadAll(kind) {
-    var label = kind === "png" ? "PNG" : "SVG";
+  function selectedCount() {
+    return selection.reduce(function (total, entry) {
+      return total + (entry.input.checked ? 1 : 0);
+    }, 0);
+  }
+
+  function setBusy(busy) {
     bulkButtons.forEach(function (button) {
-      button.disabled = true;
+      button.disabled = busy;
     });
+    selectedButtons.forEach(function (button) {
+      button.disabled = busy || selectedCount() === 0;
+    });
+    if (selectVisibleButton) {
+      selectVisibleButton.disabled = busy;
+    }
+    if (clearSelectionButton) {
+      clearSelectionButton.disabled = busy;
+    }
+  }
 
-    setStatus("Packing " + cards.length + " " + label + " files. This can take a moment.");
+  function updateSelection() {
+    var count = selectedCount();
+    if (selectedCountNode) {
+      selectedCountNode.textContent = count + " selected";
+    }
+    setBusy(false);
+  }
 
-    if (kind === "svg") {
-      var encoder = new TextEncoder();
-      var svgFiles = cards.map(function (card) {
-        var name = card.getAttribute("data-emoji");
-        return {
-          name: "redfcu-emoji-" + name + ".svg",
-          data: encoder.encode(serializeEmoji(name, cardName(card)))
-        };
-      });
+  function setCardSelected(entry, checked) {
+    entry.input.checked = checked;
+    entry.card.classList.toggle("is-selected", checked);
+  }
 
-      try {
-        saveBlob(buildZip(svgFiles), "redfcu-emojis-svg.zip");
-        setStatus("Saved redfcu-emojis-svg.zip with " + svgFiles.length + " files.");
-      } catch (error) {
-        setStatus("Could not build the ZIP. Try downloading emojis one at a time.", true);
+  function selectShown() {
+    var added = 0;
+    selection.forEach(function (entry) {
+      if (!entry.card.hidden && !entry.input.checked) {
+        setCardSelected(entry, true);
+        added += 1;
       }
+    });
+    updateSelection();
+    setStatus(
+      added === 0
+        ? "Every shown emoji is already selected."
+        : "Selected " + added + " more emoji" + (added === 1 ? "" : "s") + "."
+    );
+  }
 
-      bulkButtons.forEach(function (button) {
-        button.disabled = false;
+  function clearSelection() {
+    selection.forEach(function (entry) {
+      setCardSelected(entry, false);
+    });
+    updateSelection();
+    setStatus("Selection cleared.");
+  }
+
+  function packBlob(list, kind) {
+    if (kind === "svg") {
+      return new Promise(function (resolve) {
+        var encoder = new TextEncoder();
+        var svgFiles = list.map(function (card) {
+          var name = card.getAttribute("data-emoji");
+          return {
+            name: "redfcu-emoji-" + name + ".svg",
+            data: encoder.encode(serializeEmoji(name, cardName(card)))
+          };
+        });
+        resolve({ blob: buildZip(svgFiles), count: svgFiles.length });
       });
-      return;
     }
 
     var packed = 0;
-    runPool(cards, 6, function (card) {
+    return runPool(list, 6, function (card) {
       var name = card.getAttribute("data-emoji");
       return rasterize(name, cardName(card)).then(function (bytes) {
         packed += 1;
-        if (packed % 10 === 0 || packed === cards.length) {
-          setStatus("Packing PNG " + packed + " of " + cards.length + "\u2026");
+        if (packed % 10 === 0 || packed === list.length) {
+          setStatus("Packing PNG " + packed + " of " + list.length + "\u2026");
         }
         return {
           name: "redfcu-emoji-" + name + ".png",
@@ -394,16 +441,89 @@
         };
       });
     }).then(function (files) {
-      saveBlob(buildZip(files), "redfcu-emojis-png.zip");
-      setStatus("Saved redfcu-emojis-png.zip with " + files.length + " files.");
+      return { blob: buildZip(files), count: files.length };
+    });
+  }
+
+  function downloadGroup(list, kind, filename) {
+    var label = kind === "png" ? "PNG" : "SVG";
+
+    setBusy(true);
+    setStatus("Packing " + list.length + " " + label + " files. This can take a moment.");
+
+    packBlob(list, kind).then(function (result) {
+      saveBlob(result.blob, filename);
+      setStatus("Saved " + filename + " with " + result.count + " files.");
     }).catch(function () {
       setStatus("Could not build the ZIP. Try downloading emojis one at a time.", true);
     }).then(function () {
-      bulkButtons.forEach(function (button) {
-        button.disabled = false;
-      });
+      setBusy(false);
     });
   }
+
+  function downloadAll(kind) {
+    downloadGroup(
+      cards,
+      kind,
+      kind === "png" ? "redfcu-emojis-png.zip" : "redfcu-emojis-svg.zip"
+    );
+  }
+
+  function downloadSelected(kind) {
+    var chosen = selection
+      .filter(function (entry) {
+        return entry.input.checked;
+      })
+      .map(function (entry) {
+        return entry.card;
+      });
+
+    if (!chosen.length) {
+      setStatus("Tick at least one emoji first, or use Select shown.", true);
+      return;
+    }
+
+    downloadGroup(
+      chosen,
+      kind,
+      kind === "png" ? "redfcu-emojis-selected-png.zip" : "redfcu-emojis-selected-svg.zip"
+    );
+  }
+
+  function addSelectionBox(card) {
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.setAttribute("data-emoji-select", "");
+    input.value = card.getAttribute("data-emoji");
+    input.setAttribute("aria-label", "Select " + cardName(card));
+
+    var label = document.createElement("label");
+    label.className = "emoji-select";
+    label.appendChild(input);
+
+    var mark = document.createElement("span");
+    mark.className = "emoji-select-mark";
+    mark.setAttribute("aria-hidden", "true");
+    label.appendChild(mark);
+
+    card.insertBefore(label, card.firstChild);
+
+    var entry = { card: card, input: input };
+    input.addEventListener("change", function () {
+      card.classList.toggle("is-selected", input.checked);
+      updateSelection();
+      setStatus(
+        input.checked
+          ? cardName(card) + " selected. " + selectedCount() + " selected in total."
+          : cardName(card) + " removed from the selection."
+      );
+    });
+
+    selection.push(entry);
+  }
+
+  cards.forEach(addSelectionBox);
+  updateSelection();
 
   function applyFilter() {
     var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
@@ -495,6 +615,26 @@
       if (searchInput) {
         searchInput.focus();
       }
+      return;
+    }
+
+    var selectVisible = target.closest("[data-emoji-select-visible]");
+    if (selectVisible) {
+      selectShown();
+      return;
+    }
+
+    var clearSelectionBtn = target.closest("[data-emoji-clear-selection]");
+    if (clearSelectionBtn) {
+      clearSelection();
+      return;
+    }
+
+    var selectedDownload = target.closest("[data-emoji-download-selected]");
+    if (selectedDownload) {
+      downloadSelected(
+        selectedDownload.getAttribute("data-emoji-download-selected") === "png" ? "png" : "svg"
+      );
       return;
     }
 

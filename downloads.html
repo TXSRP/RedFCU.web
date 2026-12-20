@@ -11,13 +11,24 @@
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="Downloads - RedFCU">
   <meta property="og:description" content="Get the latest RedFCU release for the Unity Editor from GitHub, plus the separate Ollama download for local models.">
+  <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/downloads.html">
+  <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Downloads - RedFCU">
+  <meta name="twitter:description" content="Get the latest RedFCU release for the Unity Editor from GitHub, plus the separate Ollama download for local models.">
+  <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/downloads.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261218c">
-  <script src="assets/js/theme.js?v=20261218c"></script>
-  <script src="assets/js/main.js?v=20261218c" defer></script>
-  <script src="assets/js/staff.js?v=20261218c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+  <script src="assets/js/theme.js?v=20261219a"></script>
+  <script src="assets/js/main.js?v=20261219a" defer></script>
+  <script src="assets/js/staff.js?v=20261219a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,7 +111,9 @@
               <span class="pill pill-ok">Available</span>
             </div>
             <p>RedFCU is distributed as a Unity package from the project's GitHub repository. The current release is <strong data-release="v-version">v4.5.0</strong>, published on <span data-release="date">6 December 2026</span> as <code data-release="package">RedFCU-AI.unitypackage</code> (about <span data-release="size">385&nbsp;KB</span>).</p>
-            <p>The download button opens the newest published release, together with its notes and older versions, so it stays correct when a new version is released.</p>
+            <p class="checksum-line"><strong>SHA-256 checksum:</strong> <code class="hash-code" data-release="sha256">ed3e8d31fc37a453163e718c297c4beae04d93822895595045aa50d0baedbbb9</code></p>
+            <p class="note">This checksum is for the current package file. After downloading from GitHub, compare the file's SHA-256 value with the one above. On Windows PowerShell, run <code>Get-FileHash .\RedFCU-AI.unitypackage -Algorithm SHA256</code>; on macOS or Linux, run <code>sha256sum RedFCU-AI.unitypackage</code>. If the values differ, do not install the file and download it again from the official release page.</p>
+            <p>The download button opens the newest published release, together with its notes and older versions, so it keeps correct when a new version is released.</p>
             <div class="download-actions">
               <a class="btn btn-primary" href="https://github.com/TXSRP/CodePilot/releases/latest" target="_blank" rel="noopener">Download latest release<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
               <a class="btn btn-secondary" href="https://github.com/TXSRP/CodePilot/releases" target="_blank" rel="noopener">All releases &amp; notes<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
@@ -168,10 +181,70 @@
           </section>
         </div>
 
+        <section class="release-history" aria-labelledby="release-history-title">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Release history</p>
+              <h2 id="release-history-title">Published GitHub releases</h2>
+            </div>
+            <p class="section-lede">Checksums and file sizes for the releases published on the project's GitHub repository. Each release page opens in a new tab. Earlier releases used the project's former CodePilot name and package file name.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table release-table">
+              <caption>RedFCU and CodePilot GitHub releases with package size and SHA-256 checksum</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Release</th>
+                  <th scope="col">Published</th>
+                  <th scope="col">Package</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">SHA-256</th>
+                  <th scope="col">Release page</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Red Federal Code Union v4.5.0<br><span class="table-sub">GitHub tag v4.0.0</span></th>
+                  <td>7 December 2026</td>
+                  <td><code>RedFCU-AI.unitypackage</code></td>
+                  <td>394,650 bytes<br><span class="table-sub">about 385&nbsp;KB</span></td>
+                  <td><code class="hash-code">ed3e8d31fc37a453163e718c297c4beae04d93822895595045aa50d0baedbbb9</code></td>
+                  <td><a href="https://github.com/TXSRP/CodePilot/releases/tag/v4.0.0" target="_blank" rel="noopener">Release page<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></td>
+                </tr>
+                <tr>
+                  <th scope="row">CodePilot v3.0.0<br><span class="table-sub">GitHub tag V3.0.0</span></th>
+                  <td>23 October 2026</td>
+                  <td><code>Codepilot-AI.unitypackage</code></td>
+                  <td>360,061 bytes<br><span class="table-sub">about 352&nbsp;KB</span></td>
+                  <td><code class="hash-code">517c45c1ff5a77799c1f84553f4a85bf336cf469a2533ba7a5f3e3066123a7d4</code></td>
+                  <td><a href="https://github.com/TXSRP/CodePilot/releases/tag/V3.0.0" target="_blank" rel="noopener">Release page<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></td>
+                </tr>
+                <tr>
+                  <th scope="row">CodePilot v2.0.0<br><span class="table-sub">GitHub tag V2.0.0</span></th>
+                  <td>20 September 2026</td>
+                  <td><code>Codepilot-AI.unitypackage</code></td>
+                  <td>204,549 bytes<br><span class="table-sub">about 200&nbsp;KB</span></td>
+                  <td><code class="hash-code">0f2dd23af54871c5f3f667eb2bdd8aceda62a619c026e82270759183118f9ed1</code></td>
+                  <td><a href="https://github.com/TXSRP/CodePilot/releases/tag/V2.0.0" target="_blank" rel="noopener">Release page<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></td>
+                </tr>
+                <tr>
+                  <th scope="row">CodePilot v1.0.0<br><span class="table-sub">GitHub tag V1.0.0</span></th>
+                  <td>18 September 2026</td>
+                  <td><code>Codepilot-AI.unitypackage</code></td>
+                  <td>21,564 bytes<br><span class="table-sub">about 21&nbsp;KB</span></td>
+                  <td><code class="hash-code">bca183aecd821402258f267b8358b746e682810b1f3cc5f54ee334ad926ffdd9</code></td>
+                  <td><a href="https://github.com/TXSRP/CodePilot/releases/tag/V1.0.0" target="_blank" rel="noopener">Release page<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">The current release details above are read from <code>assets/data/release.json</code>. The history table is written into this page so older checksums stay visible. Only download RedFCU packages from the official GitHub release pages linked here; this site hosts no copy and does not link to mirrors.</p>
+        </section>
+
         <div class="block-note">
           <h2>About this page</h2>
           <p>RedFCU links go to the project's own GitHub releases, and Ollama links go to Ollama's own site. Nothing here is a mirror or a third-party download portal.</p>
-          <p>The version, date, package name and size in the RedFCU card are read from a single data file, <code>assets/data/release.json</code>, so they cannot drift apart across pages. Because the download button points at GitHub's newest release, it also keeps working if a newer version appears before that file is updated.</p>
+          <p>The version, date, package name, size, and SHA-256 checksum in the RedFCU card are read from a single data file, <code>assets/data/release.json</code>, so they cannot drift apart across pages. Because the download button points at GitHub's newest release, it also keeps working if a newer version appears before that file is updated.</p>
         </div>
       </div>
     </div>
@@ -224,6 +297,10 @@
             <li><a href="licensing.html">Licensing</a></li>
             <li><a href="index.html">Public resources</a></li>
             <li><a href="emojis.html">Emojis</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="graphics-guide.html">Graphics guide</a></li>
+            <li><a href="verification.html">Badge guidelines</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
             <li><a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">GitHub repository<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
             <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama website<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
           </ul>
