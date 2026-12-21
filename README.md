@@ -19,7 +19,7 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
 | `programs.html` | Programs | The eleven RedFCU programs with status and requirements, a "Which program should I apply for?" chooser, and a comparison table. Every card has its own anchor. |
-| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed, plus a "How to report" section. Linked from the main navigation and the footer. |
+| `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed, plus reporting guidance and a local appeal form that builds a JSON file to email to staff. Linked from the main navigation and the footer. |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
@@ -101,6 +101,7 @@ RedFCU.web/
         ├── community-apply.js
         ├── emojis.js
         ├── blacklist.js
+        ├── appeal.js
         ├── programs.js
         ├── faq.js
         ├── graphics.js
@@ -121,8 +122,9 @@ RedFCU.web/
 - `assets/js/graphics.js` - drives the random color picker on `graphics-guide.html`: random base color, HEX/RGB/HSL values, a five-color palette, and copyable CSS variables. Runs entirely in the browser.
 - `assets/js/search-index.js` - the embedded local search index used by `search.html`. It is plain JavaScript (not a fetched JSON file) so search works from `file://` as well as GitHub Pages. Regenerate or edit it when page titles, FAQ answers, or programs change.
 - `assets/js/search.js` - reads the local index, matches queries in the browser, and renders results. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, applies the active Yapin invite link from `links.json` to every `[data-yapin-link]` anchor, builds the hidden staff panel (Left Alt + F2), and provides the editor Yapin link switch, the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, and the blacklist manager with preset reasons. Nothing is sent anywhere.
-- `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, applies the active Yapin invite link from `links.json` to every `[data-yapin-link]` anchor, builds the hidden staff panel (Left Alt + F2), and provides the editor Yapin link switch, the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, the blacklist manager with preset reasons, and the blacklist appeal review tool. Nothing is sent anywhere.
+- `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Each card has an **Appeal this listing** button that prefills the appeal form. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
+- `assets/js/appeal.js` - validates the blacklist appeal form, checks for private information, builds the `redfcu.blacklist-appeal` JSON file, offers download or copy, and fills a `mailto:` draft for the visitor's own email app. It never sends, saves, or uploads anything.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/links.json` - the Yapin invite links. It keeps both the new invite (`https://yapin.gg/invite/CKgjRGCWEQ`) and the old invite (`https://yapin.gg/invite/RedFCU`), and `yapin.useNewInvite` chooses which one appears on `socials.html` and every footer. Set it to `true` for the new link or `false` for the old link. Every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
@@ -593,6 +595,54 @@ Admins and owners manage the list in the staff panel under **Blacklisted users a
 5. Remove an entry with the **Remove** button beside it, or use **Reset to published list** to discard every unpublished change.
 6. The public page shows the updated list after GitHub Pages republishes.
 
+### Appealing a listing
+
+People on the blacklist may not be able to join RedFCU's Discord or Yapin servers, so they cannot use those servers to appeal. Instead, `blacklist.html#appeal` contains a local appeal form. It validates the answers in the browser and builds an appeal JSON file. It does not send, save, or upload anything. The listed person then emails that file to `CodePilot-Unity.AI@proton.me` from their own email app with the file attached. The result panel offers **Open email draft**, which opens a `mailto:` draft in the visitor's email app with the subject and message filled in; nothing is sent until the visitor attaches the file and presses send. **Copy JSON instead** helps when an attachment is not possible.
+
+Each listing card also has an **Appeal this listing** button that fills the listing type and public name into the form and moves focus to the reason field. The form contains:
+
+- **Listing type** - `user` or `company` (required).
+- **Listed public name** - the public username or company name exactly as listed (required, up to 80 characters).
+- **Current public name** - optional, up to 80 characters.
+- **Reply email** - optional, up to 254 characters, basic email format. Staff normally reply to the email the appeal was sent from.
+- **Appeal reason** - required, at least 20 and at most 3000 characters. The form rejects text that looks like a Social Security number, an IP address, or a phone or identification number.
+- **Public evidence links** - optional, one `https://` URL per line, up to 10 links, each up to 300 characters.
+- **Four confirmations** - all required: the information is accurate, no private information was included, the person understands an appeal does not guarantee removal, and the person understands the page sends nothing and they must email the file themselves.
+
+The downloaded file is named `redfcu-blacklist-appeal-<slug>-<YYYYMMDD>.json` and has this shape:
+
+```json
+{
+  "type": "redfcu.blacklist-appeal",
+  "version": 1,
+  "created": "2026-12-20T12:00:00.000Z",
+  "note": "Unsigned self-reported blacklist appeal. RedFCU staff must confirm the sender and check the public evidence before changing a listing.",
+  "appeal": {
+    "listingType": "company",
+    "listedName": "example-company",
+    "currentName": "",
+    "replyEmail": "",
+    "reason": "The listing is based on outdated information. The public page now shows the corrected details.",
+    "evidence": ["https://example.com/public-page"]
+  },
+  "confirmations": {
+    "accurate": true,
+    "publicInfo": true,
+    "mayDecline": true,
+    "sendByEmail": true
+  }
+}
+```
+
+Staff must never ask for or accept physical addresses, phone numbers, IP addresses, Social Security numbers, government or driver's license/state ID numbers, last names, middle names, passwords, private messages, or other people's private information in an appeal. The form and confirmation wording say so, and staff should stop reviewing an appeal that includes such details and reply asking for a fresh file without them.
+
+An `admin` or `owner` reviews an appeal in the staff panel under **Review a blacklist appeal**:
+
+1. Choose the `.json` appeal file the person emailed. It is read in the browser only, up to 256 KB, and is never uploaded.
+2. The reader is strict: exact `type`, `version: 1`, a valid `created` date, known listing type, required and length-limited fields, valid optional reply email, `https` evidence links with a dot in the host name, and all four confirmations set to `true`. A malformed or edited file is refused. The file is unsigned and self-reported, so confirm who sent the email and open the evidence links yourself.
+3. The tool matches the appeal's listing type and lowercased public name against the working blacklist. If a match is found, it shows the entry and offers **Remove listing from working list**. That removes the entry from the browser's working copy only and refreshes the blacklist status; staff still have to download `blacklist.json` from **Blacklisted users and companies** and publish it. The public list changes only after GitHub Pages republishes.
+4. Reply to the appeal by email yourself. An appeal does not guarantee removal, and nothing is sent or published automatically. The tool stores no appeal; closing it or signing out clears the loaded file from the panel.
+
 ### How a code is stored
 
 An account's `codeHash` now holds one self-describing string:
@@ -665,13 +715,13 @@ What that means for editing the site:
 ## 13. Maintenance notes
 
 - Keep pages static. Do not add a framework, build step, package manager, or backend.
-- Do not add analytics, advertising, tracking pixels, contact forms, accounts, cookies, or third-party scripts. The Privacy page describes the current behavior and would need updating if that changes. The staff panel is the one form-like element, it is local-only, and it is documented in section 10.
+- Do not add analytics, advertising, tracking pixels, contact forms, accounts, cookies, or third-party scripts. The Privacy page describes the current behavior and would need updating if that changes. The application forms and the blacklist appeal form are local-file based: they build JSON in the browser and send nothing themselves. The appeal form only opens a `mailto:` draft in the visitor's own email app, and the visitor still has to attach the file and press send. The staff panel is the only other form-like element, it is local-only, and it is documented in section 10. Do not add a server endpoint, form `action`, or hosted form service for applications or appeals; the only appeal route is the public contact address `CodePilot-Unity.AI@proton.me`.
 - Five local storage keys exist, all written inside `try`/`catch` blocks so blocked storage does not break the page: `redfcu-theme` (`light` or `dark`), `redfcu-staff` (staff session, twelve hours), `redfcu-release-draft` (a local preview of edited release numbers), `redfcu-links-draft` (a local preview of the chosen Yapin invite), and `redfcu-blacklist-draft` (a local working copy of blacklist entries).
 - Keep the two light-theme token blocks in `styles.css` in sync: one is for the system preference, the other for the manual toggle.
 - All internal links are relative, on every page including `404.html`, so the site works from disk and under any GitHub Pages subpath.
 - When adding a page, copy the legal notice, header, and footer from an existing page, update the `<title>`, meta description, Open Graph title/description, and `aria-current="page"`, and add the page to the navigation, the footer "Site" column, and the `404.html` links where appropriate.
 - The navigation breakpoint is defined twice and must stay in sync: `@media (max-width: 1119px)` in `styles.css` and `window.innerWidth > 1119` in `main.js`. It was raised from 1019px when Programs became the eighth navigation item, and again from 1099px to 1119px when Socials became the ninth. When Blacklist became the tenth item, the desktop header gaps and navigation link padding were tightened so all ten fit at 1120px without overflowing. If navigation labels change, re-check the header at widths just above the breakpoint.
-- External links should stay clearly marked, open in a new tab with `target="_blank"` and `rel="noopener"`, and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`.
+- External links should stay clearly marked, open in a new tab with `target="_blank"` and `rel="noopener"`, and should only point to verified destinations. The site currently links only to `github.com/TXSRP/CodePilot`, `github.com/TXSRP/Red-Federal-Code-Union`, `discord.gg`, `yapin.gg`, `youtube.com`, `x.com`, `ollama.com`, `docs.ollama.com`, and `github.com/ollama/ollama`. The public contact address uses a `mailto:` link without `target="_blank"` because it opens the visitor's own email app.
 - The notice above the header is a legal disclaimer, not decoration. Keep it on every page. It is plain HTML, so it still appears if JavaScript fails.
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution. Both read their colors from tokens defined in the dark root block and in both light-theme blocks.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`, `sha256`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.

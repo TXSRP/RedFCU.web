@@ -4409,6 +4409,16 @@ body.staff-open {
   overflow-wrap: anywhere;
 }
 
+.review-evidence a {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.review-evidence div + div {
+  margin-top: 0.35rem;
+}
+
 .staff-message {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -5101,6 +5111,11 @@ body.staff-open {
   font-size: 0.93rem;
   line-height: 1.6;
   white-space: pre-line;
+}
+
+.blacklist-appeal-btn {
+  align-self: flex-start;
+  margin-top: 0.55rem;
 }
 
 .blacklist-empty {

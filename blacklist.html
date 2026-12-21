@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blacklisted Users &amp; Companies - RedFCU</title>
-  <meta name="description" content="The public RedFCU blacklist of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Each listing shows only a public username or company name, the reason, and the date listed.">
+  <meta name="description" content="The public RedFCU blacklist of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Each listing shows only a public username or company name, the reason, and the date listed. Listed users can build an appeal file in the browser and email it to staff.">
   <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="Blacklisted Users &amp; Companies - RedFCU">
-  <meta property="og:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed.">
+  <meta property="og:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed, plus a local appeal form.">
   <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/blacklist.html">
   <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,18 +18,19 @@
   <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blacklisted Users &amp; Companies - RedFCU">
-  <meta name="twitter:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed.">
+  <meta name="twitter:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed, plus a local appeal form.">
   <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/blacklist.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220c">
-  <script src="assets/js/theme.js?v=20261220c"></script>
-  <script src="assets/js/main.js?v=20261220c" defer></script>
-  <script src="assets/js/staff.js?v=20261220c" defer></script>
-  <script src="assets/js/blacklist.js?v=20261220c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220d">
+  <script src="assets/js/theme.js?v=20261220d"></script>
+  <script src="assets/js/main.js?v=20261220d" defer></script>
+  <script src="assets/js/staff.js?v=20261220d" defer></script>
+  <script src="assets/js/blacklist.js?v=20261220d" defer></script>
+  <script src="assets/js/appeal.js?v=20261220d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -202,14 +203,204 @@
                 <li>Staff decide whether the behaviour meets the listing criteria. A report may lead to a listing, no listing, or a later change to an existing listing.</li>
                 <li>A listing is an administrative decision by RedFCU. It restricts participation in RedFCU programs and RedFCU-owned support servers only.</li>
                 <li>It is not a legal finding, criminal record, fraud report, or government action, and RedFCU cannot remove content from platforms it does not own.</li>
-                <li>You can ask staff to review a listing, but a review request does not guarantee that a listing will be removed.</li>
+                <li>If you are listed and want a review, use the <a href="#appeal">appeal form</a> below instead of the support servers. An appeal does not guarantee that a listing will be removed or changed.</li>
               </ul>
             </article>
           </div>
 
           <div class="callout callout-warn">
             <h2>Where to send a report</h2>
-            <p>Contact staff privately in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. Do not post private information in public channels. If someone is in immediate danger, contact local emergency services; RedFCU is not an emergency service or law-enforcement agency.</p>
+            <p>If you are reporting someone else, contact staff privately in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. Do not post private information in public channels. If you are on the blacklist and want to appeal, do not try to join those servers; use the <a href="#appeal">appeal form</a> below and email the file to staff instead. If someone is in immediate danger, contact local emergency services; RedFCU is not an emergency service or law-enforcement agency.</p>
+          </div>
+        </section>
+
+        <section class="report-guide appeal-guide" id="appeal" aria-labelledby="appeal-title">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Appeals</p>
+              <h2 id="appeal-title">Appeal a listing</h2>
+            </div>
+            <p class="section-lede">If you are on the list, RedFCU's Discord and Yapin servers may not let you in, so do not use them to appeal. Build an appeal file in this browser, then email it to RedFCU staff yourself. This site sends nothing.</p>
+          </div>
+
+          <div class="callout callout-warn">
+            <h2>Use email, not the support servers</h2>
+            <p>Email your appeal to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a> with the downloaded appeal JSON file attached. You do not need a RedFCU Discord or Yapin account, and you should not ask someone else to post it for you. An appeal does not guarantee that a listing will be removed or changed.</p>
+          </div>
+
+          <ol class="flow">
+            <li class="flow-item">
+              <span class="flow-num" aria-hidden="true">1</span>
+              <h3>Fill out the appeal form</h3>
+              <p>Use only public names and public links. Never include private information about yourself or anyone else.</p>
+            </li>
+            <li class="flow-item">
+              <span class="flow-num" aria-hidden="true">2</span>
+              <h3>Download or copy the JSON</h3>
+              <p>The form builds an appeal JSON file in this browser. Nothing is sent, saved, or uploaded by the page.</p>
+            </li>
+            <li class="flow-item">
+              <span class="flow-num" aria-hidden="true">3</span>
+              <h3>Email it to staff</h3>
+              <p>Send the file from an email address where staff can reply. Attach the JSON, or paste its contents if you cannot attach a file.</p>
+            </li>
+          </ol>
+
+          <div class="apply-layout">
+            <section class="apply-card" aria-labelledby="appeal-form-title">
+              <div class="apply-card-head">
+                <p class="kicker">Appeal form</p>
+                <h2 id="appeal-form-title">Build an appeal file</h2>
+                <p>Fields marked <span class="req-mark" aria-hidden="true">*</span> are required. The form does not send, save, or upload anything.</p>
+              </div>
+
+              <div class="form-errors" data-appeal-errors tabindex="-1" role="alert" hidden>
+                <h3>Check the form</h3>
+                <p data-appeal-error-count></p>
+                <ul data-appeal-error-list></ul>
+              </div>
+
+              <form class="apply-form" data-appeal-form novalidate>
+                <fieldset class="form-set">
+                  <legend>About the listing</legend>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="appeal-type">Listing type <span class="req-mark" aria-hidden="true">*</span></label>
+                      <select id="appeal-type" name="listingType" aria-describedby="appeal-type-error">
+                        <option value="">Choose a type</option>
+                        <option value="user">User</option>
+                        <option value="company">Company</option>
+                      </select>
+                      <p class="form-error" id="appeal-type-error" data-error-for="appeal-type"></p>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appeal-listed-name">Listed public name <span class="req-mark" aria-hidden="true">*</span></label>
+                      <input id="appeal-listed-name" name="listedName" type="text" autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="appeal-listed-name-hint appeal-listed-name-error">
+                      <p class="form-hint" id="appeal-listed-name-hint">The public username or company name exactly as it appears in the listing.</p>
+                      <p class="form-error" id="appeal-listed-name-error" data-error-for="appeal-listed-name"></p>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appeal-current-name">Current public name <span class="optional">Optional</span></label>
+                      <input id="appeal-current-name" name="currentName" type="text" autocomplete="off" maxlength="80" aria-describedby="appeal-current-name-hint appeal-current-name-error">
+                      <p class="form-hint" id="appeal-current-name-hint">If your public username or company name has changed, or you want staff to know what to call you.</p>
+                      <p class="form-error" id="appeal-current-name-error" data-error-for="appeal-current-name"></p>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="appeal-reply-email">Reply email <span class="optional">Optional</span></label>
+                      <input id="appeal-reply-email" name="replyEmail" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="254" aria-describedby="appeal-reply-email-hint appeal-reply-email-error">
+                      <p class="form-hint" id="appeal-reply-email-hint">Staff normally reply to the email you send the appeal from. Add an address only if replies should go somewhere else.</p>
+                      <p class="form-error" id="appeal-reply-email-error" data-error-for="appeal-reply-email"></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-set">
+                  <legend>Your appeal</legend>
+                  <div class="form-field">
+                    <label for="appeal-reason">Why should staff review the listing? <span class="req-mark" aria-hidden="true">*</span></label>
+                    <textarea id="appeal-reason" name="reason" rows="6" maxlength="3000" aria-describedby="appeal-reason-hint appeal-reason-error"></textarea>
+                    <p class="form-hint" id="appeal-reason-hint">Explain what happened or what is wrong with the listing. Stick to facts, dates, and public links. Do not include private information about anyone.</p>
+                    <p class="form-hint form-count"><span data-count-for="appeal-reason">0</span> / 3000</p>
+                    <p class="form-error" id="appeal-reason-error" data-error-for="appeal-reason"></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="appeal-evidence">Public evidence links <span class="optional">Optional</span></label>
+                    <textarea id="appeal-evidence" name="evidence" rows="4" maxlength="2000" aria-describedby="appeal-evidence-hint appeal-evidence-error"></textarea>
+                    <p class="form-hint" id="appeal-evidence-hint">One public link per line, each starting with https://. Up to ten links. Do not include private messages, personal information, or links that require a login.</p>
+                    <p class="form-hint form-count"><span data-count-for="appeal-evidence">0</span> / 2000</p>
+                    <p class="form-error" id="appeal-evidence-error" data-error-for="appeal-evidence"></p>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-set" id="appeal-confirmations-field" tabindex="-1">
+                  <legend>Confirmations</legend>
+                  <p class="form-hint">All four confirmations are required.</p>
+                  <div class="form-checks">
+                    <label class="form-check"><input id="appeal-confirm-accurate" name="confirmAccurate" type="checkbox"> <span>The information I have given is accurate and complete to the best of my knowledge.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-public" name="confirmPublicInfo" type="checkbox"> <span>I have not included anyone's private information, such as a physical address, phone number, IP address, identification number, last name, middle name, password, or private message.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-decision" name="confirmDecision" type="checkbox"> <span>I understand an appeal does not guarantee that a listing will be removed or changed, and RedFCU may decline it.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-email" name="confirmSendByEmail" type="checkbox"> <span>I understand this page sends nothing, and the appeal only reaches staff if I email the JSON file to RedFCU myself.</span></label>
+                  </div>
+                  <p class="form-error" id="appeal-confirmations-error" data-error-for="appeal-confirmations-field"></p>
+                </fieldset>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Download appeal file</button>
+                  <button class="btn btn-secondary" type="button" data-appeal-clear>Clear form</button>
+                </div>
+                <p class="staff-msg" data-appeal-msg role="status"></p>
+              </form>
+
+              <section class="apply-result" data-appeal-result hidden aria-labelledby="appeal-result-title" tabindex="-1">
+                <span class="icon-tile" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-file"></use></svg>
+                </span>
+                <div>
+                  <p class="kicker">File ready</p>
+                  <h2 id="appeal-result-title">Your appeal file has been downloaded</h2>
+                  <p data-appeal-result-copy>The file is named <strong data-appeal-file></strong>. Nothing has been sent automatically. Email it to RedFCU staff from an address where you can receive a reply.</p>
+                  <ol class="apply-result-steps">
+                    <li>Open your own email app and write to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. Use the email draft button below if you want the subject and message filled in.</li>
+                    <li>Attach the downloaded JSON file to the email. If you cannot attach files, use &ldquo;Copy JSON instead&rdquo; and paste the JSON into the email.</li>
+                    <li>Send the email yourself. Do not post the file publicly or send it to anyone claiming to be staff through another channel.</li>
+                  </ol>
+                  <div class="form-actions">
+                    <a class="btn btn-primary" data-appeal-mail href="mailto:CodePilot-Unity.AI@proton.me">Open email draft</a>
+                    <button class="btn btn-secondary" type="button" data-appeal-again>Download again</button>
+                    <button class="btn btn-secondary" type="button" data-appeal-copy>Copy JSON instead</button>
+                  </div>
+                  <p class="form-hint">The email draft button opens your own email app. It does not send anything until you attach the file and press send.</p>
+                  <p class="staff-msg" data-appeal-result-msg role="status"></p>
+                </div>
+              </section>
+            </section>
+
+            <aside class="apply-aside" aria-label="Appeal details and privacy">
+              <div class="apply-aside-card">
+                <p class="kicker">At a glance</p>
+                <dl class="fact-list">
+                  <div class="fact">
+                    <dt>Cost</dt>
+                    <dd>Free. RedFCU does not charge to review an appeal.</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Account</dt>
+                    <dd>No RedFCU account, Discord account, or Yapin account is needed.</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Submission</dt>
+                    <dd>A JSON file you email to staff yourself with the file attached.</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Decision</dt>
+                    <dd>Manual review. The listing may stay, change, or be removed.</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="apply-aside-card">
+                <p class="kicker">What staff look at</p>
+                <ul class="apply-review-list">
+                  <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the listed public name and type match the public blacklist</li>
+                  <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the appeal explains what is wrong with the listing</li>
+                  <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the public evidence links support the appeal</li>
+                  <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the email comes from an address staff can reply to</li>
+                </ul>
+                <p class="apply-aside-note">Staff may ask follow-up questions by email. An appeal does not guarantee that a listing will be removed, and a decline does not have to be explained in detail.</p>
+              </div>
+
+              <div class="apply-aside-card">
+                <p class="kicker">Your data</p>
+                <p class="apply-aside-note">The form builds a file in this browser. It does not send, save, or upload anything, and no analytics run on this page.</p>
+                <p class="apply-aside-note">If you email the file, your email provider handles the message and attachment. Staff read the file in their browser; the website stores no appeal.</p>
+                <p class="apply-aside-note">Staff will never ask for physical addresses, phone numbers, IP addresses, Social Security numbers, driver's license or state ID numbers, last names, or middle names. Do not include them.</p>
+                <p class="apply-aside-note"><a href="privacy.html">Privacy details</a></p>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -226,7 +417,7 @@
           <h2>Public names only</h2>
           <p>RedFCU publishes only a public username or company name, the reason for the listing, and the date it was listed. No legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information is published on this page.</p>
           <p>Entries are added and maintained by RedFCU staff. This page reads the public file <a href="assets/data/blacklist.json">assets/data/blacklist.json</a> and sends nothing.</p>
-          <p>To ask about a listing or request a review, contact staff in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. A request for review does not guarantee that a listing will be removed. See all official channels on the <a href="socials.html">Socials page</a>.</p>
+          <p>If you are listed and want a review, use the <a href="#appeal">Blacklist appeal form</a> above. It builds an appeal JSON file in your browser that you email to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. You do not need to join the RedFCU Discord or Yapin servers to appeal, and an appeal does not guarantee that a listing will be removed. See all official channels on the <a href="socials.html">Socials page</a>.</p>
         </div>
       </div>
     </div>
@@ -296,5 +487,30 @@
       </div>
     </div>
   </footer>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M6 3.4h7.2L19 9.2V20a1.4 1.4 0 0 1-1.4 1.4H6A1.4 1.4 0 0 1 4.6 20V4.8A1.4 1.4 0 0 1 6 3.4Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+      <path d="M13 3.7V9h5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+      <path d="M8 13.1h8M8 16.6h8M8 9.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="m20.4 3.8-7.1 16.3-2.7-6.5-6.5-2.7Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+      <path d="m10.6 13.6 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"></circle>
+      <path d="m8.2 12.3 2.6 2.6 5-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.4 19 6v5.6c0 4-2.9 7.4-7 8.9-4.1-1.5-7-4.9-7-8.9V6Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+      <path d="m8.8 11.9 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3.6v10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      <path d="m8 10.4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M4.6 16.4v2.2a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+    </symbol>
+  </svg>
 </body>
 </html>

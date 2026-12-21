@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy - RedFCU</title>
-  <meta name="description" content="How this website behaves: no analytics, no visitor accounts, no forms that send data, and a few local preferences stored in the visitor's browser.">
+  <meta name="description" content="How this website behaves: no analytics, no visitor accounts, no forms that send data, local-only application and blacklist appeal forms, and a few local preferences stored in the visitor's browser.">
   <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="Privacy - RedFCU">
-  <meta property="og:description" content="No analytics, no trackers, no visitor accounts, and a few local preferences. A plain-language description of how this website behaves.">
+  <meta property="og:description" content="No analytics, no trackers, no visitor accounts, and a few local preferences. A plain-language description of how this website behaves, including local-only application and blacklist appeal forms and email handling.">
   <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/privacy.html">
   <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,17 +18,17 @@
   <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy - RedFCU">
-  <meta name="twitter:description" content="No analytics, no trackers, no visitor accounts, and a few local preferences. A plain-language description of how this website behaves.">
+  <meta name="twitter:description" content="No analytics, no trackers, no visitor accounts, and a few local preferences. A plain-language description of how this website behaves, including local-only application and blacklist appeal forms and email handling.">
   <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/privacy.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220c">
-  <script src="assets/js/theme.js?v=20261220c"></script>
-  <script src="assets/js/main.js?v=20261220c" defer></script>
-  <script src="assets/js/staff.js?v=20261220c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220d">
+  <script src="assets/js/theme.js?v=20261220d"></script>
+  <script src="assets/js/main.js?v=20261220d" defer></script>
+  <script src="assets/js/staff.js?v=20261220d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +88,7 @@
       <div class="container">
         <p class="kicker">Privacy</p>
         <h1>Privacy</h1>
-        <p class="lede">This website is a set of static pages. It does not track you and it does not ask you for personal information.</p>
+        <p class="lede">This website is a set of static pages. It does not track you, and its forms build files in your browser instead of sending them.</p>
       </div>
     </div>
 
@@ -99,7 +99,7 @@
           <ul>
             <li>No analytics, advertising, or tracking scripts.</li>
             <li>No visitor accounts and no sign-in service. The hidden staff panel described below compares a typed name with a public list of project accounts on this site, and never contacts Discord.</li>
-            <li>No forms that send information anywhere. The Verified Creator, Verified Project, and Verified Community application forms build downloadable JSON files in your browser. The staff panel's fields stay in your browser.</li>
+            <li>No forms that send information anywhere. The Verified Creator, Verified Project, and Verified Community application forms and the Blacklist appeal form build downloadable JSON files in your browser. The appeal form can also open a draft in your own email app. The staff panel's fields stay in your browser.</li>
             <li>No cookies.</li>
             <li>No third-party fonts, embeds, or external scripts.</li>
             <li>No backend, database, or server-side code.</li>
@@ -108,7 +108,7 @@
 
           <h2>Theme preference stored in your browser</h2>
           <p>If you use the light/dark toggle, your choice is saved in your browser's local storage under the key <code>redfcu-theme</code>, with the value <code>light</code> or <code>dark</code>. It stays on your device and is not sent anywhere.</p>
-          <p>The site reads that value when a page loads so your chosen theme is applied straight away. Clearing site data, or browsing in a private window that clears storage, removes it. Nothing else is stored.</p>
+          <p>The site reads that value when a page loads so your chosen theme is applied straight away. Clearing site data, or browsing in a private window that clears storage, removes it. No other visitor preference is stored.</p>
           <p>If your browser blocks or limits local storage, the site does not break. It falls back to your operating system's color preference, and the toggle still changes the theme for the current page.</p>
 
           <h2>What else can be stored in your browser</h2>
@@ -127,19 +127,26 @@
           <p>If an application is accepted, staff prepare a verification ID and a message, and send you the RedFCU badge image for that program. The badge artwork is made by RedFCU; the review tool does not generate it. None of these programs publishes an application or a public directory entry on this website.</p>
           <p>If a verification is later withdrawn, staff generate a withdrawal message in the same browser tool. The site does not store the message or a revocation list. A badge that has already been sent cannot be deleted; withdrawal ends the permission to use it.</p>
 
+          <h2>Blacklist appeals</h2>
+          <p>The Blacklist page includes an appeal form for people who are listed and cannot use RedFCU's Discord or Yapin servers. The form checks your answers in your browser and builds an appeal JSON file that you download or copy. It does not send, save, or upload anything by itself. The file contains the listing details you entered, your reason, optional public evidence links, and the confirmations you selected.</p>
+          <p>To reach staff, you email the file yourself to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. The page can open a draft in your own email app with the address, subject, and message filled in, but nothing is sent until you attach the file and press send in your email app. Your email provider handles the message and attachment under its own terms. This website does not receive, store, or publish the appeal, and it keeps no copy and has no database of appeals.</p>
+          <p>Staff read an appeal file in their browser using the hidden panel. The file is not uploaded, and the site stores no appeal. The tool can match the appeal's listing type and public name against the staff member's working blacklist copy and offer to remove a matching entry from that working list. Nothing changes for visitors until the staff member downloads <code>blacklist.json</code> and publishes it.</p>
+
           <h2>Staff introductions</h2>
           <p>When the owner hires a staff account, the hidden panel creates an introduction in the browser. It uses the Discord username, an optional first or public name, and optional pronouns. It does not ask for or include physical addresses, phone numbers, IP addresses, Social Security numbers, drivers license or state ID numbers, last names, or middle names.</p>
           <p>Rank, age, and favorites are always written as <strong>Not Disclosed</strong>. RedFCU staff are not allowed to display rank, age, or favorites to servers that are not verified with RedFCU. The introduction is generated only in the owner's browser; this site does not send, publish, or store it. The owner copies it and sends it to the person.</p>
 
           <h2>The hidden staff panel</h2>
-          <p>Every page contains a hidden panel for the project's own staff, opened with <kbd>Left Alt</kbd> + <kbd>F2</kbd>. It exists so the release details and active Yapin invite link shown across the site can be edited in one place, so admin and owner accounts can review Verified Creator, Verified Project, and Verified Community applications, withdraw a verification, and manage the public blacklist, and so the owner can hire staff and generate their introductions. It is documented in the project's README.</p>
+          <p>Every page contains a hidden panel for the project's own staff, opened with <kbd>Left Alt</kbd> + <kbd>F2</kbd>. It exists so the release details and active Yapin invite link shown across the site can be edited in one place, so admin and owner accounts can review Verified Creator, Verified Project, and Verified Community applications, review blacklist appeals, withdraw a verification, and manage the public blacklist, and so the owner can hire staff and generate their introductions. It is documented in the project's README.</p>
           <p>Signing in means typing a Discord username or user ID that appears in <code>assets/data/staff.json</code>, a public file on this site. That file holds only public profile details: a username, a display name, a user ID, a role label, and optionally a PBKDF2 value derived from a staff code. It holds no passwords, tokens, or email addresses.</p>
           <p>This is not a Discord sign-in and it is not authentication. The site has no backend and never contacts Discord, so the panel cannot prove who someone is, and the account list is readable by anyone who opens the file. It is a convenience lock, not a security boundary: it contains no private information, and anything it changes affects only the browser it is used in. A release change or Yapin link change reaches visitors only when <code>assets/data/release.json</code> or <code>assets/data/links.json</code> is committed to the repository.</p>
           <p>The review tool reads an application file only in the staff member's browser. It does not upload the file, and the site stores no application. If staff accept, the tool prepares a message and offers the official badge image for download. If staff withdraw a verification, the tool prepares a message and keeps no record. The staff member sends everything to the applicant themselves. Nothing is published or sent automatically.</p>
+          <p>The appeal review tool works the same way: it reads an appeal file only in the staff member's browser, does not upload it, and stores no appeal. It matches the listed public name and type against the working blacklist and offers to remove a matching entry from that working copy. The staff member still has to download and publish <code>blacklist.json</code> to change the public list, and reply to the appeal by email themselves.</p>
 
           <h2>External links and downloads</h2>
           <p>Links marked as external lead to other services: GitHub, which hosts the RedFCU package and its releases; the RedFCU Discord server; Yapin; and Ollama's website and documentation. Nothing is sent to any of them until you click a link.</p>
           <p>Downloading the plugin takes you to GitHub, so GitHub's privacy statement covers that download and any account you use there. Discord needs an account to join a server, and its own terms apply. This site is not told when you visit any of them, and it receives no data from them.</p>
+          <p>Emailing a blacklist appeal uses your own email provider, not this website. That provider's terms and privacy statement cover the message and any attachment you send.</p>
 
           <h2>Hosting and technical request data</h2>
           <p>This website has no backend of its own. When it is served by a hosting provider such as GitHub Pages, that provider processes standard technical request data as part of delivering the files, such as the requested page, browser type, and IP address. That processing is controlled by the host, not by this website.</p>

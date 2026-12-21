@@ -177,6 +177,11 @@
     {
       date: "2026-12-20",
       label: "December 20, 2026",
+      text: "Added a blacklist appeal form on the Blacklist page that builds a local JSON file and a prefilled email draft so listed people can reach staff without joining RedFCU Discord or Yapin, plus a staff-panel appeal review tool."
+    },
+    {
+      date: "2026-12-20",
+      label: "December 20, 2026",
       text: "Added an FAQ question explaining that modifying the plugin is allowed for personal use, while publishing modded parts or a modified plugin online needs prior written permission under the RFCUFUL."
     },
     {

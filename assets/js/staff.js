@@ -7,7 +7,7 @@
  *      current version and active Yapin invite live in data files.
  *   2. Provide the staff panel behind Left Alt + F2: release preview,
  *      Yapin invite link switch, application review, verification
- *      withdrawal, blacklist management, and hiring.
+ *      withdrawal, blacklist management, appeal review, and hiring.
  *
  * The panel is a local tool, not an authentication system. The
  * account list in assets/data/staff.json is a public file, and anything
@@ -99,6 +99,7 @@
   var ui = {};
   var badge = null;
   var review = null;
+  var appealReview = null;
   var publishedBlacklist = [];
   var blacklistEntries = [];
   var blacklistReady = false;
@@ -1072,6 +1073,52 @@
     "      </details>",
     "    </details>",
 
+    '    <details class="staff-details" data-staff-appeal>',
+    "      <summary>Review a blacklist appeal</summary>",
+    "      <p>Admin and owner only. Choose the <code>.json</code> appeal file a listed person emailed to RedFCU. It is read in this browser and is never uploaded. The file is unsigned and self-reported, so confirm who sent the email and check the public evidence yourself. Never ask for private information such as physical addresses, phone numbers, IP addresses, identification numbers, last names, or middle names.</p>",
+    '      <div class="staff-actions">',
+    '        <button class="btn btn-secondary" type="button" data-appeal-review-pick>Choose appeal file</button>',
+    '        <input type="file" accept="application/json,.json" data-appeal-review-file hidden>',
+    "      </div>",
+    '      <p class="staff-msg" data-appeal-review-msg role="status"></p>',
+    '      <div class="staff-review" data-appeal-review-body hidden tabindex="-1">',
+    '        <div class="review-top">',
+    "          <div>",
+    '            <p class="staff-gen-label">Appellant</p>',
+    '            <h3 class="review-name" data-appeal-review-name></h3>',
+    '            <p class="review-sub" data-appeal-review-sub></p>',
+    "          </div>",
+    '          <span class="program-status program-status-closed" data-appeal-review-state>No match</span>',
+    "        </div>",
+    '        <dl class="review-facts">',
+    '          <div><dt>Listing type</dt><dd data-appeal-review-type></dd></div>',
+    '          <div><dt>Listed public name</dt><dd data-appeal-review-listed></dd></div>',
+    '          <div><dt>Current public name</dt><dd data-appeal-review-current></dd></div>',
+    '          <div><dt>Reply email</dt><dd data-appeal-review-email></dd></div>',
+    '          <div><dt>File created</dt><dd data-appeal-review-created></dd></div>',
+    "        </dl>",
+    '        <p class="staff-gen-label">Reason</p>',
+    '        <div class="review-evidence" data-appeal-review-reason></div>',
+    '        <p class="staff-gen-label">Public evidence links</p>',
+    '        <div class="review-evidence" data-appeal-review-evidence></div>',
+    '        <p class="staff-gen-label">Confirmations made by the appellant</p>',
+    '        <ul class="review-confirm" data-appeal-review-confirm></ul>',
+    '        <div class="staff-decision" data-appeal-review-match hidden>',
+    '          <p class="staff-gen-label">Matching working list entry</p>',
+    '          <p class="staff-field-note" data-appeal-review-match-text></p>',
+    '          <div class="staff-actions">',
+    '            <button class="btn btn-danger" type="button" data-appeal-review-remove>Remove listing from working list</button>',
+    "          </div>",
+    "        </div>",
+    '        <p class="staff-field-note" data-appeal-review-nomatch hidden></p>',
+    "        <p class=\"staff-field-note\">Removing an entry changes only the working list in this browser. Download <code>blacklist.json</code> from the blacklist section and publish it to remove the listing for visitors. An appeal does not guarantee removal.</p>",
+    '        <div class="staff-actions">',
+    '          <button class="staff-linkbtn" type="button" data-appeal-review-clear>Close appeal</button>',
+    "        </div>",
+    '        <p class="staff-msg" data-appeal-review-action-msg role="status"></p>',
+    "      </div>",
+    "    </details>",
+
     '    <details class="staff-details" data-staff-hire>',
     "      <summary>New staff account</summary>",
     "      <p>Owner only. Fill this in once and copy the account entry into <code>staff.json</code>. A six-word staff code is generated for you and shown a single time. Only its PBKDF2 hash is written to the file. Give the code to the person privately; the file is public, so a short code can be attacked offline.</p>",
@@ -1275,6 +1322,7 @@
       reviewSection: layer.querySelector("[data-staff-review]"),
       withdrawSection: layer.querySelector("[data-staff-withdraw]"),
       blacklistSection: layer.querySelector("[data-staff-blacklist]"),
+      appealSection: layer.querySelector("[data-staff-appeal]"),
       linksSection: layer.querySelector("[data-staff-links]"),
       linksUseNew: layer.querySelector("[data-links-use-new]"),
       linksActive: layer.querySelector("[data-links-active]"),
@@ -1307,6 +1355,27 @@
       blacklistCopy: layer.querySelector("[data-blacklist-copy]"),
       blacklistReset: layer.querySelector("[data-blacklist-reset]"),
       blacklistJSON: layer.querySelector("[data-blacklist-json]"),
+      appealReviewPick: layer.querySelector("[data-appeal-review-pick]"),
+      appealReviewFile: layer.querySelector("[data-appeal-review-file]"),
+      appealReviewMsg: layer.querySelector("[data-appeal-review-msg]"),
+      appealReviewBody: layer.querySelector("[data-appeal-review-body]"),
+      appealReviewName: layer.querySelector("[data-appeal-review-name]"),
+      appealReviewSub: layer.querySelector("[data-appeal-review-sub]"),
+      appealReviewState: layer.querySelector("[data-appeal-review-state]"),
+      appealReviewType: layer.querySelector("[data-appeal-review-type]"),
+      appealReviewListed: layer.querySelector("[data-appeal-review-listed]"),
+      appealReviewCurrent: layer.querySelector("[data-appeal-review-current]"),
+      appealReviewEmail: layer.querySelector("[data-appeal-review-email]"),
+      appealReviewCreated: layer.querySelector("[data-appeal-review-created]"),
+      appealReviewReason: layer.querySelector("[data-appeal-review-reason]"),
+      appealReviewEvidence: layer.querySelector("[data-appeal-review-evidence]"),
+      appealReviewConfirm: layer.querySelector("[data-appeal-review-confirm]"),
+      appealReviewMatch: layer.querySelector("[data-appeal-review-match]"),
+      appealReviewMatchText: layer.querySelector("[data-appeal-review-match-text]"),
+      appealReviewRemove: layer.querySelector("[data-appeal-review-remove]"),
+      appealReviewNoMatch: layer.querySelector("[data-appeal-review-nomatch]"),
+      appealReviewClear: layer.querySelector("[data-appeal-review-clear]"),
+      appealReviewActionMsg: layer.querySelector("[data-appeal-review-action-msg]"),
       reviewPick: layer.querySelector("[data-review-pick]"),
       reviewFile: layer.querySelector("[data-review-file]"),
       reviewMsg: layer.querySelector("[data-review-msg]"),
@@ -1822,6 +1891,7 @@
     ui.reviewSection.hidden = !rank.review;
     ui.withdrawSection.hidden = !rank.review;
     ui.blacklistSection.hidden = !rank.blacklist;
+    ui.appealSection.hidden = !rank.blacklist;
     ui.linksSection.hidden = !editable;
     ui.linksUseNew.disabled = !editable;
   }
@@ -2084,6 +2154,7 @@
     linksDraft = null;
     resetReviewUI();
     resetBlacklist();
+    resetAppealReviewUI();
     removeKey(STORAGE_SESSION);
     removeKey(STORAGE_DRAFT);
     removeKey(STORAGE_LINKS_DRAFT);
@@ -3883,6 +3954,15 @@
 
   var BLACKLIST_TYPES = { user: "User", company: "Company" };
 
+  var APPEAL_TYPE = "redfcu.blacklist-appeal";
+
+  var APPEAL_CONFIRM_LABELS = [
+    ["accurate", "Information is accurate and complete"],
+    ["publicInfo", "No private information about anyone was included"],
+    ["mayDecline", "Understands an appeal does not guarantee removal"],
+    ["sendByEmail", "Understands the page sends nothing and the appeal must be emailed"]
+  ];
+
   var BLACKLIST_PRESETS = {
     user: [
       {
@@ -4376,6 +4456,7 @@
 
     renderBlacklistJSON();
     syncBlacklistControls();
+    renderAppealMatch();
   }
 
   function loadBlacklist() {
@@ -4599,6 +4680,7 @@
       "Added " + name + " to the working list. Download blacklist.json to publish it.",
       true
     );
+    setMessage(ui.appealReviewActionMsg, "");
     renderBlacklistList();
     ui.blacklistName.focus();
   }
@@ -4630,6 +4712,7 @@
         " from the working list. Download blacklist.json to publish it.",
       true
     );
+    setMessage(ui.appealReviewActionMsg, "");
     renderBlacklistList();
   }
 
@@ -4696,6 +4779,7 @@
 
     blacklistEntries = cloneBlacklist(publishedBlacklist);
     removeKey(STORAGE_BLACKLIST_DRAFT);
+    setMessage(ui.appealReviewActionMsg, "");
     renderBlacklistList();
     setMessage(ui.blacklistMsg, "Showing the published blacklist again.", true);
   }
@@ -4747,6 +4831,7 @@
             ".",
           true
         );
+        setMessage(ui.appealReviewActionMsg, "");
         renderBlacklistList();
       } catch (error) {
         setMessage(
@@ -4762,6 +4847,399 @@
 
     reader.readAsText(file);
     ui.blacklistFile.value = "";
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Blacklist appeals                                                   */
+  /* ------------------------------------------------------------------ */
+
+  function sanitiseAppeal(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return null;
+    }
+
+    if (data.type !== APPEAL_TYPE || data.version !== 1) {
+      return null;
+    }
+
+    var app = data.appeal;
+
+    if (!app || typeof app !== "object" || Array.isArray(app)) {
+      return null;
+    }
+
+    var created = cleanText(data.created, 40, true);
+
+    if (!created || isNaN(new Date(created).getTime())) {
+      return null;
+    }
+
+    var listingType = cleanText(app.listingType, 20, true);
+    var listedName = cleanText(app.listedName, 80, true);
+    var currentName = cleanText(app.currentName === undefined ? "" : app.currentName, 80, false);
+    var replyEmail = cleanText(app.replyEmail === undefined ? "" : app.replyEmail, 254, false);
+    var reason = cleanText(app.reason, 3000, true);
+
+    if (
+      !listingType ||
+      !BLACKLIST_TYPES[listingType] ||
+      !listedName ||
+      !reason ||
+      reason.length < 20 ||
+      currentName === null ||
+      replyEmail === null
+    ) {
+      return null;
+    }
+
+    listedName = listedName.replace(/\s+/g, " ");
+    currentName = currentName.replace(/\s+/g, " ");
+
+    if (listedName.length > 80 || currentName.length > 80) {
+      return null;
+    }
+
+    if (replyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyEmail)) {
+      return null;
+    }
+
+    if (!Array.isArray(app.evidence) || app.evidence.length > 10) {
+      return null;
+    }
+
+    var evidence = [];
+
+    for (var i = 0; i < app.evidence.length; i += 1) {
+      var link = cleanText(app.evidence[i], 300, true);
+
+      if (!link || !isWebUrl(link)) {
+        return null;
+      }
+
+      evidence.push(link);
+    }
+
+    var confirmations = data.confirmations;
+
+    if (!confirmations || typeof confirmations !== "object" || Array.isArray(confirmations)) {
+      return null;
+    }
+
+    for (var c = 0; c < APPEAL_CONFIRM_LABELS.length; c += 1) {
+      if (confirmations[APPEAL_CONFIRM_LABELS[c][0]] !== true) {
+        return null;
+      }
+    }
+
+    return {
+      created: created,
+      listingType: listingType,
+      listedName: listedName,
+      currentName: currentName,
+      replyEmail: replyEmail,
+      reason: reason,
+      evidence: evidence
+    };
+  }
+
+  function canReviewAppeal() {
+    var account = signedInAccount();
+
+    if (rankOf(account).blacklist) {
+      return true;
+    }
+
+    setMessage(
+      ui.appealReviewMsg,
+      "Your rank (" + rankLabel(account) + ") cannot review blacklist appeals. Admin or owner is required."
+    );
+
+    return false;
+  }
+
+  function appealMatch() {
+    if (!appealReview || !blacklistReady) {
+      return null;
+    }
+
+    var type = appealReview.listingType;
+    var name = appealReview.listedName.toLowerCase();
+
+    for (var i = 0; i < blacklistEntries.length; i += 1) {
+      if (
+        blacklistEntries[i].type === type &&
+        blacklistEntries[i].name.toLowerCase() === name
+      ) {
+        return blacklistEntries[i];
+      }
+    }
+
+    return null;
+  }
+
+  function renderAppealMatch() {
+    if (!appealReview || !ui.appealReviewBody) {
+      return;
+    }
+
+    var match = appealMatch();
+
+    if (ui.appealReviewMatch) {
+      ui.appealReviewMatch.hidden = !match;
+    }
+
+    if (ui.appealReviewRemove) {
+      ui.appealReviewRemove.disabled = !match;
+    }
+
+    if (ui.appealReviewMatchText) {
+      ui.appealReviewMatchText.textContent = match
+        ? BLACKLIST_TYPES[match.type] +
+          " \"" +
+          match.name +
+          "\" - listed " +
+          formatDate(match.date) +
+          ". Reason: " +
+          match.reason
+        : "";
+    }
+
+    if (ui.appealReviewNoMatch) {
+      if (!blacklistReady) {
+        ui.appealReviewNoMatch.hidden = false;
+        ui.appealReviewNoMatch.textContent =
+          "Waiting for the published blacklist to load before matching this appeal. Open the blacklist section or reload the page.";
+      } else if (match) {
+        ui.appealReviewNoMatch.hidden = true;
+        ui.appealReviewNoMatch.textContent = "";
+      } else {
+        ui.appealReviewNoMatch.hidden = false;
+        ui.appealReviewNoMatch.textContent =
+          "No entry with this type and public name is on the working blacklist. It may already have been removed, or the name in the appeal may not match the listing.";
+      }
+    }
+
+    if (ui.appealReviewState) {
+      if (!blacklistReady) {
+        ui.appealReviewState.textContent = "List not loaded";
+        ui.appealReviewState.className = "program-status program-status-closed";
+      } else if (match) {
+        ui.appealReviewState.textContent = "Match found";
+        ui.appealReviewState.className = "program-status program-status-open";
+      } else {
+        ui.appealReviewState.textContent = "No match";
+        ui.appealReviewState.className = "program-status program-status-closed";
+      }
+    }
+  }
+
+  function resetAppealReviewUI() {
+    appealReview = null;
+
+    if (!ui.appealReviewBody) {
+      return;
+    }
+
+    ui.appealReviewBody.hidden = true;
+    ui.appealReviewFile.value = "";
+    ui.appealReviewName.textContent = "";
+    ui.appealReviewSub.textContent = "";
+    ui.appealReviewType.textContent = "";
+    ui.appealReviewListed.textContent = "";
+    ui.appealReviewCurrent.textContent = "";
+    ui.appealReviewEmail.textContent = "";
+    ui.appealReviewCreated.textContent = "";
+    ui.appealReviewReason.textContent = "";
+    ui.appealReviewEvidence.textContent = "";
+    ui.appealReviewConfirm.textContent = "";
+    ui.appealReviewMatch.hidden = true;
+    ui.appealReviewMatchText.textContent = "";
+    ui.appealReviewRemove.disabled = true;
+    ui.appealReviewNoMatch.hidden = true;
+    ui.appealReviewNoMatch.textContent = "";
+    ui.appealReviewState.textContent = "No match";
+    ui.appealReviewState.className = "program-status program-status-closed";
+    setMessage(ui.appealReviewMsg, "");
+    setMessage(ui.appealReviewActionMsg, "");
+  }
+
+  function renderAppealReview(appeal) {
+    appealReview = appeal;
+    ui.appealReviewBody.hidden = false;
+    setMessage(ui.appealReviewActionMsg, "");
+
+    var typeLabel = BLACKLIST_TYPES[appeal.listingType];
+
+    ui.appealReviewName.textContent = appeal.listedName;
+    ui.appealReviewSub.textContent =
+      typeLabel + " listing" + (appeal.currentName ? " - currently " + appeal.currentName : "");
+    ui.appealReviewType.textContent = typeLabel;
+    ui.appealReviewListed.textContent = appeal.listedName;
+    ui.appealReviewCurrent.textContent = appeal.currentName || "Not supplied";
+    ui.appealReviewEmail.textContent =
+      appeal.replyEmail || "Use the email the appeal was sent from";
+    ui.appealReviewCreated.textContent = formatCreated(appeal.created);
+    ui.appealReviewReason.textContent = appeal.reason;
+
+    ui.appealReviewEvidence.textContent = "";
+
+    if (!appeal.evidence.length) {
+      ui.appealReviewEvidence.textContent = "No evidence links supplied.";
+    } else {
+      appeal.evidence.forEach(function (url) {
+        var line = document.createElement("div");
+        var link = document.createElement("a");
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = url;
+        line.appendChild(link);
+        ui.appealReviewEvidence.appendChild(line);
+      });
+    }
+
+    ui.appealReviewConfirm.textContent = "";
+
+    APPEAL_CONFIRM_LABELS.forEach(function (pair) {
+      var item = document.createElement("li");
+      var mark = document.createElement("span");
+      var text = document.createElement("span");
+
+      mark.className = "review-confirm-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "\u2713";
+      text.textContent = pair[1] + " - confirmed";
+      item.appendChild(mark);
+      item.appendChild(text);
+      ui.appealReviewConfirm.appendChild(item);
+    });
+
+    renderAppealMatch();
+    ui.appealReviewBody.focus();
+  }
+
+  function loadAppealText(text, source) {
+    if (!canReviewAppeal()) {
+      return;
+    }
+
+    var parsed = null;
+
+    try {
+      parsed = JSON.parse(String(text));
+    } catch (error) {
+      resetAppealReviewUI();
+      setMessage(
+        ui.appealReviewMsg,
+        "That file is not valid JSON. Ask the person to download the appeal again from the Blacklist page."
+      );
+      return;
+    }
+
+    var appeal = sanitiseAppeal(parsed);
+
+    if (!appeal) {
+      resetAppealReviewUI();
+      setMessage(
+        ui.appealReviewMsg,
+        "That file is not a complete RedFCU blacklist appeal (version 1). Ask the person to download it again from the Blacklist page."
+      );
+      return;
+    }
+
+    resetAppealReviewUI();
+    setMessage(
+      ui.appealReviewMsg,
+      "Loaded appeal for " + appeal.listedName + " from " + source + ".",
+      true
+    );
+    renderAppealReview(appeal);
+  }
+
+  function handleAppealReviewFile() {
+    var file = ui.appealReviewFile.files && ui.appealReviewFile.files[0];
+
+    if (!file) {
+      return;
+    }
+
+    ui.appealReviewFile.value = "";
+
+    if (!canReviewAppeal()) {
+      return;
+    }
+
+    if (file.size > APPLICATION_LIMIT) {
+      setMessage(
+        ui.appealReviewMsg,
+        "That file is larger than 256 KB. A RedFCU appeal file should be much smaller."
+      );
+      return;
+    }
+
+    var reader = new window.FileReader();
+
+    reader.onload = function () {
+      loadAppealText(reader.result, file.name);
+    };
+
+    reader.onerror = function () {
+      setMessage(ui.appealReviewMsg, "That file could not be read. Try choosing it again.");
+    };
+
+    reader.readAsText(file);
+  }
+
+  function handleAppealRemove() {
+    if (!canReviewAppeal()) {
+      return;
+    }
+
+    if (!appealReview) {
+      return;
+    }
+
+    if (!blacklistReady) {
+      setMessage(
+        ui.appealReviewActionMsg,
+        "Load blacklist.json first so existing entries are not overwritten."
+      );
+      return;
+    }
+
+    var match = appealMatch();
+
+    if (!match) {
+      setMessage(ui.appealReviewActionMsg, "No matching entry is on the working list.");
+      renderAppealMatch();
+      return;
+    }
+
+    var pos = blacklistEntries.indexOf(match);
+
+    if (pos === -1) {
+      renderAppealMatch();
+      return;
+    }
+
+    blacklistEntries.splice(pos, 1);
+    persistBlacklistDraft();
+    setMessage(
+      ui.appealReviewActionMsg,
+      "Removed " +
+        match.name +
+        " from the working list. Download blacklist.json in the blacklist section to publish it.",
+      true
+    );
+    setMessage(
+      ui.blacklistMsg,
+      "Removed " +
+        match.name +
+        " from the working list for an appeal. Download blacklist.json to publish it.",
+      true
+    );
+    renderBlacklistList();
   }
 
   function bind() {
@@ -4932,6 +5410,14 @@
 
       handleBlacklistRemove(parseInt(button.getAttribute("data-blacklist-remove"), 10));
     });
+
+    ui.appealReviewPick.addEventListener("click", function () {
+      ui.appealReviewFile.click();
+    });
+
+    ui.appealReviewFile.addEventListener("change", handleAppealReviewFile);
+    ui.appealReviewClear.addEventListener("click", resetAppealReviewUI);
+    ui.appealReviewRemove.addEventListener("click", handleAppealRemove);
 
     ui.linksUseNew.addEventListener("change", handleLinksChange);
     ui.linksDownload.addEventListener("click", handleLinksDownload);

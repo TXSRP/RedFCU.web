@@ -189,10 +189,20 @@
     reason.className = "blacklist-reason";
     reason.textContent = entry.reason;
 
+    var appeal = document.createElement("button");
+    appeal.type = "button";
+    appeal.className = "btn btn-secondary blacklist-appeal-btn";
+    appeal.setAttribute("data-appeal-prefill", "");
+    appeal.setAttribute("data-appeal-prefill-type", entry.type);
+    appeal.setAttribute("data-appeal-prefill-name", entry.name);
+    appeal.setAttribute("aria-label", "Appeal the listing for " + entry.name);
+    appeal.textContent = "Appeal this listing";
+
     item.appendChild(top);
     item.appendChild(name);
     item.appendChild(label);
     item.appendChild(reason);
+    item.appendChild(appeal);
 
     return item;
   }
