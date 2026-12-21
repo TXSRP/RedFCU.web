@@ -177,6 +177,11 @@
     {
       date: "2026-12-20",
       label: "December 20, 2026",
+      text: "Added an FAQ question about making mobile games on mobile and whether RedFCU, Ollama, or the Unity Editor can be used on a phone or tablet."
+    },
+    {
+      date: "2026-12-20",
+      label: "December 20, 2026",
       text: "Added a blacklist appeal form on the Blacklist page that builds a local JSON file and a prefilled email draft so listed people can reach staff without joining RedFCU Discord or Yapin, plus a staff-panel appeal review tool."
     },
     {

@@ -25,11 +25,11 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220d">
-  <script src="assets/js/theme.js?v=20261220d"></script>
-  <script src="assets/js/main.js?v=20261220d" defer></script>
-  <script src="assets/js/staff.js?v=20261220d" defer></script>
-  <script src="assets/js/faq.js?v=20261220d" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220e">
+  <script src="assets/js/theme.js?v=20261220e"></script>
+  <script src="assets/js/main.js?v=20261220e" defer></script>
+  <script src="assets/js/staff.js?v=20261220e" defer></script>
+  <script src="assets/js/faq.js?v=20261220e" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,7 +128,7 @@
               <button class="emoji-chip" type="button" data-faq-topic="license" aria-pressed="false">License</button>
               <button class="emoji-chip" type="button" data-faq-topic="site" aria-pressed="false">Website &amp; support</button>
             </div>
-            <p class="faq-filter-status" data-faq-status role="status" aria-live="polite">Showing all 27 questions.</p>
+            <p class="faq-filter-status" data-faq-status role="status" aria-live="polite">Showing all 28 questions.</p>
             <div class="faq-empty" data-faq-empty hidden>
               <p class="kicker">No matches</p>
               <h3>No questions match that search</h3>
@@ -190,6 +190,15 @@
                 <div class="faq-answer">
                   <p>For the current Unity Editor plugin, the published requirements describe Windows 10 and Windows 11, 64-bit. No macOS or Linux support has been published for the plugin, so this site does not claim either works.</p>
                   <p>If you want to run the plugin on another platform, ask in the project's Discord before relying on it. No platform support has been announced for the AI antivirus or VS Code Assistant.</p>
+                </div>
+              </details>
+
+              <details class="faq-item" id="faq-mobile">
+                <summary>Is RedFCU something I can use to make mobile games on mobile, and can I use Ollama or Unity on mobile?</summary>
+                <div class="faq-answer">
+                  <p>No, not as a mobile app. For the current Unity Editor plugin, RedFCU is a plugin that runs inside the Unity Editor, not a standalone mobile game maker or phone app. The published requirements list Windows 10 or Windows 11, 64-bit, and Unity 2022.3 or newer, so this site describes it as running in the desktop Unity Editor on a Windows computer. No Android, iOS, or other mobile support has been published for RedFCU.</p>
+                  <p>For making mobile games, the published requirements only cover the Windows desktop Unity Editor. This site makes no claim about mobile build targets, testing on a phone or tablet, or running the Unity Editor on a mobile device. Check Unity's own documentation for Unity's supported platforms and mobile build support.</p>
+                  <p>This site also describes Ollama running locally on the computer that runs the Unity Editor, and publishes no mobile setup or mobile support for Ollama. Check Ollama's own documentation for its supported platforms. No platform support or requirements have been announced for the AI antivirus or VS Code Assistant.</p>
                 </div>
               </details>
             </div>
