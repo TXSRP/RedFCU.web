@@ -103,6 +103,17 @@
     return navToggle && navToggle.getAttribute("aria-expanded") === "true";
   }
 
+  function updateNavHeight() {
+    if (!siteNav || !navIsOpen()) {
+      return;
+    }
+
+    var header = siteNav.closest(".site-header");
+    var bottom = header ? header.getBoundingClientRect().bottom : 0;
+    var available = Math.floor(window.innerHeight - bottom - 8);
+    siteNav.style.maxHeight = Math.max(120, available) + "px";
+  }
+
   function setNav(open, restoreFocus) {
     if (!navToggle || !siteNav) {
       return;
@@ -110,6 +121,12 @@
 
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     siteNav.classList.toggle("is-open", open);
+
+    if (open) {
+      updateNavHeight();
+    } else {
+      siteNav.style.maxHeight = "";
+    }
 
     if (navLabel) {
       navLabel.textContent = open ? "Close" : "Menu";
@@ -152,10 +169,20 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1119 && navIsOpen()) {
-        setNav(false, false);
+      if (window.innerWidth > 1119) {
+        if (navIsOpen()) {
+          setNav(false, false);
+        }
+      } else if (navIsOpen()) {
+        updateNavHeight();
       }
     });
+
+    window.addEventListener("scroll", function () {
+      if (navIsOpen()) {
+        updateNavHeight();
+      }
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------------ */
@@ -174,6 +201,11 @@
   /* ------------------------------------------------------------------ */
 
   var changelogEntries = [
+    {
+      date: "2026-12-20",
+      label: "December 20, 2026",
+      text: "Added Emojis, Search, Graphics guide, Badge guidelines, Accessibility, PC requirements checker, and Credits to the main navigation. The desktop navigation wraps onto two compact rows, and the mobile menu scrolls when needed."
+    },
     {
       date: "2026-12-20",
       label: "December 20, 2026",
