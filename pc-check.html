@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC requirements checker - RedFCU</title>
+  <meta name="description" content="A local checklist for the current RedFCU Unity Editor plugin and Ollama: compare your Windows version, Unity version, CPU, RAM, disk space, and graphics setup with published requirements.">
+  <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RedFCU">
+  <meta property="og:title" content="PC requirements checker - RedFCU">
+  <meta property="og:description" content="Compare your PC with the published RedFCU Unity plugin tiers and Ollama's own requirements. The checker runs in your browser and sends nothing.">
+  <meta property="og:url" content="https://txsrp.github.io/RedFCU.web/pc-check.html">
+  <meta property="og:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PC requirements checker - RedFCU">
+  <meta name="twitter:description" content="Compare your PC with the published RedFCU Unity plugin tiers and Ollama's own requirements. The checker runs in your browser and sends nothing.">
+  <meta name="twitter:image" content="https://txsrp.github.io/RedFCU.web/assets/img/og-card.png">
+  <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
+  <link rel="canonical" href="https://txsrp.github.io/RedFCU.web/pc-check.html">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220f">
+  <script src="assets/js/theme.js?v=20261220f"></script>
+  <script src="assets/js/main.js?v=20261220f" defer></script>
+  <script src="assets/js/staff.js?v=20261220f" defer></script>
+  <script src="assets/js/pc-check.js?v=20261220f" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="site-banner" aria-label="Important notice">
+    <p class="container"><strong>Independent software project.</strong> Red Federal Code Union (RedFCU) is <strong>not</strong> a bank, credit union, or financial institution, and offers no financial products or services. It is <strong>not</strong> a government body, law-enforcement agency, or federal authority, and is <strong>not</strong> affiliated with, endorsed by, or acting for any government, regulator, police force, or financial institution. The name is branding only. RedFCU may offer project verification, creator verification, copyright assistance, project protection, and recommendation programs. These programs are informational and administrative in nature only. They do not constitute legal services, legal advice, legal representation, government certification, copyright registration, trademark registration, law-enforcement activity, or any determination of legal rights. <a href="about.html#name">Full notice</a>.</p>
+  </aside>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="home.html" aria-label="RedFCU home">
+        <img src="assets/img/red-fcu-logo-96.png" alt="" width="28" height="28">
+        <span class="brand-name">Red<span class="brand-accent">FCU</span></span>
+      </a>
+
+      <div class="header-tools">
+        <button class="theme-toggle icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+          <svg class="nav-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"></path>
+          </svg>
+          <svg class="nav-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M5 5l14 14M19 5L5 19"></path>
+          </svg>
+          <span data-nav-label>Menu</span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+          <li><a href="community.html">Community &amp; Support</a></li>
+          <li><a href="socials.html">Socials</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="blacklist.html">Blacklist</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-hero">
+      <div class="container">
+        <p class="kicker">PC requirements checker</p>
+        <h1>Can my PC run RedFCU?</h1>
+        <p class="lede">A local checklist for the current RedFCU Unity Editor plugin and for Ollama. Answer a few questions about your computer and compare them with the published requirements. Nothing is sent, saved, or uploaded.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container">
+        <section class="callout" aria-labelledby="pc-about-title">
+          <h2 id="pc-about-title">Two separate checks</h2>
+          <p>This page checks the published requirements for the current RedFCU Unity Editor plugin, and separately the requirements Ollama publishes for its own Windows app. RedFCU publishes Windows-only requirements for the plugin. Ollama is a separate project with its own installer, documentation, and system requirements.</p>
+          <p>The checker runs entirely in this browser tab. Your answers are not sent, saved, or uploaded, and the checker itself makes no network request. Reloading the page clears your answers.</p>
+          <p>Nothing here tests or benchmarks your computer, and a passing result does not guarantee speed or performance. No requirements have been published for the AI antivirus or VS Code Assistant, so this checker does not cover them.</p>
+        </section>
+
+        <section class="pc-checker" id="pc-checker" aria-labelledby="pc-checker-title">
+          <div class="pc-checker-head">
+            <div>
+              <p class="kicker">Checklist</p>
+              <h2 id="pc-checker-title">Check your computer</h2>
+            </div>
+            <span class="pill pill-info">Runs locally</span>
+          </div>
+          <p class="pc-checker-lede">Pick the answers that best match your computer. RAM and free disk space are numbers in GB. A GPU is optional for RedFCU, but the graphics answer also helps check Ollama's notes.</p>
+
+          <noscript>
+            <div class="callout callout-warn">
+              <h3>The interactive checker needs JavaScript</h3>
+              <p>JavaScript is turned off or did not load, so the questions and results are hidden. You can still compare your computer by hand with the published RedFCU tiers and the summary of Ollama's requirements below.</p>
+            </div>
+          </noscript>
+
+          <form class="pc-checker-form" data-pc-check-form novalidate hidden>
+            <fieldset class="pc-fieldset">
+              <legend class="pc-legend">Your computer</legend>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="pc-os">Operating system</label>
+                  <select id="pc-os" name="os">
+                    <option value="">Select your operating system</option>
+                    <option value="win11-64">Windows 11 (64-bit)</option>
+                    <option value="win10-22h2">Windows 10, version 22H2 or newer (64-bit)</option>
+                    <option value="win10-old">Windows 10, older than version 22H2 (64-bit)</option>
+                    <option value="win-32">Windows 10 or 11 (32-bit)</option>
+                    <option value="win-unsure">Windows, version not sure</option>
+                    <option value="macos">macOS</option>
+                    <option value="linux">Linux</option>
+                    <option value="other">Other or not sure</option>
+                  </select>
+                  <p class="form-hint">RedFCU publishes Windows-only requirements for the plugin. Ollama has its own Windows requirements and downloads for macOS and Linux.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="pc-unity">Unity version</label>
+                  <select id="pc-unity" name="unity">
+                    <option value="">Select your Unity version</option>
+                    <option value="lts">Unity 2022.3 LTS or Unity 2023 LTS</option>
+                    <option value="newer">Another Unity version at 2022.3 or newer</option>
+                    <option value="older">Unity older than 2022.3</option>
+                    <option value="none">Unity not installed yet</option>
+                    <option value="unsure">Not sure</option>
+                  </select>
+                  <p class="form-hint">Published requirements list Unity 2022.3 or newer, with Unity 2022.3 LTS and Unity 2023 LTS recommended.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="pc-cpu">Processor (CPU)</label>
+                  <select id="pc-cpu" name="cpu" aria-describedby="pc-cpu-hint">
+                    <option value="">Select the closest match</option>
+                    <option value="high">Ryzen 7 or Intel i7 or better (optional high-end)</option>
+                    <option value="rec">Intel i5-12600KF or Ryzen 5 5600X or better (recommended)</option>
+                    <option value="min">Quad-core Intel i5 8th gen or Ryzen 3 3000 series (minimum)</option>
+                    <option value="below">Below the published minimum</option>
+                    <option value="unsure">Not sure</option>
+                  </select>
+                  <p class="form-hint" id="pc-cpu-hint">Pick the closest match to the published examples. This is not a benchmark.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="pc-ram">Memory (RAM) in GB</label>
+                  <input id="pc-ram" name="ram" type="number" min="0" step="1" placeholder="e.g. 16" aria-describedby="pc-ram-hint">
+                  <p class="form-hint" id="pc-ram-hint">Published tiers: 16&nbsp;GB minimum, 32&nbsp;GB recommended, 64&nbsp;GB optional high-end.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="pc-disk">Free disk space in GB</label>
+                  <input id="pc-disk" name="disk" type="number" min="0" step="1" placeholder="e.g. 120" aria-describedby="pc-disk-hint">
+                  <p class="form-hint" id="pc-disk-hint">Published tiers: 100&nbsp;GB minimum, 100-200&nbsp;GB recommended, 200-400&nbsp;GB optional high-end.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="pc-gpu">Graphics card and driver</label>
+                  <select id="pc-gpu" name="gpu" aria-describedby="pc-gpu-hint">
+                    <option value="">Select your graphics setup</option>
+                    <option value="none">No dedicated GPU (CPU inference only)</option>
+                    <option value="nvidia-rec">NVIDIA GPU, GTX 1050 Ti or better (current driver)</option>
+                    <option value="nvidia-high">NVIDIA RTX 3090 or RTX 4090 (current driver)</option>
+                    <option value="nvidia-old">NVIDIA GPU with an older or unknown driver</option>
+                    <option value="amd-rocm">AMD Radeon on Ollama's Windows ROCm v7 list, with the ROCm v7 / HIP7 driver stack</option>
+                    <option value="amd-other">Another AMD Radeon GPU, or AMD driver not sure</option>
+                    <option value="unsure">Other GPU or not sure</option>
+                  </select>
+                  <p class="form-hint" id="pc-gpu-hint">A GPU is not required for RedFCU. This answer also checks Ollama's graphics notes; check Ollama's GPU documentation for your exact card.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-errors" id="pc-check-errors" data-pc-errors role="alert" tabindex="-1" hidden></div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-pc-submit>Check my PC</button>
+              <button class="btn btn-secondary" type="reset">Clear answers</button>
+            </div>
+            <p class="form-hint pc-privacy-line">Your answers stay in this browser tab. The checker does not send, save, or upload them, and reloading the page clears them.</p>
+          </form>
+
+          <div class="pc-placeholder" data-pc-placeholder hidden>
+            <p>Answer the questions above and press <strong>Check my PC</strong> to see a checklist for the RedFCU Unity plugin and for Ollama. Nothing is checked until you press the button.</p>
+          </div>
+
+          <section class="pc-results" data-pc-results aria-labelledby="pc-results-title" hidden>
+            <div class="pc-results-head">
+              <h2 id="pc-results-title" tabindex="-1">Your results</h2>
+              <p class="form-hint">A self-reported checklist against published requirements, not a benchmark or a guarantee. Change an answer and press Check my PC again to update.</p>
+            </div>
+
+            <article class="pc-result-card" aria-labelledby="pc-redfcu-result-title">
+              <div class="pc-result-card-head">
+                <div>
+                  <p class="kicker">RedFCU</p>
+                  <h3 id="pc-redfcu-result-title">RedFCU Unity Editor plugin</h3>
+                </div>
+                <span class="pill" data-pc-redfcu-pill>Result</span>
+              </div>
+              <p class="pc-summary" data-pc-redfcu-summary></p>
+              <ul class="pc-result-list" data-pc-redfcu-rows></ul>
+              <p class="note">These rows compare your answers with the published requirements for the current Unity Editor plugin. No requirements have been announced for the AI antivirus or VS Code Assistant. This does not test your computer or guarantee performance. <a href="#redfcu-requirements">Read the published tiers</a>.</p>
+            </article>
+
+            <article class="pc-result-card" aria-labelledby="pc-ollama-result-title">
+              <div class="pc-result-card-head">
+                <div>
+                  <p class="kicker">Separate project</p>
+                  <h3 id="pc-ollama-result-title">Ollama</h3>
+                </div>
+                <span class="pill" data-pc-ollama-pill>Result</span>
+              </div>
+              <p class="pc-summary" data-pc-ollama-summary></p>
+              <ul class="pc-result-list" data-pc-ollama-rows></ul>
+              <p class="note">Ollama's requirements come from Ollama's own documentation, not from RedFCU. Model memory (RAM or VRAM) needs vary by model and run, so this checker does not give a fixed model memory figure. <a href="#ollama-requirements">Read the Ollama summary</a>.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="prose pc-wide" id="redfcu-requirements" aria-labelledby="redfcu-req-title">
+          <h2 id="redfcu-req-title">Published RedFCU requirements</h2>
+          <p>These tiers are summarised from the project's <code>Computer Specs.md</code>. The project describes the minimum as the lowest specs where RedFCU will run, with performance possibly slow on larger models; the recommended tier as the ideal setup for smooth performance; and the high-end tier as optional, for users who want faster responses and larger models. The repository file is the full version and takes precedence if the two ever differ.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>RedFCU Unity Editor plugin requirements by tier</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Requirement</th>
+                  <th scope="col">Minimum</th>
+                  <th scope="col">Recommended</th>
+                  <th scope="col">Optional high-end</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Processor (CPU)</th>
+                  <td>Quad-core Intel i5 8th gen / Ryzen 3 3000 series</td>
+                  <td>Intel i5-12600KF / Ryzen 5 5600X or better</td>
+                  <td>Ryzen 7 / Intel i7 or better</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory (RAM)</th>
+                  <td>16&nbsp;GB</td>
+                  <td>32&nbsp;GB</td>
+                  <td>64&nbsp;GB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Graphics (GPU)</th>
+                  <td>None required (CPU inference supported)</td>
+                  <td>GTX 1050 Ti or better (optional, not required)</td>
+                  <td>RTX 3090 / RTX 4090 (for GPU-accelerated LLMs)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Free disk space</th>
+                  <td>100&nbsp;GB</td>
+                  <td>100-200&nbsp;GB</td>
+                  <td>200-400&nbsp;GB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Operating system</th>
+                  <td>Windows 10 or Windows 11 (64-bit)</td>
+                  <td>Windows 11</td>
+                  <td>Not listed separately in the high-end tier</td>
+                </tr>
+                <tr>
+                  <th scope="row">Unity version</th>
+                  <td>Unity 2022.3+</td>
+                  <td>Unity 2022.3 LTS or 2023 LTS</td>
+                  <td>Not listed separately in the high-end tier</td>
+                </tr>
+                <tr>
+                  <th scope="row">Models named</th>
+                  <td>Qwen 2.5 Coder 7B, DeepSeek 7B</td>
+                  <td>Qwen 2.5 Coder 7B / 14B / 32B, DeepSeek LLM 7B / 33B</td>
+                  <td>Qwen 32B, DeepSeek 33B</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">The high-end tier lists CPU, RAM, GPU, storage, and models only; the minimum Windows and Unity requirements still apply. The models named in the tiers are examples, not an exhaustive list. The Unity plugin has a Custom Models page for adding custom models, and Ollama can run other compatible models. Model performance and hardware needs vary with the model.</p>
+          <p class="note">No requirements have been published for the AI antivirus or VS Code Assistant. Do not apply these tiers to them.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://github.com/TXSRP/CodePilot/blob/main/Computer%20Specs.md" target="_blank" rel="noopener">Read Computer Specs.md<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
+            <a class="btn btn-secondary" href="downloads.html">Downloads and requirements summary</a>
+            <a class="btn btn-secondary" href="getting-started.html">Getting Started</a>
+          </div>
+        </section>
+
+        <section class="prose pc-wide" id="ollama-requirements" aria-labelledby="ollama-req-title">
+          <h2 id="ollama-req-title">Ollama's own requirements</h2>
+          <p>Ollama is a separate project, not part of RedFCU. The points below summarise Ollama's own documentation for a local checklist. Ollama's documentation is the source of truth and can change; check it before installing. This page does not claim any affiliation with Ollama.</p>
+          <dl class="fact-list">
+            <div class="fact">
+              <dt>Windows</dt>
+              <dd>Windows 10 22H2 or newer, Home or Pro.</dd>
+            </div>
+            <div class="fact">
+              <dt>NVIDIA graphics</dt>
+              <dd>NVIDIA 551.61 or newer drivers if you have an NVIDIA card, according to Ollama's Windows documentation. Ollama's GPU documentation lists compute capability 5.0+ and driver 550 or newer, with driver 570 or newer for compute capability 5.0 through 6.2.</dd>
+            </div>
+            <div class="fact">
+              <dt>AMD Radeon graphics</dt>
+              <dd>A ROCm v7 / HIP7-capable driver stack for ROCm acceleration, or a Vulkan-capable Radeon driver for Vulkan acceleration. Ollama's Windows ROCm v7 / HIP7 list names the RX 7900 XTX, 7900 XT, 7900 GRE, 7800 XT, 7700 XT, 7600 XT, and 7600, plus the Radeon PRO W7900, W7800, W7700, W7600, and W7500. Some RDNA2 / RX 6000 systems may not expose ROCm v7 on current Windows AMD drivers; Vulkan is enabled by default and is the recommended fallback.</dd>
+            </div>
+            <div class="fact">
+              <dt>Disk space</dt>
+              <dd>At least 4&nbsp;GB for the binary install. Models add tens to hundreds of GB, and Ollama's documentation describes changing where the app and models are stored.</dd>
+            </div>
+            <div class="fact">
+              <dt>Model memory</dt>
+              <dd>Ollama uses system memory for CPU inference and VRAM for GPU inference. Needs vary by model and run, so this page does not list a fixed RAM or VRAM figure for models. Check the model you plan to use and Ollama's documentation.</dd>
+            </div>
+            <div class="fact">
+              <dt>Other platforms</dt>
+              <dd>Ollama publishes downloads for Windows, macOS, and Linux, and supports Apple GPU acceleration via Metal. RedFCU publishes Windows-only requirements for its Unity plugin.</dd>
+            </div>
+          </dl>
+          <p class="note">Ollama version, installer size, and full requirements are set by Ollama. This site hosts no copy of the Ollama installer and does not control Ollama's requirements or documentation.</p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="https://docs.ollama.com/windows" target="_blank" rel="noopener">Ollama Windows docs<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
+            <a class="btn btn-secondary" href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">Ollama GPU docs<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
+            <a class="btn btn-secondary" href="https://docs.ollama.com/faq" target="_blank" rel="noopener">Ollama local FAQ<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
+            <a class="btn btn-secondary" href="https://ollama.com/download" target="_blank" rel="noopener">Ollama download page<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>
+          </div>
+        </section>
+
+        <section class="prose" id="not-checked" aria-labelledby="not-checked-title">
+          <h2 id="not-checked-title">What the checker does not check</h2>
+          <ul>
+            <li>It does not inspect, test, or benchmark your computer. It only compares the answers you choose with published requirements.</li>
+            <li>It does not check free RAM or VRAM at the moment you run a model, or the memory a particular model needs. Those needs vary by model and run.</li>
+            <li>It does not check SSD versus hard drive, background applications, Unity project size, CPU single-core speed, or GPU compute capability.</li>
+            <li>It does not check Ollama's macOS or Linux requirements, or drivers on other platforms.</li>
+            <li>It does not cover the AI antivirus or VS Code Assistant, because no requirements have been published for either product.</li>
+          </ul>
+          <p>For setup steps, see <a href="getting-started.html">Getting Started</a>. For the short requirements summary and download links, see <a href="downloads.html">Downloads</a>. For common hardware questions, see the <a href="faq.html#faq-memory-disk-space">FAQ answer on memory and disk space</a> and <a href="troubleshooting.html">Troubleshooting</a>.</p>
+        </section>
+
+        <div class="block-note">
+          <h2>About this page</h2>
+          <p>The RedFCU tiers are summarised from the project's <code>Computer Specs.md</code>, which is the full version and takes precedence if the two differ. The Ollama points are summarised from Ollama's Windows documentation, GPU documentation, and local FAQ; Ollama's documentation is the source of truth for Ollama. This page is a checklist, not a compatibility or performance guarantee, and it does not change any license terms.</p>
+          <p>Last reviewed: 20 December 2026. See <a href="credits.html">Credits</a> for the external tools and services this project uses, and <a href="privacy.html">Privacy</a> for how the website behaves.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="home.html" aria-label="RedFCU home">
+            <img src="assets/img/red-fcu-logo-96.png" alt="" width="28" height="28">
+            <span class="brand-name">Red<span class="brand-accent">FCU</span></span>
+          </a>
+          <p>AI software from RedFCU: an assistant inside the Unity Editor, with an AI antivirus and a VS Code Assistant in development.</p>
+          <p class="footer-note">A free project. No analytics, no accounts, no tracking on this site.</p>
+          <p class="footer-note">Independent project. Not a bank or financial institution. Not a government, law-enforcement, or federal agency.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer site navigation">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="community.html">Community &amp; Support</a></li>
+            <li><a href="socials.html">Socials</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="blacklist.html">Blacklist</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2>Socials</h2>
+          <ul>
+            <li><a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://www.youtube.com/@Red-Federal-Code-Union" target="_blank" rel="noopener">YouTube<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://x.com/Red_FCU" target="_blank" rel="noopener">X<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://github.com/TXSRP/Red-Federal-Code-Union" target="_blank" rel="noopener">GitHub<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Project</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="licensing.html">Licensing</a></li>
+            <li><a href="index.html">Public resources</a></li>
+            <li><a href="emojis.html">Emojis</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="graphics-guide.html">Graphics guide</a></li>
+            <li><a href="verification.html">Badge guidelines</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="pc-check.html">PC requirements checker</a></li>
+            <li><a href="credits.html">Credits</a></li>
+            <li><a href="https://github.com/TXSRP/CodePilot" target="_blank" rel="noopener">GitHub repository<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+            <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama website<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 RedFCU. All rights reserved for original website content, design, graphics, and branding, except where otherwise stated. Unauthorized reproduction or redistribution of protected website materials is prohibited without permission.</p>
+        <p>RedFCU &middot; <span data-year>2026</span></p>
+        <p>Static site, hand-built. <a href="privacy.html">Privacy details</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

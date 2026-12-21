@@ -177,6 +177,11 @@
     {
       date: "2026-12-20",
       label: "December 20, 2026",
+      text: "Added a Credits page for the project team and the external tools and services RedFCU uses, and a local-only PC requirements checker covering the published RedFCU tiers and Ollama's own requirements."
+    },
+    {
+      date: "2026-12-20",
+      label: "December 20, 2026",
       text: "Added an FAQ question about making mobile games on mobile and whether RedFCU, Ollama, or the Unity Editor can be used on a phone or tablet."
     },
     {
@@ -277,6 +282,8 @@
     { href: "graphics-guide.html", label: "Graphics guide" },
     { href: "verification.html", label: "Badge guidelines" },
     { href: "accessibility.html", label: "Accessibility" },
+    { href: "pc-check.html", label: "PC requirements checker" },
+    { href: "credits.html", label: "Credits" },
     {
       href: "https://github.com/TXSRP/CodePilot/releases",
       label: "RedFCU release notes",
