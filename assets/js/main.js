@@ -204,6 +204,11 @@
     {
       date: "2026-12-21",
       label: "December 21, 2026",
+      text: "Closed Temporary Program Application (TPA) pages now automatically return to the Programs page while closed, including the Community Hosting page."
+    },
+    {
+      date: "2026-12-21",
+      label: "December 21, 2026",
       text: "Added four closed programs to Programs: Community Events, Accessibility Review, Localization Help, and Community Moderation Help, each with planned requirements and no application route while closed."
     },
     {
