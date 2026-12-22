@@ -872,7 +872,7 @@
     "    </details>",
 
     '    <details class="staff-details" data-staff-review>',
-    "      <summary>Review a creator, community, or project application</summary>",
+    "      <summary>Review a creator, community, project, or bot application</summary>",
     "      <p>Admin and owner only. Choose the <code>.json</code> file an applicant downloaded. It is read in this browser and is never uploaded. The file is unsigned and self-reported, so confirm who sent it and check the evidence yourself.</p>",
     '      <div class="staff-actions">',
     '        <button class="btn btn-secondary" type="button" data-review-pick>Choose application file</button>',
@@ -895,6 +895,7 @@
     '          <div><dt data-review-dt-url>Project URL</dt><dd data-review-url></dd></div>',
     '          <div><dt>Role claimed</dt><dd data-review-role></dd></div>',
     '          <div><dt data-review-dt-platforms>Platforms</dt><dd data-review-platforms></dd></div>',
+    '          <div data-review-purpose-wrap hidden><dt>What the bot does</dt><dd data-review-purpose></dd></div>',
     '          <div><dt>Discord</dt><dd data-review-discord></dd></div>',
     '          <div><dt>Discord or Yapin ID</dt><dd data-review-discord-id></dd></div>',
     '          <div><dt>File created</dt><dd data-review-created></dd></div>',
@@ -983,6 +984,7 @@
     '            <option value="creator">Verified Creator</option>',
     '            <option value="project">Verified Project</option>',
     '            <option value="community">Verified Community</option>',
+    '            <option value="bot">Verified Bot</option>',
     "          </select>",
     "        </div>",
     '        <div class="staff-field">',
@@ -990,7 +992,7 @@
     '          <input id="staff-withdraw-name" data-withdraw-name type="text" autocomplete="off" maxlength="120" placeholder="Name used in the message">',
     "        </div>",
     '        <div class="staff-field">',
-    '          <label for="staff-withdraw-subject">Project or community name</label>',
+    '          <label for="staff-withdraw-subject">Project, community, or bot name</label>',
     '          <input id="staff-withdraw-subject" data-withdraw-subject type="text" autocomplete="off" maxlength="120">',
     "        </div>",
     "      </div>",
@@ -1390,6 +1392,8 @@
       reviewRole: layer.querySelector("[data-review-role]"),
       reviewPlatforms: layer.querySelector("[data-review-platforms]"),
       reviewDtPlatforms: layer.querySelector("[data-review-dt-platforms]"),
+      reviewPurposeWrap: layer.querySelector("[data-review-purpose-wrap]"),
+      reviewPurpose: layer.querySelector("[data-review-purpose]"),
       reviewCreatorWrap: layer.querySelector("[data-review-creator-wrap]"),
       reviewCreator: layer.querySelector("[data-review-creator]"),
       reviewMemberWrap: layer.querySelector("[data-review-member-wrap]"),
@@ -2761,6 +2765,7 @@
   var APPLICATION_TYPE = "redfcu.verified-creator.application";
   var COMMUNITY_APPLICATION_TYPE = "redfcu.verified-community.application";
   var PROJECT_APPLICATION_TYPE = "redfcu.verified-project.application";
+  var BOT_APPLICATION_TYPE = "redfcu.verified-bot.application";
   var APPLICATION_LIMIT = 262144;
 
   var ROLE_LABELS = {
@@ -2798,22 +2803,38 @@
     other: "Other"
   };
 
+  var BOT_ROLE_LABELS = {
+    owner: "Owner",
+    "authorized-developer": "Authorized developer",
+    "authorized-representative": "Authorized representative",
+    "team-member": "Team member"
+  };
+
+  var BOT_PLATFORM_LABELS = {
+    discord: "Discord",
+    yapin: "Yapin",
+    other: "Other"
+  };
+
   var BADGE_SOURCES = {
     creator: "assets/img/redfcu-verified-creator-badge.png",
     project: "assets/img/redfcu-verified-project-badge.png",
-    community: "assets/img/redfcu-verified-community-badge.png"
+    community: "assets/img/redfcu-verified-community-badge.png",
+    bot: "assets/img/redfcu-verified-bot-badge.png"
   };
 
   var BADGE_PREFIXES = {
     creator: "redfcu-verified-creator-badge",
     project: "redfcu-verified-project-badge",
-    community: "redfcu-verified-community-badge"
+    community: "redfcu-verified-community-badge",
+    bot: "redfcu-verified-bot-badge"
   };
 
   var BADGE_LABELS = {
     creator: "Verified Creator",
     project: "Verified Project",
-    community: "Verified Community"
+    community: "Verified Community",
+    bot: "Verified Bot"
   };
 
   function setReviewBadgeText(kind) {
@@ -2844,13 +2865,16 @@
    */
   var PROJECT_BADGE_AVAILABLE = true;
 
-  function badgeKey(kind) {
-    if (kind === "community") {
-      return "community";
-    }
+  /*
+   * Set to true because the owner-supplied bot badge artwork is at
+   * BADGE_SOURCES.bot. If that PNG is ever removed, set this back to false
+   * so the panel shows a note instead of requesting a missing file.
+   */
+  var BOT_BADGE_AVAILABLE = true;
 
-    if (kind === "project") {
-      return "project";
+  function badgeKey(kind) {
+    if (kind === "community" || kind === "project" || kind === "bot") {
+      return kind;
     }
 
     return "creator";
@@ -2867,12 +2891,16 @@
       return PROJECT_BADGE_AVAILABLE;
     }
 
+    if (key === "bot") {
+      return BOT_BADGE_AVAILABLE;
+    }
+
     return true;
   }
 
   function badgeMissingNote(kind) {
     var key = badgeKey(kind);
-    var label = key === "community" ? "Verified Community" : key === "project" ? "Verified Project" : "Verified Creator";
+    var label = BADGE_LABELS[key] || BADGE_LABELS.creator;
 
     return (
       "The " + label + " badge image could not be loaded. Check that " +
@@ -2941,6 +2969,10 @@
 
     if (data.type === PROJECT_APPLICATION_TYPE && data.version === 1) {
       return sanitiseProjectApplication(data);
+    }
+
+    if (data.type === BOT_APPLICATION_TYPE && data.version === 1) {
+      return sanitiseBotApplication(data);
     }
 
     if (data.type !== APPLICATION_TYPE || data.version !== 1) {
@@ -3196,6 +3228,83 @@
     };
   }
 
+  function sanitiseBotApplication(data) {
+    var app = data.application;
+
+    if (!app || typeof app !== "object" || Array.isArray(app)) {
+      return null;
+    }
+
+    var created = cleanText(data.created, 40, true);
+
+    if (!created || isNaN(new Date(created).getTime())) {
+      return null;
+    }
+
+    var name = cleanText(app.name, 120, true);
+    var discord = cleanText(app.discord, 80, true);
+    var discordId = cleanText(app.discordId === undefined ? "" : app.discordId, 36, false);
+    var botName = cleanText(app.botName, 120, true);
+    var botUrl = cleanText(app.botUrl, 300, true);
+    var role = cleanText(app.role, 40, true);
+    var platform = cleanText(app.platform, 20, true);
+    var purpose = cleanText(app.purpose, 1000, true);
+    var evidence = cleanText(app.evidence, 4000, true);
+    var notes = cleanText(app.notes === undefined ? "" : app.notes, 2000, false);
+
+    if (
+      !name ||
+      !discord ||
+      !botName ||
+      !botUrl ||
+      !purpose ||
+      !evidence ||
+      notes === null ||
+      discordId === null
+    ) {
+      return null;
+    }
+
+    if (
+      !isWebUrl(botUrl) ||
+      !BOT_ROLE_LABELS[role] ||
+      !BOT_PLATFORM_LABELS[platform]
+    ) {
+      return null;
+    }
+
+    if (discordId && !isUserId(discordId)) {
+      return null;
+    }
+
+    var confirmations = data.confirmations;
+
+    if (!confirmations || typeof confirmations !== "object") {
+      return null;
+    }
+
+    for (var c = 0; c < CONFIRM_LABELS.length; c += 1) {
+      if (confirmations[CONFIRM_LABELS[c][0]] !== true) {
+        return null;
+      }
+    }
+
+    return {
+      kind: "bot",
+      created: created,
+      name: name,
+      discord: discord,
+      discordId: discordId,
+      botName: botName,
+      botUrl: botUrl,
+      role: role,
+      platform: platform,
+      purpose: purpose,
+      evidence: evidence,
+      notes: notes
+    };
+  }
+
   function canReview() {
     var account = signedInAccount();
 
@@ -3271,6 +3380,8 @@
     ui.reviewBody.hidden = true;
     ui.reviewFile.value = "";
     ui.reviewUrl.textContent = "";
+    ui.reviewPurpose.textContent = "";
+    ui.reviewPurposeWrap.hidden = true;
     ui.reviewAccepted.hidden = true;
     ui.reviewDeclined.hidden = true;
     ui.reviewRestart.hidden = true;
@@ -3377,7 +3488,10 @@
 
     ui.reviewName.textContent = app.name;
 
-    var reviewUrl = app.kind === "community" ? app.communityUrl : app.projectUrl;
+    var reviewUrl = app.kind === "community" ? app.communityUrl : app.kind === "bot" ? app.botUrl : app.projectUrl;
+
+    ui.reviewPurpose.textContent = "";
+    ui.reviewPurposeWrap.hidden = true;
 
     if (app.kind === "community") {
       ui.reviewSub.textContent =
@@ -3409,6 +3523,25 @@
       ui.reviewMemberWrap.hidden = true;
       ui.reviewCreator.textContent = app.creatorId || "Not supplied";
       ui.reviewCreatorWrap.hidden = !app.creatorId;
+    } else if (app.kind === "bot") {
+      ui.reviewSub.textContent =
+        app.botName +
+        " \u00b7 " +
+        BOT_ROLE_LABELS[app.role] +
+        " \u00b7 " +
+        BOT_PLATFORM_LABELS[app.platform];
+      ui.reviewProject.textContent = app.botName;
+      ui.reviewDtProject.textContent = "Bot";
+      ui.reviewDtUrl.textContent = "Bot URL";
+      ui.reviewDtPlatforms.textContent = "Platform";
+      ui.reviewRole.textContent = BOT_ROLE_LABELS[app.role];
+      ui.reviewPlatforms.textContent = BOT_PLATFORM_LABELS[app.platform];
+      ui.reviewPurpose.textContent = app.purpose;
+      ui.reviewPurposeWrap.hidden = false;
+      ui.reviewMember.textContent = "";
+      ui.reviewMemberWrap.hidden = true;
+      ui.reviewCreator.textContent = "";
+      ui.reviewCreatorWrap.hidden = true;
     } else {
       ui.reviewSub.textContent =
         app.projectName + " \u00b7 " + ROLE_LABELS[app.role];
@@ -3454,7 +3587,7 @@
       mark.className = "review-confirm-mark";
       mark.setAttribute("aria-hidden", "true");
       mark.textContent = "\u2713";
-      text.textContent = pair[1] + " \u2014 confirmed";
+      text.textContent = pair[1] + " - confirmed";
       item.appendChild(mark);
       item.appendChild(text);
       ui.reviewConfirm.appendChild(item);
@@ -3494,7 +3627,8 @@
       return;
     }
 
-    var subject = app.kind === "community" ? app.communityName : app.projectName;
+    var subject =
+      app.kind === "community" ? app.communityName : app.kind === "bot" ? app.botName : app.projectName;
 
     setMessage(ui.reviewMsg, "Loaded " + subject + " from " + source + ".", true);
     renderReview(app);
@@ -3542,7 +3676,18 @@
       out += chars.charAt(randomBelow(chars.length));
     }
 
-    return (kind === "community" ? "RFCU-VCM-" : kind === "project" ? "RFCU-VP-" : "RFCU-VC-") + new Date().getFullYear() + "-" + out;
+    return (
+      (kind === "community"
+        ? "RFCU-VCM-"
+        : kind === "project"
+          ? "RFCU-VP-"
+          : kind === "bot"
+            ? "RFCU-VB-"
+            : "RFCU-VC-") +
+      new Date().getFullYear() +
+      "-" +
+      out
+    );
   }
 
   function platformNames(list) {
@@ -3570,6 +3715,38 @@
         "",
         "If the community changes hands or the information above becomes inaccurate, tell RedFCU so the badge and record can be withdrawn."
       ].join("\n");
+    }
+
+    if (app.kind === "bot") {
+      var botLines = [
+        "Hi " + app.name + ",",
+        "",
+        'Your RedFCU Verified Bot application for "' + app.botName + '" has been accepted.',
+        "",
+        "Verification ID: " + id,
+        "Bot: " + app.botName,
+        "Bot URL: " + app.botUrl,
+        "Platform: " + BOT_PLATFORM_LABELS[app.platform],
+        "Verified developer or representative: " + app.name,
+        ""
+      ];
+
+      if (badgeAvailable("bot")) {
+        botLines.push(
+          "You may display the attached RedFCU Verified Bot badge for this bot only. Keep it unaltered. Verification records the result of RedFCU's own review of who controls the bot and what the bot is stated to do; it is not platform-issued verification, not a security audit, not a legal certification, not legal advice, and does not imply affiliation with or endorsement by " + BOT_PLATFORM_LABELS[app.platform] + " or any other platform."
+        );
+      } else {
+        botLines.push(
+          "RedFCU will send the RedFCU Verified Bot badge separately once its artwork is available. Do not create or display a badge until RedFCU sends one to you. Verification records the result of RedFCU's own review of who controls the bot and what the bot is stated to do; it is not platform-issued verification, not a security audit, not a legal certification, not legal advice, and does not imply affiliation with or endorsement by " + BOT_PLATFORM_LABELS[app.platform] + " or any other platform."
+        );
+      }
+
+      botLines.push("");
+      botLines.push(
+        "If the bot changes hands or the information above becomes inaccurate, tell RedFCU so the badge and record can be withdrawn."
+      );
+
+      return botLines.join("\n");
     }
 
     if (app.kind === "project") {
@@ -3629,20 +3806,27 @@
   function buildDeclineMessage(app, reason) {
     var isCommunity = app.kind === "community";
     var isProject = app.kind === "project";
+    var isBot = app.kind === "bot";
     var program = isCommunity
       ? "RedFCU Verified Community"
       : isProject
         ? "RedFCU Verified Project"
-        : "RedFCU Verified Creator";
-    var subject = isCommunity ? app.communityName : app.projectName;
+        : isBot
+          ? "RedFCU Verified Bot"
+          : "RedFCU Verified Creator";
+    var subject = isCommunity ? app.communityName : isBot ? app.botName : app.projectName;
     var outcome = isCommunity
       ? "RedFCU is unable to verify this community at this time."
-      : "RedFCU is unable to verify this project at this time.";
+      : isBot
+        ? "RedFCU is unable to verify this bot at this time."
+        : "RedFCU is unable to verify this project at this time.";
     var closing = isCommunity
       ? "This decision is not a finding that you do not run the community, and it is not a legal determination of ownership."
-      : isProject
-        ? "This decision is not a finding that the project is not authentic, and it is not a legal certification or determination of ownership."
-        : "This decision is not a finding that you do not own the project, and it is not a legal determination of ownership.";
+      : isBot
+        ? "This decision is not a finding that you do not control the bot, and it is not a legal determination of ownership."
+        : isProject
+          ? "This decision is not a finding that the project is not authentic, and it is not a legal certification or determination of ownership."
+          : "This decision is not a finding that you do not own the project, and it is not a legal determination of ownership.";
 
     var lines = [
       "Hi " + app.name + ",",
@@ -3851,13 +4035,16 @@
 
   function buildWithdrawMessage(kind, id, name, subject, reason) {
     var isCommunity = kind === "community";
+    var isBot = kind === "bot";
     var program =
       kind === "community"
         ? "RedFCU Verified Community"
         : kind === "project"
           ? "RedFCU Verified Project"
-          : "RedFCU Verified Creator";
-    var subjectLabel = isCommunity ? "Community" : "Project";
+          : isBot
+            ? "RedFCU Verified Bot"
+            : "RedFCU Verified Creator";
+    var subjectLabel = isCommunity ? "Community" : isBot ? "Bot" : "Project";
     var lines = [
       "Hi " + name + ",",
       "",
@@ -3915,15 +4102,17 @@
         ? "community"
         : ui.withdrawKind.value === "project"
           ? "project"
-          : "creator";
+          : ui.withdrawKind.value === "bot"
+            ? "bot"
+            : "creator";
     var name = String(ui.withdrawName.value || "").trim().slice(0, 120);
     var subject = String(ui.withdrawSubject.value || "").trim().slice(0, 120);
     var reason = String(ui.withdrawReason.value || "").trim().slice(0, 500);
 
-    if (!/^RFCU-(?:VC|VCM|VP)-\d{4}-[A-Z0-9]{6}$/.test(id)) {
+    if (!/^RFCU-(?:VC|VCM|VP|VB)-\d{4}-[A-Z0-9]{6}$/.test(id)) {
       setMessage(
         ui.withdrawMsg,
-        "Enter a verification ID in the form RFCU-VC-2026-XXXXXX, RFCU-VCM-2026-XXXXXX, or RFCU-VP-2026-XXXXXX."
+        "Enter a verification ID in the form RFCU-VC-2026-XXXXXX, RFCU-VCM-2026-XXXXXX, RFCU-VP-2026-XXXXXX, or RFCU-VB-2026-XXXXXX."
       );
       return;
     }
@@ -3934,7 +4123,7 @@
     }
 
     if (!subject) {
-      setMessage(ui.withdrawMsg, "Enter the project or community name.");
+      setMessage(ui.withdrawMsg, "Enter the project, community, or bot name.");
       return;
     }
 

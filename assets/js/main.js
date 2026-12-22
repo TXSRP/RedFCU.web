@@ -202,6 +202,11 @@
 
   var changelogEntries = [
     {
+      date: "2026-12-21",
+      label: "December 21, 2026",
+      text: "Opened Verified Bot for applications with its own form page, badge image, and staff review support; added four planned programs (Verified Asset, Verified Repository, Verified Mod, and Verified Tutorial); and moved the site metadata to the custom domain."
+    },
+    {
       date: "2026-12-20",
       label: "December 20, 2026",
       text: "Added Emojis, Search, Graphics guide, Badge guidelines, Accessibility, PC requirements checker, and Credits to the main navigation. The desktop navigation wraps onto two compact rows, and the mobile menu scrolls when needed."
@@ -254,7 +259,7 @@
     {
       date: "2026-12-18",
       label: "December 18, 2026",
-      text: "Added the RedFCU server setup requirement to all eleven program cards and a matching sixth confirmation to the three open application forms."
+      text: "Added the RedFCU server setup requirement to all program cards and a matching sixth confirmation to the open application forms."
     },
     {
       date: "2026-12-18",

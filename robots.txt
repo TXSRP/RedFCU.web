@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://txsrp.github.io/RedFCU.web/sitemap.xml
+Sitemap: https://www.red-federal-code-union.com/sitemap.xml

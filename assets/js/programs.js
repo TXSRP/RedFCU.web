@@ -80,10 +80,11 @@
     bot: {
       name: "RedFCU Verified Bot",
       id: "verified-bot",
-      status: "planned",
+      status: "open",
       requirements: 9,
+      apply: "bot-apply.html",
       summary: "For the owner or authorized developer of a public Discord bot or another supported bot.",
-      next: "This program is planned, not open. There is no application form or email route yet. Its notice explains what verification would and would not claim."
+      next: "You can start the Verified Bot application. It builds a JSON file in your browser for you to send to staff for manual review."
     },
     "open-source": {
       name: "RedFCU Open Source Help",
@@ -100,6 +101,38 @@
       requirements: 8,
       summary: "For a project owner who wants a manual review of source code, configuration, and dependencies for common safety, privacy, and permission risks.",
       next: "This program is planned, not open. There is no application form or email route yet. It would not be a security certification or penetration test."
+    },
+    asset: {
+      name: "RedFCU Verified Asset",
+      id: "verified-asset",
+      status: "planned",
+      requirements: 10,
+      summary: "For a creator or team that publishes a digital asset, template, model, texture, audio pack, shader, or Unity package and wants its listing and authorship reviewed.",
+      next: "This program is planned, not open. There is no application form or email route yet. Planned requirements may change before it opens."
+    },
+    repository: {
+      name: "RedFCU Verified Repository",
+      id: "verified-repository",
+      status: "planned",
+      requirements: 9,
+      summary: "For a maintainer of a public source code repository who wants RedFCU to review repository control and public project details.",
+      next: "This program is planned, not open. There is no application form or email route yet. It would not be a code audit or security review."
+    },
+    mod: {
+      name: "RedFCU Verified Mod",
+      id: "verified-mod",
+      status: "planned",
+      requirements: 10,
+      summary: "For the developer of a public game mod or extension who wants RedFCU to review its authorship and stated purpose.",
+      next: "This program is planned, not open. There is no application form or email route yet. It does not imply endorsement by a game's publisher or platform."
+    },
+    tutorial: {
+      name: "RedFCU Verified Tutorial",
+      id: "verified-tutorial",
+      status: "planned",
+      requirements: 9,
+      summary: "For the creator of a public tutorial, guide, or video resource who wants RedFCU to verify authorship and the public topic.",
+      next: "This program is planned, not open. There is no application form or email route yet. It is not an accreditation or a guarantee that content is current."
     },
     "early-access": {
       name: "RedFCU Early Access",

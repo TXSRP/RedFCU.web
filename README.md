@@ -18,11 +18,12 @@ The site is plain HTML, CSS, and vanilla JavaScript. There is no framework, pack
 | `troubleshooting.html` | Troubleshooting | Setup checks, Ollama connection, performance, and what to include in a report. |
 | `community.html` | Community & Support | The RedFCU Discord and GitHub Issues, plus Ollama's own resources. |
 | `socials.html` | Socials | Every official RedFCU channel: the main Discord support server, the Yapin support server, YouTube, X, and GitHub. Linked from the main navigation and the footer. |
-| `programs.html` | Programs | The eleven RedFCU programs with status and requirements, a "Which program should I apply for?" chooser, and a comparison table. Every card has its own anchor. |
+| `programs.html` | Programs | The fifteen RedFCU programs with status and requirements, a "Which program should I apply for?" chooser, and a comparison table. Every card has its own anchor. |
 | `blacklist.html` | Blacklisted Users & Companies | The public list of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Shows only the type, public name, reason, and date listed, plus reporting guidance and a local appeal form that builds a JSON file to email to staff. Linked from the main navigation and the footer. |
 | `creator-apply.html` | Verified Creator application | The public Verified Creator form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `project-apply.html` | Verified Project application | The public Verified Project form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-apply.html` | Verified Community application | The public Verified Community form. Builds a downloadable JSON application in the browser and sends nothing. |
+| `bot-apply.html` | Verified Bot application | The public Verified Bot form. Builds a downloadable JSON application in the browser and sends nothing. |
 | `community-hosting.html` | Community Hosting | A planned managed hosting program for approved Discord bots, software projects, and community projects. Closed until further notice, with no form or application route. |
 | `emojis.html` | Emoji Library | The custom RedFCU emoji set: 72 two-tone line icons in the site's own style. Search, filter, tick individual emojis to build a custom ZIP, and download individual emojis as SVG or PNG, copy SVG code, or download the whole set as a ZIP. Logos, wordmarks, and verification badges are not included. Linked from the main navigation, the footer, and a resource block on Community & Support. |
 | `graphics-guide.html` | Graphics guide | Beginner guide to making thumbnails, PFPs, and icons with free apps such as Paint, Paint.NET, GIMP, Krita, Inkscape, Canva, Photopea, and Piskel, with a random color picker and notes on AI image maker websites. Linked from the main navigation, the footer, and search. |
@@ -63,6 +64,7 @@ RedFCU.web/
 ├── creator-apply.html
 ├── project-apply.html
 ├── community-apply.html
+├── bot-apply.html
 ├── community-hosting.html
 ├── about.html
 ├── privacy.html
@@ -94,6 +96,7 @@ RedFCU.web/
     │   ├── redfcu-verified-creator-badge.png
     │   ├── redfcu-verified-project-badge.png
     │   ├── redfcu-verified-community-badge.png
+    │   ├── redfcu-verified-bot-badge.png
     │   ├── og-card.png
     │   ├── favicon-32.png
     │   └── apple-touch-icon.png
@@ -103,6 +106,7 @@ RedFCU.web/
         ├── apply.js
         ├── project-apply.js
         ├── community-apply.js
+        ├── bot-apply.js
         ├── emojis.js
         ├── blacklist.js
         ├── appeal.js
@@ -121,6 +125,7 @@ RedFCU.web/
 - `assets/js/apply.js` - validates the Verified Creator application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/project-apply.js` - validates the Verified Project application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/community-apply.js` - validates the Verified Community application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
+- `assets/js/bot-apply.js` - validates the Verified Bot application form, builds the JSON file, and downloads it. Nothing is sent anywhere.
 - `assets/js/emojis.js` - reads the emoji symbols from `emojis.html`, then handles search, category filtering, per-emoji selection checkboxes, selected-only SVG and PNG ZIP downloads, SVG and PNG downloads for the whole set, clipboard copies, and the store-only ZIP archives. Nothing is sent anywhere.
 - `assets/js/programs.js` - drives the "Which program should I apply for?" chooser on `programs.html`. It shows each program's status, requirement count, and card link; only open programs get an application button, and planned or closed programs are never given a form or email route.
 - `assets/js/faq.js` - adds search, topic filters, and direct links to each question on `faq.html`, and opens the linked question when a `#faq-...` anchor is visited. Nothing is sent anywhere.
@@ -128,14 +133,14 @@ RedFCU.web/
 - `assets/js/pc-check.js` - runs the local PC requirements checker on `pc-check.html`: compares the visitor's answers with the published RedFCU tiers and with Ollama's own Windows and GPU requirements, renders separate RedFCU and Ollama result panels, and shows text errors with focus handling. The checker itself sends, saves, and uploads nothing and makes no network request.
 - `assets/js/search-index.js` - the embedded local search index used by `search.html`. It is plain JavaScript (not a fetched JSON file) so search works from `file://` as well as GitHub Pages. Regenerate or edit it when page titles, FAQ answers, or programs change.
 - `assets/js/search.js` - reads the local index, matches queries in the browser, and renders results. Nothing is sent anywhere.
-- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, applies the active Yapin invite link from `links.json` to every `[data-yapin-link]` anchor, builds the hidden staff panel (Left Alt + F2), and provides the editor Yapin link switch, the admin/owner Verified Creator, Verified Project, and Verified Community review tools, the verification withdrawal message tool, the blacklist manager with preset reasons, and the blacklist appeal review tool. Nothing is sent anywhere.
+- `assets/js/staff.js` - fills the release version, date, package name, size, and SHA-256 checksum from `release.json`, applies the active Yapin invite link from `links.json` to every `[data-yapin-link]` anchor, builds the hidden staff panel (Left Alt + F2), and provides the editor Yapin link switch, the admin/owner Verified Creator, Verified Project, Verified Community, and Verified Bot review tools, the verification withdrawal message tool, the blacklist manager with preset reasons, and the blacklist appeal review tool. Nothing is sent anywhere.
 - `assets/js/blacklist.js` - reads `assets/data/blacklist.json` and renders the public Blacklist page with search and User/Company filters. Each card has an **Appeal this listing** button that prefills the appeal form. Names and reasons are inserted with `textContent` only, never as HTML. Nothing is sent anywhere.
 - `assets/js/appeal.js` - validates the blacklist appeal form, checks for private information, builds the `redfcu.blacklist-appeal` JSON file, offers download or copy, and fills a `mailto:` draft for the visitor's own email app. It never sends, saves, or uploads anything.
 - `assets/data/release.json` - the current release details. Edit this one file after a release; every page reads it.
 - `assets/data/links.json` - the Yapin invite links. It keeps both the new invite (`https://yapin.gg/invite/CKgjRGCWEQ`) and the old invite (`https://yapin.gg/invite/RedFCU`), and `yapin.useNewInvite` chooses which one appears on `socials.html` and every footer. Set it to `true` for the new link or `false` for the old link. Every page reads it.
 - `assets/data/staff.json` - the public allowlist for the staff panel, with instructions inside the file.
 - `assets/data/blacklist.json` - the public blacklist entries shown on `blacklist.html`. Each entry has `type` (`user` or `company`), `name` (public username or company name), `reason`, and `date` (`YYYY-MM-DD`). Only public names and reasons belong here, never private or personal information.
-- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png`, `redfcu-verified-project-badge.png`, and `redfcu-verified-community-badge.png` are the three 512px badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are `true` because those PNGs are present. If either file is ever removed, set its constant back to `false` so the panel shows a note instead of requesting a missing file.
+- `assets/img/` - the RedFCU emblem, supplied by the owner. `red-fcu-logo.png` is the 512px master with the corners masked to transparency; the other four files are generated sizes for the header, footer, browser tab, and iOS home screen. Replace the master and regenerate the rest if the artwork changes. `redfcu-verified-creator-badge.png`, `redfcu-verified-project-badge.png`, `redfcu-verified-community-badge.png`, and `redfcu-verified-bot-badge.png` are the four 512px badge images supplied by the owner; the review tool offers them for download unchanged and never generates a badge. `PROJECT_BADGE_AVAILABLE`, `COMMUNITY_BADGE_AVAILABLE`, and `BOT_BADGE_AVAILABLE` in `staff.js` are `true` because those PNGs are present. If any file is ever removed, set its constant back to `false` so the panel shows a note instead of requesting a missing file.
 - The homepage hero orbit is CSS and inline SVG decoration around the real RedFCU emblem (`assets/img/red-fcu-logo.png`), which is placed on the orbit ring as an image. All other decoration is CSS.
 - Pages that use custom icons carry a hidden inline SVG sprite at the bottom of the file (symbols named `i-mental`, `i-food`, `i-home`, and so on). `emojis.html` carries its own sprite of 72 downloadable symbols named `e-…`. Custom icons are referenced with `<use href="#i-…">` and emojis with `<use href="#e-…">`. There are no emoji fonts and no icon fonts anywhere: every glyph is a drawn SVG so it renders identically on Windows, macOS, Linux, Android, and iOS.
 
@@ -180,7 +185,7 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 ### The emoji library
 
-`emojis.html` is the download page for the custom RedFCU emoji set: 72 original two-tone line icons in eight categories (care and wellbeing, status and symbols, tech and tools, RedFCU, nature and world, everyday, communication, people and community). Every glyph uses the same 24 × 24 recipe as the site's `i-…` icons: a 1.5px `currentColor` stroke, a main shape filled at 16% opacity, and `currentColor` detail lines. It is not a logo or badge page. The RedFCU logo, wordmark, and the two verification badges are deliberately excluded, and the page says so.
+`emojis.html` is the download page for the custom RedFCU emoji set: 72 original two-tone line icons in eight categories (care and wellbeing, status and symbols, tech and tools, RedFCU, nature and world, everyday, communication, people and community). Every glyph uses the same 24 × 24 recipe as the site's `i-…` icons: a 1.5px `currentColor` stroke, a main shape filled at 16% opacity, and `currentColor` detail lines. It is not a logo or badge page. The RedFCU logo, wordmark, and the four verification badges are deliberately excluded, and the page says so.
 
 - Each card is `<article class="emoji-card" data-emoji="name">`, and its artwork is `<use href="#e-name">`. The matching `<symbol id="e-name">` at the bottom of the page is the single source of truth: the card, the SVG download, and the PNG render all come from that one symbol. When adding an emoji, add the symbol, add the card, and keep the two names identical.
 - `assets/js/emojis.js` serializes the symbol into a standalone SVG, replaces any `currentColor` with the brand blue `#78a1ff` so the download keeps the same two-tone line style, and rasterizes it to a 256 × 256 PNG with a transparent background. SVG and PNG files are named `redfcu-emoji-name.svg` and `redfcu-emoji-name.png`.
@@ -190,13 +195,13 @@ The deployment path is `RedFCU.web` in the folder name. Every page links relativ
 
 ### Programs
 
-`programs.html` describes eleven programs. Verified Creator, Verified Project, and Verified Community are open for applications, each with its own form page. The other eight are marked **Listed soon available** or **Closed until further notice**: Verified Bot, Protected, Copyright Assistance, Open Source Help, Security Review, Recommended, Community Hosting, and Early Access. Those cards must not offer a form or submission route.
+`programs.html` describes fifteen programs. Verified Creator, Verified Project, Verified Community, and Verified Bot are open for applications, each with its own form page. The other eleven are marked **Listed soon available** or **Closed until further notice**: Protected, Copyright Assistance, Recommended, Open Source Help, Security Review, Verified Asset, Verified Repository, Verified Mod, Verified Tutorial, Community Hosting, and Early Access. The nine planned programs are not accepting applications; Community Hosting and Early Access are closed until further notice. Those cards must not offer a form or submission route.
 
-The page opens with a **Which program should I apply for?** chooser (`assets/js/programs.js`) that matches one stated goal to a program and shows its status, requirement count, and link to the matching card. Below it, a collapsible comparison table lists all eleven programs with status, best fit, requirement count, and route. Only the three open programs get an application link; planned and closed programs show **View card** and a clear not-accepting/closed note. Every card has a stable anchor: `#verified-creator`, `#verified-project`, `#verified-community`, `#protected`, `#copyright-assistance`, `#community-hosting`, `#recommended`, `#verified-bot`, `#open-source-help`, `#security-review`, and `#early-access`. Keep the chooser data and comparison counts in step with the cards when a program changes.
+The page opens with a **Which program should I apply for?** chooser (`assets/js/programs.js`) that matches one stated goal to a program and shows its status, requirement count, and link to the matching card. Below it, a collapsible comparison table lists all fifteen programs with status, best fit, requirement count, and route. Only the four open programs get an application link; planned and closed programs show **View card** and a clear not-accepting/closed note. Every card has a stable anchor: `#verified-creator`, `#verified-project`, `#verified-community`, `#verified-bot`, `#protected`, `#copyright-assistance`, `#recommended`, `#open-source-help`, `#security-review`, `#verified-asset`, `#verified-repository`, `#verified-mod`, `#verified-tutorial`, `#community-hosting`, and `#early-access`. Keep the chooser data and comparison counts in step with the cards when a program changes.
 
 Every program card lists its **Requirements**, or **Planned requirements** with a note that they may change before the program opens. The label shows how many requirement items are in that list (for example, `Requirements (7)`). The six applicant confirmations belong to the application form's separate Confirmations section and are not listed or counted as requirements. Keep the count updated with the list. Keep requirements on open cards aligned with what the matching form actually validates. Requirements on planned or closed cards exist so people can prepare; the program is still not accepting applications.
 
-Every program card also carries the RedFCU server setup requirement: the applicant creates and keeps a RedFCU category with a promotion channel for RedFCU (official RedFCU invite pinned) and an announcement channel that follows the official RedFCU announcement channel, which stays visible to members, lets only members with the RedFCU Staff role post, and has any message from anyone else deleted immediately; plus a RedFCU Staff role with Display role members separately from online members enabled and no Administrator or moderation permissions. Both are kept until the person leaves the program. The three open forms carry a sixth confirmation for this setup, and the staff reader in `assets/js/staff.js` requires `serverSetup: true` in the application file. The planned requirements list on `community-hosting.html` mirrors the Community Hosting card.
+Every program card also carries the RedFCU server setup requirement: the applicant creates and keeps a RedFCU category with a promotion channel for RedFCU (official RedFCU invite pinned) and an announcement channel that follows the official RedFCU announcement channel, which stays visible to members, lets only members with the RedFCU Staff role post, and has any message from anyone else deleted immediately; plus a RedFCU Staff role with Display role members separately from online members enabled and no Administrator or moderation permissions. Both are kept until the person leaves the program. The four open forms carry a sixth confirmation for this setup, and the staff reader in `assets/js/staff.js` requires `serverSetup: true` in the application file. The planned requirements list on `community-hosting.html` mirrors the Community Hosting card.
 
 When a program opens:
 
@@ -253,7 +258,7 @@ Notes:
 
 To confirm the upload worked, the repository file list should show `index.html`, the other HTML pages, `README.md`, and an `assets` folder at the top level.
 
-Two of those pages are new in this version: `home.html` (the project homepage that the welcome screen leads to) and `programs.html`. If either one is missing, the navigation and the **Continue to RedFCU** button will lead to a 404. `creator-apply.html`, `community-apply.html`, and `community-hosting.html` are also reached from Programs; if any is missing, those links will lead to a 404.
+Two of those pages are new in this version: `home.html` (the project homepage that the welcome screen leads to) and `programs.html`. If either one is missing, the navigation and the **Continue to RedFCU** button will lead to a 404. `creator-apply.html`, `project-apply.html`, `community-apply.html`, `bot-apply.html`, and `community-hosting.html` are also reached from Programs; if any is missing, those links will lead to a 404.
 
 ## 6. Enable GitHub Pages
 
@@ -457,9 +462,9 @@ The panel enforces the rank when someone signs in: a `viewer` sees the release n
 
 **Before publishing the site, check the account list.** A name-only account (an empty `codeHash`) can be used by anyone who reads the file. The current list holds the owner account with a PBKDF2 code.
 
-### Reviewing a Verified Creator, Verified Project, or Verified Community application
+### Reviewing a Verified Creator, Verified Project, Verified Community, or Verified Bot application
 
-The public forms are `creator-apply.html` (script `assets/js/apply.js`), `project-apply.html` (script `assets/js/project-apply.js`), and `community-apply.html` (script `assets/js/community-apply.js`). None of them sends anything. On submit each validates the answers and downloads a JSON file named after the project or community.
+The public forms are `creator-apply.html` (script `assets/js/apply.js`), `project-apply.html` (script `assets/js/project-apply.js`), `community-apply.html` (script `assets/js/community-apply.js`), and `bot-apply.html` (script `assets/js/bot-apply.js`). None of them sends anything. On submit each validates the answers and downloads a JSON file named after the project, community, or bot.
 
 A Verified Creator file looks like this:
 
@@ -491,7 +496,7 @@ A Verified Creator file looks like this:
 }
 ```
 
-In all three schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Every URL must be an `https://` address with a dot in the host name; plain `http://` is rejected. The Verified Project schema also accepts an optional `creatorId`, which must be an existing Verified Creator ID in the form `RFCU-VC-YYYY-XXXXXX`. The `serverSetup` confirmation records the applicant's agreement to create and keep the RedFCU category and RedFCU Staff role requirement described on `programs.html`.
+In all four schemas, `discordId` is optional and accepts either a numeric Discord ID or a Yapin ID, which is a UUID such as `8a2c94c1-de91-4e73-a425-dfd178c390dc`. Every URL must be an `https://` address with a dot in the host name; plain `http://` is rejected. The Verified Project schema also accepts an optional `creatorId`, which must be an existing Verified Creator ID in the form `RFCU-VC-YYYY-XXXXXX`. The `serverSetup` confirmation records the applicant's agreement to create and keep the RedFCU category and RedFCU Staff role requirement described on `programs.html`.
 
 A Verified Project file looks like this:
 
@@ -555,25 +560,56 @@ A Verified Community file looks like this:
 }
 ```
 
-The applicant sends that file to staff. An `admin` or `owner` signs in, presses **Left Alt + F2**, opens **Review a creator, community, or project application**, and chooses the file. The reviewer:
+A Verified Bot file looks like this:
 
-1. Checks the applicant and project or community details, opens the URL and evidence links, and reads the confirmations.
+```json
+{
+  "type": "redfcu.verified-bot.application",
+  "version": 1,
+  "created": "2026-12-20T12:00:00.000Z",
+  "note": "Unsigned self-reported application. ...",
+  "application": {
+    "name": "Applicant or developer name",
+    "discord": "username",
+    "discordId": "000000000000000000",
+    "botName": "Bot",
+    "botUrl": "https://example.com/bot",
+    "role": "owner",
+    "platform": "discord",
+    "purpose": "What the bot does and which services it contacts.",
+    "evidence": "https://... - official bot page",
+    "notes": ""
+  },
+  "confirmations": {
+    "accurate": true,
+    "authority": true,
+    "notLegal": true,
+    "notPlatform": true,
+    "mayDecline": true,
+    "serverSetup": true
+  }
+}
+```
+
+The applicant sends that file to staff. An `admin` or `owner` signs in, presses **Left Alt + F2**, opens **Review a creator, community, project, or bot application**, and chooses the file. The reviewer:
+
+1. Checks the applicant and project, community, or bot details, opens the URL and evidence links, and reads the confirmations.
 2. Ticks all five review checklist boxes.
 3. Chooses **Decline application** or **Accept application**.
 
 On decline, the tool closes the review, builds a message (with an optional reason), and reminds staff to message the applicant. No badge is produced.
 
-On accept, the tool creates a verification ID and a message to send, and offers the official badge image for download. Creator IDs use `RFCU-VC-YYYY-XXXXXX` and `assets/img/redfcu-verified-creator-badge.png`; project IDs use `RFCU-VP-YYYY-XXXXXX` and `assets/img/redfcu-verified-project-badge.png`; community IDs use `RFCU-VCM-YYYY-XXXXXX` and `assets/img/redfcu-verified-community-badge.png`. The badge preview is itself a download link, and **Download badge PNG** saves the file with the verification ID in its name. In Chrome and Edge the click opens a save dialog and writes the PNG directly; other browsers use their normal download. A browser that cannot download an image will open it instead, so the panel also says to right-click or long-press and choose **Save image as…**. The tool does not generate or alter badges; every badge image is supplied by RedFCU. Staff send the message and the badge file to the applicant themselves. Nothing is sent or published automatically, and the site stores no application.
+On accept, the tool creates a verification ID and a message to send, and offers the official badge image for download. Creator IDs use `RFCU-VC-YYYY-XXXXXX` and `assets/img/redfcu-verified-creator-badge.png`; project IDs use `RFCU-VP-YYYY-XXXXXX` and `assets/img/redfcu-verified-project-badge.png`; community IDs use `RFCU-VCM-YYYY-XXXXXX` and `assets/img/redfcu-verified-community-badge.png`; bot IDs use `RFCU-VB-YYYY-XXXXXX` and `assets/img/redfcu-verified-bot-badge.png`. The badge preview is itself a download link, and **Download badge PNG** saves the file with the verification ID in its name. In Chrome and Edge the click opens a save dialog and writes the PNG directly; other browsers use their normal download. A browser that cannot download an image will open it instead, so the panel also says to right-click or long-press and choose **Save image as…**. The tool does not generate or alter badges; every badge image is supplied by RedFCU. Staff send the message and the badge file to the applicant themselves. Nothing is sent or published automatically, and the site stores no application.
 
-`PROJECT_BADGE_AVAILABLE` and `COMMUNITY_BADGE_AVAILABLE` in `staff.js` are both `true` because the owner supplied all three badge PNGs. If either file is ever removed, set its constant to `false`: accepting that program then hides the badge preview and download link, shows a note naming the missing file, and the accept message says the badge will be sent separately once the artwork is available.
+`PROJECT_BADGE_AVAILABLE`, `COMMUNITY_BADGE_AVAILABLE`, and `BOT_BADGE_AVAILABLE` in `staff.js` are all `true` because the owner supplied all four badge PNGs. If any file is ever removed, set its constant to `false`: accepting that program then hides the badge preview and download link, shows a note naming the missing file, and the accept message says the badge will be sent separately once the artwork is available.
 
 The reader is deliberately strict: 256 KB maximum, exact `type`, `version: 1`, required strings and length limits, an `https` URL with a dot in the host name, known roles and platforms, a Discord or Yapin user ID when one is supplied, a Verified Creator ID in the right form when one is supplied, all six confirmations set to `true`, and no application text inserted as HTML. A malformed or edited file is refused rather than displayed; a file downloaded before the `serverSetup` confirmation was added is refused too, so ask the applicant to download a fresh file. The file is unsigned and self-reported, so confirming the sender and checking the evidence is the reviewer's job; the file itself proves nothing.
 
 ### Withdrawing a verification
 
-A badge image that has already been sent cannot be deleted or recalled. The staff panel therefore includes **Withdraw a verification** for `admin` and `owner`. Enter the verification ID, choose the program (Verified Creator, Verified Project, or Verified Community), add the recipient name and the project or community name, and optionally a reason. The tool generates a message saying that the ID is no longer valid, that the badge must be taken down, and that RedFCU cannot remove copies already held. Copy and send it yourself; the site stores no revocation list, so keep a private record of every withdrawal.
+A badge image that has already been sent cannot be deleted or recalled. The staff panel therefore includes **Withdraw a verification** for `admin` and `owner`. Enter the verification ID, choose the program (Verified Creator, Verified Project, Verified Community, or Verified Bot), add the recipient name and the project, community, or bot name, and optionally a reason. The tool generates a message saying that the ID is no longer valid, that the badge must be taken down, and that RedFCU cannot remove copies already held. Copy and send it yourself; the site stores no revocation list, so keep a private record of every withdrawal.
 
-The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX`, `RFCU-VP-YYYY-XXXXXX`, or `RFCU-VCM-YYYY-XXXXXX`. It cannot confirm that an ID was ever issued, because the site has no database, and it does not check that the ID prefix matches the program selected. Withdrawal is a permission change and a record-keeping action, not a technical deletion.
+The tool accepts IDs in the form `RFCU-VC-YYYY-XXXXXX`, `RFCU-VP-YYYY-XXXXXX`, `RFCU-VCM-YYYY-XXXXXX`, or `RFCU-VB-YYYY-XXXXXX`. It cannot confirm that an ID was ever issued, because the site has no database, and it does not check that the ID prefix matches the program selected. Withdrawal is a permission change and a record-keeping action, not a technical deletion.
 
 ### Managing the blacklist
 
@@ -690,7 +726,7 @@ The old code stops working as soon as the new hash is published. Whoever can upl
 1. **Unity Asset Store listing** - the download page says a listing is in preparation, with no link. When the store page exists, add it to `downloads.html` (and the homepage notice if you want it there) and remove the "in preparation" sentence.
 2. **Creator attribution** - the site names no individual. It credits "the project team". Adjust only if you want a public name or handle on the About page.
 3. **Screenshots** - the site uses no product screenshots, so it cannot show an interface that is out of date. The repository has screenshots; if you want them here, save the images into `assets/` and add them with real captions. Do not hotlink GitHub.
-4. **Repository name and production URL** - done for `https://txsrp.github.io/RedFCU.web/` on 2026-12-19. Every page has a canonical link, Open Graph and Twitter metadata, and a local 1200 × 630 preview image at `assets/img/og-card.png`; `sitemap.xml` and `robots.txt` list the site and its pages. If the repository or production URL ever changes, update those absolute URLs together with the JSON-LD `url` values if any are added.
+4. **Repository name and production URL** - done for `https://www.red-federal-code-union.com/` on 2026-12-19. Every page has a canonical link, Open Graph and Twitter metadata, and a local 1200 × 630 preview image at `assets/img/og-card.png`; `sitemap.xml` and `robots.txt` list the site and its pages. If the repository or production URL ever changes, update those absolute URLs together with the JSON-LD `url` values if any are added.
 5. **Free-project wording** - the site describes RedFCU as free to use under the RFCUFUL. Adjust if the Asset Store release changes that.
 6. **Repository license file** - the `LICENSE` file in the GitHub repository still contains the earlier MIT-style text. A matching `LICENSE` now exists in this copy: it is the RFCUFUL 1.0.0, extracted word for word from the full text on `licensing.html`. Upload it to the repository root and commit so the repository and the site agree.
 7. **Logo** - done. The supplied emblem is in `assets/img/`, wired into the header, footer, browser tab, iOS home screen, and the About page. If the artwork changes, replace `red-fcu-logo.png` and regenerate the other sizes from it. One caution: the emblem is badge-shaped with a star and the word "Federal", which reinforces the official-agency reading the notices exist to deny. A less badge-like mark would carry less risk of confusion.
@@ -698,7 +734,7 @@ The old code stops working as soon as the new hash is published. Whoever can upl
 9. **Renaming the identifiers** - the package, repository, and contact address still carry "CodePilot" (listed in section 2). Renaming any of them is a separate job with real consequences: a new package name breaks saved download links, and a repository rename breaks every GitHub URL on the site and needs the `404.html` path updated.
 10. **Legal caution about the name** - "Red Federal Code Union" contains "Federal", "Code", and "Union", and the short form "RedFCU" reads like a credit union. In several countries, using "federal", "bank", "credit union", or "union" in a business or product name is restricted, and the notices on this site are a disclaimer, not a legal clearance. If the project ever takes money, registers a company, or ships to a wide audience, have a local lawyer check the name before relying on it.
 11. **Public resource contacts** - the welcome screen was built from the supplied list reviewed on November 18, 2026. Phone numbers, hours, eligibility, and web addresses change. Re-check the official sites before moving that date forward, and do not mark the NCMH number `CONFIRMED` without the provider's own confirmation. `Find A Helpline` is intentionally `CONFIRMED`: it is a website that points visitors to the crisis line for their country, so it has no single number to verify and none should be added to it.
-12. **Program statuses** - Verified Creator is open at `creator-apply.html`, Verified Project is open at `project-apply.html`, and Verified Community is open at `community-apply.html`; all three forms send nothing and produce only a JSON file for staff. The other eight programs on `programs.html` are listed as planned or closed until further notice, and `community-hosting.html` and Early Access are closed until further notice. Every program card lists requirements; planned or closed cards mark them as planned. Keep those statuses, requirements, and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`. All three badge PNGs, including the Verified Project badge, are now supplied by the owner.
+12. **Program statuses** - Verified Creator is open at `creator-apply.html`, Verified Project is open at `project-apply.html`, Verified Community is open at `community-apply.html`, and Verified Bot is open at `bot-apply.html`; all four forms send nothing and produce only a JSON file for staff. The other eleven programs on `programs.html` are listed as planned or closed until further notice: nine are planned and two, Community Hosting and Early Access, are closed until further notice (`community-hosting.html` mirrors the closed Community Hosting card). Every program card lists requirements; planned or closed cards mark them as planned. Keep those statuses, requirements, and notices accurate. Do not add a form, email address, or submission route to a closed program, and do not imply guaranteed acceptance. When another program opens, follow the checklist in section 2, update `programs.html`, and keep the pages consistent with the banner and `about.html#name`. All four badge PNGs, including the Verified Bot badge, are now supplied by the owner.
 
 ---
 
@@ -734,6 +770,6 @@ What that means for editing the site:
 - Status pills: `.pill-ok` for available/positive states, `.pill-warn` for caution, and `.pill-info` for neutral informational statuses. Keep their colors readable in both themes.
 - Release numbers come from `assets/data/release.json` (section 10). Do not reintroduce hard-coded versions in new markup: add `data-release="version"` (or `v-version`, `date`, `package`, `size`, `sha256`) and let `staff.js` fill it. The copy already inside the tag is only a fallback for visitors without JavaScript.
 - Yapin invite links come from `assets/data/links.json` (section 10). Do not hard-code a Yapin invite URL in new anchors: add `data-yapin-link` and let `staff.js` apply the active URL. The `href` in the HTML is only the fallback.
-- When page content changes, refresh `assets/js/search-index.js` and keep `sitemap.xml` current when pages are added or renamed. Keep the absolute URLs in the canonical links, Open Graph/Twitter tags, `sitemap.xml`, and `robots.txt` pointed at `https://txsrp.github.io/RedFCU.web/`.
+- When page content changes, refresh `assets/js/search-index.js` and keep `sitemap.xml` current when pages are added or renamed. Keep the absolute URLs in the canonical links, Open Graph/Twitter tags, `sitemap.xml`, and `robots.txt` pointed at `https://www.red-federal-code-union.com/`.
 - External AI image websites and graphics apps on `graphics-guide.html` are linked as unaffiliated third parties with `target="_blank" rel="noopener"`. Do not claim RedFCU owns them or guarantees their terms, pricing, or output.
 - The floating `?` button at the bottom right is built by `main.js` on every page, including `index.html`. Its dated changelog entries and quick links are the `changelogEntries` and `quickLinks` arrays near the bottom of `main.js`; update them when site changes or release details change. The panel closes with Escape, its close button, or a click outside it.
