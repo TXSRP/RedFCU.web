@@ -141,6 +141,38 @@
       requirements: 8,
       summary: "For people who want to try upcoming RedFCU test builds before public release and send bug reports or feedback.",
       next: "This program is closed until further notice. No applications are being accepted and there is no form or email route."
+    },
+    events: {
+      name: "RedFCU Community Events",
+      id: "community-events",
+      status: "closed",
+      requirements: 9,
+      summary: "For a community organizer who wants organizational and informational help with a public event, workshop, or showcase.",
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+    },
+    accessibility: {
+      name: "RedFCU Accessibility Review",
+      id: "accessibility-review",
+      status: "closed",
+      requirements: 9,
+      summary: "For a project owner or maintainer who wants a manual review of accessibility barriers in a public website, tool, or documentation set.",
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+    },
+    localization: {
+      name: "RedFCU Localization Help",
+      id: "localization-help",
+      status: "closed",
+      requirements: 9,
+      summary: "For a project maintainer or translation coordinator who wants help organizing public documentation translations.",
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+    },
+    moderation: {
+      name: "RedFCU Community Moderation Help",
+      id: "moderation-help",
+      status: "closed",
+      requirements: 9,
+      summary: "For a community owner or moderator who wants informational guidance on rules, reporting routes, and moderation roles.",
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
     }
   };
 

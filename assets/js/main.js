@@ -204,6 +204,11 @@
     {
       date: "2026-12-21",
       label: "December 21, 2026",
+      text: "Added four closed programs to Programs: Community Events, Accessibility Review, Localization Help, and Community Moderation Help, each with planned requirements and no application route while closed."
+    },
+    {
+      date: "2026-12-21",
+      label: "December 21, 2026",
       text: "Opened Verified Bot for applications with its own form page, badge image, and staff review support; added four planned programs (Verified Asset, Verified Repository, Verified Mod, and Verified Tutorial); and moved the site metadata to the custom domain."
     },
     {
