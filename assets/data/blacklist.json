@@ -2,6 +2,18 @@
   "_help": "This file is the public list of blacklisted users and companies shown on blacklist.html. Each entry has type ('user' or 'company'), name (public username or company name), reason, and date (YYYY-MM-DD). A listing restricts the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and company names belong here, along with a short factual reason. Staff can choose a preset reason in the panel and edit it before adding an entry. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information. The staff panel (Left Alt + F2) writes a copy of this file for you.",
   "entries": [
     {
+      "type": "company",
+      "name": "IONOS Promotion Center (Wyoming)",
+      "reason": "This entity has been placed on the RedFCU User Blacklist following concerns regarding the claimed impersonation and misrepresentation of IONOS.\n\nOn December 22, 2026, the entity contacted a RedFCU representative while claiming to operate as an IONOS promotion center in Wyoming. During the interaction, the caller also incorrectly addressed the representative as “ma'am.”\n\nRedFCU contacted IONOS directly to verify the reported organization and phone number. IONOS Customer Service was initially unable to confirm the claimed affiliation and subsequently forwarded the report to its Security Team for further investigation.\n\nRedFCU considers the unverified affiliation sufficiently concerning to warrant this administrative listing.\n\nThe listing remains in effect pending the outcome of the investigation.",
+      "date": "2026-12-24"
+    },
+    {
+      "type": "company",
+      "name": "novalabs",
+      "reason": "NovaLabs.top has been placed on the RedFCU Organization Blacklist following a review concerning its moderation practices, administrative conduct, public handling of disputes, and treatment of external inquiries.\n\nRedFCU's review identified the use of inappropriate and personally directed language in a suspension notice, conflicting public statements regarding allegations of targeted harassment, and acknowledged historical shortcomings in privacy and moderation practices.\n\nThe review also considered a moderation warning issued to a RedFCU representative who attempted to obtain NovaLabs.top's account of a publicly discussed incident.\n\nRedFCU considers the combination of documented conduct and unresolved concerns inconsistent with the standards of professionalism, accountability, transparency, and responsible administration expected of organizations associated with RedFCU.",
+      "date": "2026-12-24"
+    },
+    {
       "type": "user",
       "name": "𝖪𝗐𝗍𝗀Δ𝗆",
       "reason": "This individual has been placed on the RedFCU User Blacklist following concerns regarding personal account security and organizational trust.\n\nDuring a discussion concerning their Minecraft SMP, the individual requested another person's Microsoft account email and password to conduct testing.\n\nRegardless of the stated purpose, RedFCU considers requesting personal login credentials inappropriate. Account credentials should remain private, and alternative testing methods should be considered.\n\nWhile RedFCU has not established that the individual attempted unauthorized account access, this incident raised concerns regarding their judgment and respect for personal security boundaries.\n\nThis blacklist applies exclusively to the individual, not their Minecraft server or its members. Access to RedFCU services has been restricted indefinitely, subject to administrative review.",
@@ -12,19 +24,6 @@
       "name": "Nyu",
       "reason": "This individual was placed on the RedFCU User Blacklist following concerns regarding their conduct as the owner of Disorders & Mental Health Help/Assistance.\n\nRedFCU reviewed an incident involving a member whose mental health experiences were being questioned. The owner created a listed channel titled “faking incident moka or anyone else involved.”\n\nThe affected member reported continued accusations, unwanted involvement of their friends, and emotional distress.\n\nRedFCU considers the owner's decision to designate the channel in this manner inappropriate for a mental health assistance community. Sensitive matters should be handled with discretion, neutrality, and consideration for those affected.\n\nAlthough the evidence does not establish that the owner accused the member of fabrication, their administrative decisions raise concerns regarding their judgment.\n\nThis blacklist applies exclusively to the server owner, not the server, its staff, or its members.",
       "date": "2026-12-23"
-    },
-    {
-      "type": "company",
-      "name": "IONOS Promotion Center (Wyoming)",
-      "reason": "Has been blacklisted by RedFCU for impersonation and misrepresentation of IONOS. The entity contacted a RedFCU representative while claiming to operate as an IONOS promotion center in Wyoming. During the interaction, the caller also incorrectly addressed the representative as (ma'am) RedFCU considers the claimed affiliation and conduct sufficiently concerning to warrant this administrative listing. The incident occurred on December 22, 2026. RedFCU contacted IONOS directly to verify the reported organization and phone number. IONOS Customer Service initially could not confirm the claimed affiliation and subsequently forwarded the report to its Security Team for further investigation. The listing remains in effect pending the outcome of that investigation.",
-      "date": "2026-12-22"
-    },
-    {
-      "type": "company",
-      "name": "novalabs",
-      "reason": "NovaLabs.top has been blacklisted following a review by Red Federal Code Union (RedFCU) concerning documented concerns involving its moderation practices, administrative conduct, public handling of disputes, and treatment of external inquiries. These concerns include the use of inappropriate and personally directed language in a suspension notice, conflicting public statements surrounding allegations of targeted harassment, acknowledged historical shortcomings in privacy and moderation practices, and the issuance of a moderation warning to a RedFCU representative for attempting to obtain Nova's account of a publicly discussed incident. RedFCU considers this combination of documented conduct and unresolved concerns inconsistent with the standards of professionalism, accountability, transparency, and responsible administration expected of organizations associated with RedFCU.",
-      "date": "2026-12-19"
     }
   ]
 }
-
