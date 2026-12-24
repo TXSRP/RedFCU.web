@@ -3,6 +3,12 @@
   "entries": [
     {
       "type": "user",
+      "name": "𝖪𝗐𝗍𝗀Δ𝗆",
+      "reason": "This individual has been placed on the RedFCU User Blacklist following concerns regarding personal account security and organizational trust.\n\nDuring a discussion concerning their Minecraft SMP, the individual requested another person's Microsoft account email and password to conduct testing.\n\nRegardless of the stated purpose, RedFCU considers requesting personal login credentials inappropriate. Account credentials should remain private, and alternative testing methods should be considered.\n\nWhile RedFCU has not established that the individual attempted unauthorized account access, this incident raised concerns regarding their judgment and respect for personal security boundaries.\n\nThis blacklist applies exclusively to the individual, not their Minecraft server or its members. Access to RedFCU services has been restricted indefinitely, subject to administrative review.",
+      "date": "2026-12-24"
+    },
+    {
+      "type": "user",
       "name": "Nyu",
       "reason": "This individual was placed on the RedFCU User Blacklist following concerns regarding their conduct as the owner of Disorders & Mental Health Help/Assistance.\n\nRedFCU reviewed an incident involving a member whose mental health experiences were being questioned. The owner created a listed channel titled “faking incident moka or anyone else involved.”\n\nThe affected member reported continued accusations, unwanted involvement of their friends, and emotional distress.\n\nRedFCU considers the owner's decision to designate the channel in this manner inappropriate for a mental health assistance community. Sensitive matters should be handled with discretion, neutrality, and consideration for those affected.\n\nAlthough the evidence does not establish that the owner accused the member of fabrication, their administrative decisions raise concerns regarding their judgment.\n\nThis blacklist applies exclusively to the server owner, not the server, its staff, or its members.",
       "date": "2026-12-23"
@@ -21,3 +27,4 @@
     }
   ]
 }
+
