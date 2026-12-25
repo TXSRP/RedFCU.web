@@ -46,13 +46,14 @@
       "6. A long, unique code is the only kind worth using, because this file is public and the value can be attacked offline. Generated codes are six words plus four digits."
     ],
     "howToBlacklist": [
-      "Only an account with role admin or owner can manage the public blacklist. A listing restricts the listed user or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
+      "Only an account with role admin or owner can manage the public blacklist. A Blacklisted or Pending listing restricts the listed user or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information.",
       "1. Sign in as an admin or owner and open \"Blacklisted users and companies\". The panel loads the published assets/data/blacklist.json automatically, or use \"Load blacklist.json from disk\" if the page is open from disk.",
-      "2. Choose User or Company, pick the date listed, and enter only the public username or company name. Pick a preset reason if it fits, edit the wording as needed, and add any details needed for a short factual reason.",
-      "3. Press \"Add to list\". The working list marks new entries and shows whether it matches the published file or has unpublished changes. Unpublished changes are kept in this browser only until you publish them.",
-      "4. Press \"Download blacklist.json\", replace assets/data/blacklist.json in the repository with the downloaded file, and commit it. \"Copy JSON\" copies the same list without the _help text. \"Reset to published list\" stays disabled until there are unpublished changes.",
-      "5. To remove an entry, press Remove beside it and download the updated file. \"Reset to published list\" discards unpublished changes in this browser.",
-      "6. The public page blacklist.html reads assets/data/blacklist.json and shows only the type, public name, reason, and date listed."
+      "2. Choose User or Company, choose a status (Blacklisted, Pending, or Blacklist Revoked), pick the date listed, and enter only the public username or company name. Pick a preset reason if it fits, edit the wording as needed, and add any details needed for a short factual reason.",
+      "3. Blacklisted means the restriction is in effect. Pending means the listing is under staff review and the restriction remains in effect until changed. Blacklist Revoked means the listing stays on the public page with revoked status and the restriction is lifted.",
+      "4. Press \"Add to list\". The working list marks new entries and shows whether it matches the published file or has unpublished changes. Unpublished changes, including status-only edits, are kept in this browser only until you publish them.",
+      "5. Press \"Download blacklist.json\", replace assets/data/blacklist.json in the repository with the downloaded file, and commit it. \"Copy JSON\" copies the same list without the _help text. \"Reset to published list\" stays disabled until there are unpublished changes.",
+      "6. To change a status, reason, or date, remove the existing entry, add it again with the new values, and download the updated file. \"Reset to published list\" discards unpublished changes in this browser.",
+      "7. The public page blacklist.html reads assets/data/blacklist.json and shows only the type, public name, status, reason, and date listed. A missing or unrecognised status defaults to Blacklisted so older files keep working."
     ],
     "howToWithdrawAVerification": [
       "A badge that has already been sent cannot be deleted or recalled. Withdrawal ends the permission to use it and makes the verification ID invalid.",

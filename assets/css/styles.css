@@ -1669,6 +1669,7 @@ html:not(.ready) .site-nav ul {
 .social-card h3 {
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
 .social-card p {
@@ -5026,6 +5027,13 @@ body.staff-open {
   box-shadow: var(--shadow);
 }
 
+.blacklist-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
 .blacklist-loading {
   margin: 0;
   color: var(--muted);
@@ -5087,6 +5095,47 @@ body.staff-open {
   border-color: var(--border-strong);
   background: var(--surface-2);
   color: var(--link);
+}
+
+.blacklist-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.blacklist-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.blacklist-status-blacklisted {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.blacklist-status-pending {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.blacklist-status-revoked {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
 }
 
 .blacklist-date {
@@ -5298,6 +5347,40 @@ body.staff-open {
   border-color: var(--border-strong);
   background: var(--surface-2);
   color: var(--link);
+}
+
+.staff-blacklist-status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.staff-blacklist-status-tag.is-blacklisted {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+.staff-blacklist-status-tag.is-pending {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.staff-blacklist-status-tag.is-revoked {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-ink);
 }
 
 .staff-blacklist-flag {

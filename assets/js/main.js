@@ -202,6 +202,21 @@
 
   var changelogEntries = [
     {
+      date: "2026-12-23",
+      label: "December 23, 2026",
+      text: "Added four company email addresses for general support and licensing, support and applications, programs and appeals, and human resources, with routing rules on the Socials, Community & Support, Privacy, and Licensing pages."
+    },
+    {
+      date: "2026-12-23",
+      label: "December 23, 2026",
+      text: "Added dedicated indexed information pages for all six closed Temporary Program Applications (TPAs): Community Hosting, Early Access, Community Events, Accessibility Review, Localization Help, and Community Moderation Help. Closed application addresses now redirect to the matching Programs card."
+    },
+    {
+      date: "2026-12-23",
+      label: "December 23, 2026",
+      text: "Added three Blacklist statuses (Blacklisted, Pending, and Blacklist Revoked), status badges and filters on the public Blacklist page, staff status controls, and updated Blacklist appeals to use appeals-programs@red-federal-code-union.com with no Discord or Yapin ticket and a single email."
+    },
+    {
       date: "2026-12-21",
       label: "December 21, 2026",
       text: "Closed Temporary Program Application (TPA) pages now automatically return to the Programs page while closed, including the Community Hosting page."

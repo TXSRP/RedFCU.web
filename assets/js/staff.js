@@ -1015,7 +1015,7 @@
 
     '    <details class="staff-details" data-staff-blacklist>',
     '      <summary>Blacklisted users and companies <span class="staff-summary-badge" data-blacklist-summary hidden>Unpublished</span></summary>',
-    "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, a reason, and the date it was listed. A listing limits the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
+    "      <p>Admin and owner only. Add a user or company to the public list at <code>assets/data/blacklist.json</code>. Each entry shows only a public username or company name, its status (Blacklisted, Pending, or Blacklist Revoked), a reason, and the date it was listed. Blacklisted means the restriction is in effect. Pending means the listing is under staff review and the restriction remains in effect until changed. Blacklist Revoked means the listing is kept on the public page with revoked status and the restriction is lifted. A Blacklisted or Pending listing limits the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. It is not a legal finding. Never add private information such as legal names, addresses, phone numbers, IP addresses, ID numbers, or other personal details.</p>",
     '      <div class="staff-grid">',
     '        <div class="staff-field">',
     '          <label for="staff-blacklist-type">Type</label>',
@@ -1025,10 +1025,21 @@
     "          </select>",
     "        </div>",
     '        <div class="staff-field">',
+    '          <label for="staff-blacklist-entry-status">Status</label>',
+    '          <select id="staff-blacklist-entry-status" data-blacklist-entry-status>',
+    '            <option value="Blacklisted">Blacklisted</option>',
+    '            <option value="Pending">Pending</option>',
+    '            <option value="Blacklist Revoked">Blacklist Revoked</option>',
+    "          </select>",
+    "        </div>",
+    "      </div>",
+    '      <div class="staff-grid">',
+    '        <div class="staff-field">',
     '          <label for="staff-blacklist-date">Date listed</label>',
     '          <input id="staff-blacklist-date" data-blacklist-date type="date">',
     "        </div>",
     "      </div>",
+    '      <p class="staff-field-note">Status is published with the listing. Change an existing entry by removing it from the working list and adding it again with the new status, reason, or date. A status-only change counts as unpublished until you download and publish blacklist.json.</p>',
     '      <div class="staff-field">',
     '        <div class="staff-field-head">',
     '          <label for="staff-blacklist-name" data-blacklist-name-label>Public username</label>',
@@ -1077,7 +1088,7 @@
 
     '    <details class="staff-details" data-staff-appeal>',
     "      <summary>Review a blacklist appeal</summary>",
-    "      <p>Admin and owner only. Choose the <code>.json</code> appeal file a listed person emailed to RedFCU. It is read in this browser and is never uploaded. The file is unsigned and self-reported, so confirm who sent the email and check the public evidence yourself. Never ask for private information such as physical addresses, phone numbers, IP addresses, identification numbers, last names, or middle names.</p>",
+    "      <p>Admin and owner only. Choose the <code>.json</code> appeal file a listed person emailed to <code>appeals-programs@red-federal-code-union.com</code>. It is read in this browser and is never uploaded. The file is unsigned and self-reported, so confirm who sent the email and check the public evidence yourself. Appeals do not require a RedFCU Discord or Yapin account; deny an appeal emailed after the person opened a Discord or Yapin ticket, and deny more than one appeal email. Never ask for or accept passwords, private messages, another person's private information, physical addresses, phone numbers, IP addresses, identification numbers, last names, or middle names.</p>",
     '      <div class="staff-actions">',
     '        <button class="btn btn-secondary" type="button" data-appeal-review-pick>Choose appeal file</button>',
     '        <input type="file" accept="application/json,.json" data-appeal-review-file hidden>',
@@ -1113,7 +1124,7 @@
     "          </div>",
     "        </div>",
     '        <p class="staff-field-note" data-appeal-review-nomatch hidden></p>',
-    "        <p class=\"staff-field-note\">Removing an entry changes only the working list in this browser. Download <code>blacklist.json</code> from the blacklist section and publish it to remove the listing for visitors. An appeal does not guarantee removal.</p>",
+    "        <p class=\"staff-field-note\">Removing an entry changes only the working list in this browser. To keep the public record with the restriction lifted, remove the entry and add it again with status <strong>Blacklist Revoked</strong> in the blacklist section; use <strong>Pending</strong> while a listing is under review. Download <code>blacklist.json</code> from the blacklist section and publish it to update visitors. An appeal does not guarantee removal, change, or revocation.</p>",
     '        <div class="staff-actions">',
     '          <button class="staff-linkbtn" type="button" data-appeal-review-clear>Close appeal</button>',
     "        </div>",
@@ -1337,6 +1348,7 @@
       linksPick: layer.querySelector("[data-links-pick]"),
       linksFile: layer.querySelector("[data-links-file]"),
       blacklistType: layer.querySelector("[data-blacklist-type]"),
+      blacklistEntryStatus: layer.querySelector("[data-blacklist-entry-status]"),
       blacklistDate: layer.querySelector("[data-blacklist-date]"),
       blacklistName: layer.querySelector("[data-blacklist-name]"),
       blacklistNameLabel: layer.querySelector("[data-blacklist-name-label]"),
@@ -4143,13 +4155,37 @@
 
   var BLACKLIST_TYPES = { user: "User", company: "Company" };
 
+  var BLACKLIST_STATUSES = {
+    Blacklisted: "blacklisted",
+    Pending: "pending",
+    "Blacklist Revoked": "revoked"
+  };
+
+  function normaliseBlacklistStatus(value) {
+    var text = String(value == null ? "" : value).trim().toLowerCase().replace(/\s+/g, " ");
+
+    if (text === "pending") {
+      return "Pending";
+    }
+
+    if (text === "blacklist revoked" || text === "revoked") {
+      return "Blacklist Revoked";
+    }
+
+    return "Blacklisted";
+  }
+
+  function blacklistStatusClass(status) {
+    return BLACKLIST_STATUSES[normaliseBlacklistStatus(status)] || "blacklisted";
+  }
+
   var APPEAL_TYPE = "redfcu.blacklist-appeal";
 
   var APPEAL_CONFIRM_LABELS = [
     ["accurate", "Information is accurate and complete"],
     ["publicInfo", "No private information about anyone was included"],
-    ["mayDecline", "Understands an appeal does not guarantee removal"],
-    ["sendByEmail", "Understands the page sends nothing and the appeal must be emailed"]
+    ["mayDecline", "Understands an appeal does not guarantee removal, change, or revocation"],
+    ["sendByEmail", "Understands the page sends nothing, the appeal must be emailed once, and no Discord or Yapin ticket may be opened"]
   ];
 
   var BLACKLIST_PRESETS = {
@@ -4224,14 +4260,17 @@
   };
 
   var BLACKLIST_HELP =
-    "This file is the public list of blacklisted users and companies shown on blacklist.html. " +
-    "Each entry has type ('user' or 'company'), name (public username or company name), reason, " +
-    "and date (YYYY-MM-DD). A listing restricts the person or company from every program " +
-    "RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers only. Only public usernames and " +
-    "company names belong here, along with a short factual reason. Staff can choose a preset reason in the panel and " +
-    "edit it before adding an entry. Never add legal names, addresses, phone numbers, IP addresses, " +
-    "identification numbers, or other private information. The staff panel (Left Alt + F2) writes " +
-    "a copy of this file for you.";
+    "This file is the public list of users and companies with a blacklist status shown on blacklist.html. " +
+    "Each entry has type ('user' or 'company'), name (public username or company name), status ('Blacklisted', " +
+    "'Pending', or 'Blacklist Revoked'), reason, and date (YYYY-MM-DD). Blacklisted means the restriction is in effect. " +
+    "Pending means the listing is under staff review and the restriction remains in effect until changed. " +
+    "Blacklist Revoked means the listing is kept on the public page with revoked status and the restriction is lifted. " +
+    "A missing or unrecognised status defaults to Blacklisted for backward compatibility. A Blacklisted or Pending " +
+    "listing restricts the person or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, " +
+    "and other support servers only. Only public usernames and company names belong here, along with status and a short " +
+    "factual reason. Staff can choose a preset reason in the panel and edit it before adding an entry. Never add legal " +
+    "names, addresses, phone numbers, IP addresses, identification numbers, or other private information. The staff " +
+    "panel (Left Alt + F2) writes a copy of this file for you.";
 
   function cleanListText(value) {
     return String(value == null ? "" : value)
@@ -4258,6 +4297,7 @@
       var name = cleanListText(item.name).replace(/\s+/g, " ");
       var reason = cleanListText(item.reason);
       var date = String(item.date || "").trim();
+      var status = normaliseBlacklistStatus(item.status);
 
       if (!BLACKLIST_TYPES[type] || !name || !reason || !isRealDate(date)) {
         continue;
@@ -4266,6 +4306,7 @@
       out.push({
         type: type,
         name: name.slice(0, 80),
+        status: status,
         reason: reason.slice(0, 1000),
         date: date
       });
@@ -4310,6 +4351,7 @@
       return {
         type: entry.type,
         name: entry.name,
+        status: normaliseBlacklistStatus(entry.status),
         reason: entry.reason,
         date: entry.date
       };
@@ -4321,7 +4363,15 @@
   }
 
   function blacklistSignature(entry) {
-    return blacklistKey(entry) + "|" + entry.reason + "|" + entry.date;
+    return (
+      blacklistKey(entry) +
+      "|" +
+      normaliseBlacklistStatus(entry.status) +
+      "|" +
+      entry.reason +
+      "|" +
+      entry.date
+    );
   }
 
   function publishedEntryFor(entry) {
@@ -4561,12 +4611,15 @@
 
     [
       ui.blacklistType,
+      ui.blacklistEntryStatus,
       ui.blacklistDate,
       ui.blacklistName,
       ui.blacklistReason,
       ui.blacklistPreset
     ].forEach(function (field) {
-      field.disabled = !enabled;
+      if (field) {
+        field.disabled = !enabled;
+      }
     });
 
     ui.blacklistAdd.disabled = !enabled;
@@ -4603,11 +4656,17 @@
       tag.className = "staff-blacklist-tag staff-blacklist-tag-" + entry.type;
       tag.textContent = BLACKLIST_TYPES[entry.type];
 
+      var statusTag = document.createElement("span");
+      statusTag.className =
+        "staff-blacklist-status-tag is-" + blacklistStatusClass(entry.status);
+      statusTag.textContent = normaliseBlacklistStatus(entry.status);
+
       var meta = document.createElement("span");
       meta.className = "staff-blacklist-meta";
       meta.textContent = "Listed " + formatDate(entry.date);
 
       head.appendChild(tag);
+      head.appendChild(statusTag);
       head.appendChild(meta);
 
       var published = publishedEntryFor(entry);
@@ -4724,6 +4783,10 @@
     renderBlacklistPresets(ui.blacklistType.value);
     updateBlacklistCounters();
 
+    if (ui.blacklistEntryStatus && !ui.blacklistEntryStatus.value) {
+      ui.blacklistEntryStatus.value = "Blacklisted";
+    }
+
     var account = signedInAccount();
 
     if (!rankOf(account).blacklist) {
@@ -4764,6 +4827,9 @@
     ui.blacklistName.value = "";
     ui.blacklistReason.value = "";
     ui.blacklistPreset.value = "";
+    if (ui.blacklistEntryStatus) {
+      ui.blacklistEntryStatus.value = "Blacklisted";
+    }
     updateBlacklistCounters();
     setMessage(ui.blacklistMsg, "");
     syncBlacklistControls();
@@ -4853,9 +4919,14 @@
       }
     }
 
+    var status = ui.blacklistEntryStatus
+      ? normaliseBlacklistStatus(ui.blacklistEntryStatus.value)
+      : "Blacklisted";
+
     blacklistEntries.push({
       type: type,
       name: name,
+      status: status,
       reason: reason,
       date: date
     });
@@ -4863,6 +4934,9 @@
     ui.blacklistName.value = "";
     ui.blacklistReason.value = "";
     ui.blacklistPreset.value = "";
+    if (ui.blacklistEntryStatus) {
+      ui.blacklistEntryStatus.value = "Blacklisted";
+    }
     updateBlacklistCounters();
     setMessage(
       ui.blacklistMsg,
@@ -5186,7 +5260,9 @@
         ? BLACKLIST_TYPES[match.type] +
           " \"" +
           match.name +
-          "\" - listed " +
+          "\" - " +
+          normaliseBlacklistStatus(match.status) +
+          ", listed " +
           formatDate(match.date) +
           ". Reason: " +
           match.reason
@@ -5578,6 +5654,12 @@
       updateBlacklistFieldLabels();
       renderBlacklistPresets(ui.blacklistType.value);
     });
+
+    if (ui.blacklistEntryStatus) {
+      ui.blacklistEntryStatus.addEventListener("change", function () {
+        updateBlacklistStatus();
+      });
+    }
 
     ui.blacklistPreset.addEventListener("change", handleBlacklistPreset);
     ui.blacklistName.addEventListener("input", updateBlacklistCounters);

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blacklisted Users &amp; Companies - RedFCU</title>
-  <meta name="description" content="The public RedFCU blacklist of users and companies restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Each listing shows only a public username or company name, the reason, and the date listed. Listed users can build an appeal file in the browser and email it to staff.">
+  <meta name="description" content="The public RedFCU blacklist of users and companies with one of three statuses: Blacklisted, Pending, or Blacklist Revoked. Each listing shows only a public username or company name, status, reason, and date listed. Listed users can build an appeal file in the browser and email it once to appeals-programs@red-federal-code-union.com.">
   <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RedFCU">
   <meta property="og:title" content="Blacklisted Users &amp; Companies - RedFCU">
-  <meta property="og:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed, plus a local appeal form.">
+  <meta property="og:description" content="Users and companies with statuses Blacklisted, Pending, or Blacklist Revoked, with only a public name, status, reason, and date listed, plus a local appeal form.">
   <meta property="og:url" content="https://www.red-federal-code-union.com/blacklist.html">
   <meta property="og:image" content="https://www.red-federal-code-union.com/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,19 +18,19 @@
   <meta property="og:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Blacklisted Users &amp; Companies - RedFCU">
-  <meta name="twitter:description" content="Users and companies restricted from every program RedFCU operates and from RedFCU-owned support servers, with only a public name, reason, and date listed, plus a local appeal form.">
+  <meta name="twitter:description" content="Users and companies with statuses Blacklisted, Pending, or Blacklist Revoked, with only a public name, status, reason, and date listed, plus a local appeal form.">
   <meta name="twitter:image" content="https://www.red-federal-code-union.com/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="RedFCU card with the Red Federal Code Union emblem and the words AI-assisted development inside the Unity Editor">
   <link rel="canonical" href="https://www.red-federal-code-union.com/blacklist.html">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221c">
-  <script src="assets/js/theme.js?v=20261221c"></script>
-  <script src="assets/js/main.js?v=20261221c" defer></script>
-  <script src="assets/js/staff.js?v=20261221c" defer></script>
-  <script src="assets/js/blacklist.js?v=20261221c" defer></script>
-  <script src="assets/js/appeal.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261223a">
+  <script src="assets/js/theme.js?v=20261223a"></script>
+  <script src="assets/js/main.js?v=20261223a" defer></script>
+  <script src="assets/js/staff.js?v=20261223a" defer></script>
+  <script src="assets/js/blacklist.js?v=20261223a" defer></script>
+  <script src="assets/js/appeal.js?v=20261223a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,7 +97,7 @@
       <div class="container">
         <p class="kicker">Blacklist</p>
         <h1>Blacklisted users &amp; companies</h1>
-        <p class="lede">Users and companies on this list are restricted from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Each listing shows only a public username or company name, the reason, and the date it was listed.</p>
+        <p class="lede">Users and companies on this list have a status of Blacklisted, Pending, or Blacklist Revoked. A Blacklisted or Pending listing restricts the user or company from every program RedFCU operates and from RedFCU-owned Discord, Yapin, and other support servers. Each listing shows only a public username or company name, status, reason, and the date it was listed.</p>
       </div>
     </div>
 
@@ -113,6 +113,7 @@
           <div>
             <h2>What a listing means</h2>
             <p>A listing is an administrative decision by RedFCU. It limits the listed user or company from taking part in every program RedFCU operates and from using RedFCU-owned Discord, Yapin, and other support servers only.</p>
+            <p><strong>Blacklisted</strong> means the restriction is in effect. <strong>Pending</strong> means the listing is under staff review and the restriction remains in effect until staff change it. <strong>Blacklist Revoked</strong> means the listing is retained on the public page with revoked status and the restriction is lifted.</p>
             <p>It is not a legal finding, criminal record, fraud report, or government action. A listing does not by itself withdraw a verification badge or change a verification ID; badge withdrawal is handled separately.</p>
           </div>
         </div>
@@ -132,14 +133,22 @@
                 <circle cx="10.7" cy="10.7" r="6"></circle>
                 <path d="m15.2 15.2 4.6 4.6"></path>
               </svg>
-              <label class="sr-only" for="blacklist-search">Search the blacklist by name or reason</label>
-              <input id="blacklist-search" type="search" placeholder="Search by name or reason&hellip;" autocomplete="off" spellcheck="false" data-blacklist-search>
+              <label class="sr-only" for="blacklist-search">Search the blacklist by name, reason, or status</label>
+              <input id="blacklist-search" type="search" placeholder="Search by name, reason, or status&hellip;" autocomplete="off" spellcheck="false" data-blacklist-search>
             </div>
 
-            <div class="emoji-filters" role="group" aria-label="Filter listings by type">
-              <button class="emoji-chip is-active" type="button" data-blacklist-filter="all" aria-pressed="true">All</button>
-              <button class="emoji-chip" type="button" data-blacklist-filter="user" aria-pressed="false">Users</button>
-              <button class="emoji-chip" type="button" data-blacklist-filter="company" aria-pressed="false">Companies</button>
+            <div class="blacklist-filter-row">
+              <div class="emoji-filters" role="group" aria-label="Filter listings by type">
+                <button class="emoji-chip is-active" type="button" data-blacklist-filter="all" aria-pressed="true">All types</button>
+                <button class="emoji-chip" type="button" data-blacklist-filter="user" aria-pressed="false">Users</button>
+                <button class="emoji-chip" type="button" data-blacklist-filter="company" aria-pressed="false">Companies</button>
+              </div>
+              <div class="emoji-filters" role="group" aria-label="Filter listings by status">
+                <button class="emoji-chip is-active" type="button" data-blacklist-status-filter="all" aria-pressed="true">All statuses</button>
+                <button class="emoji-chip" type="button" data-blacklist-status-filter="blacklisted" aria-pressed="false">Blacklisted</button>
+                <button class="emoji-chip" type="button" data-blacklist-status-filter="pending" aria-pressed="false">Pending</button>
+                <button class="emoji-chip" type="button" data-blacklist-status-filter="revoked" aria-pressed="false">Blacklist Revoked</button>
+              </div>
             </div>
           </div>
 
@@ -164,7 +173,7 @@
           <div class="blacklist-empty" data-blacklist-noresults hidden>
             <p class="kicker">No matches</p>
             <h2>No listings match that search</h2>
-            <p>Try a different name, a shorter search, or <button class="emoji-link-btn" type="button" data-blacklist-reset>show all listings</button>.</p>
+            <p>Try a different name, reason, or status, or <button class="emoji-link-btn" type="button" data-blacklist-reset>show all listings</button>.</p>
           </div>
 
           <ul class="blacklist-grid" data-blacklist-list hidden></ul>
@@ -210,14 +219,14 @@
                 <li>Staff decide whether the behaviour meets the listing criteria. A report may lead to a listing, no listing, or a later change to an existing listing.</li>
                 <li>A listing is an administrative decision by RedFCU. It restricts participation in RedFCU programs and RedFCU-owned support servers only.</li>
                 <li>It is not a legal finding, criminal record, fraud report, or government action, and RedFCU cannot remove content from platforms it does not own.</li>
-                <li>If you are listed and want a review, use the <a href="#appeal">appeal form</a> below instead of the support servers. An appeal does not guarantee that a listing will be removed or changed.</li>
+                <li>If you are listed and want a review, use the <a href="#appeal">appeal section</a> below instead of the support servers. An appeal does not guarantee that a listing will be removed, changed, or revoked.</li>
               </ul>
             </article>
           </div>
 
           <div class="callout callout-warn">
             <h2>Where to send a report</h2>
-            <p>If you are reporting someone else, contact staff privately in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. Do not post private information in public channels. If you are on the blacklist and want to appeal, do not try to join those servers; use the <a href="#appeal">appeal form</a> below and email the file to staff instead. If someone is in immediate danger, contact local emergency services; RedFCU is not an emergency service or law-enforcement agency.</p>
+            <p>If you are reporting someone else, contact staff privately in the official <a href="https://discord.gg/Hj7wKR7rqj" target="_blank" rel="noopener">Discord support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a> or <a data-yapin-link href="https://yapin.gg/invite/CKgjRGCWEQ" target="_blank" rel="noopener">Yapin support server<span class="ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a>. Do not post private information in public channels. If you are on the blacklist and want to appeal, do not try to join those servers and do not open a Discord or Yapin ticket about the listing. Use the <a href="#appeal">appeal section</a> below and email the file once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a> instead. An appeal emailed after opening a ticket, or a second appeal email, will be denied. If someone is in immediate danger, contact local emergency services; RedFCU is not an emergency service or law-enforcement agency.</p>
           </div>
         </section>
 
@@ -227,19 +236,19 @@
               <p class="kicker">Appeals</p>
               <h2 id="appeal-title">Appeal a listing</h2>
             </div>
-            <p class="section-lede">If you are on the list, RedFCU's Discord and Yapin servers may not let you in, so do not use them to appeal. Build an appeal file in this browser, then email it to RedFCU staff yourself. This site sends nothing.</p>
+            <p class="section-lede">If you are on the list, RedFCU's Discord and Yapin servers may not let you in, so do not use them to appeal. Build an appeal file in this browser, then email it once to RedFCU staff yourself. No RedFCU Discord or Yapin account is needed. This site sends nothing.</p>
           </div>
 
           <div class="callout callout-warn">
             <h2>Use email, not the support servers</h2>
-            <p>Email your appeal to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a> with the downloaded appeal JSON file attached. You do not need a RedFCU Discord or Yapin account, and you should not ask someone else to post it for you. An appeal does not guarantee that a listing will be removed or changed.</p>
+            <p>Email your appeal once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a> with the downloaded appeal JSON file attached. You do not need a RedFCU Discord or Yapin account, and you should not ask someone else to post it for you. Do not open a Discord or Yapin ticket about the listing: an appeal emailed after a ticket is opened will be denied. Send only one appeal email; emailing more than once will be denied. Never send passwords, private messages, another person's private information, or the private records listed on this page. An appeal does not guarantee that a listing will be removed, changed, or revoked.</p>
           </div>
 
           <ol class="flow">
             <li class="flow-item">
               <span class="flow-num" aria-hidden="true">1</span>
               <h3>Fill out the appeal form</h3>
-              <p>Use only public names and public links. Never include private information about yourself or anyone else.</p>
+              <p>Use only public names and public links. Never include passwords, private messages, another person's private information, or private records such as addresses, phone numbers, IP addresses, or identification numbers.</p>
             </li>
             <li class="flow-item">
               <span class="flow-num" aria-hidden="true">2</span>
@@ -248,8 +257,13 @@
             </li>
             <li class="flow-item">
               <span class="flow-num" aria-hidden="true">3</span>
-              <h3>Email it to staff</h3>
-              <p>Send the file from an email address where staff can reply. Attach the JSON, or paste its contents if you cannot attach a file.</p>
+              <h3>Email it once</h3>
+              <p>Send one email from an address where staff can reply to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a>. Attach the JSON, or paste its contents if you cannot attach a file.</p>
+            </li>
+            <li class="flow-item">
+              <span class="flow-num" aria-hidden="true">4</span>
+              <h3>Do not open a ticket or email again</h3>
+              <p>Appeals are handled by email only. Opening a RedFCU Discord or Yapin ticket about the listing, or sending more than one appeal email, will result in the appeal being denied.</p>
             </li>
           </ol>
 
@@ -309,7 +323,7 @@
                   <div class="form-field">
                     <label for="appeal-reason">Why should staff review the listing? <span class="req-mark" aria-hidden="true">*</span></label>
                     <textarea id="appeal-reason" name="reason" rows="6" maxlength="3000" aria-describedby="appeal-reason-hint appeal-reason-error"></textarea>
-                    <p class="form-hint" id="appeal-reason-hint">Explain what happened or what is wrong with the listing. Stick to facts, dates, and public links. Do not include private information about anyone.</p>
+                    <p class="form-hint" id="appeal-reason-hint">Explain what happened or what is wrong with the listing. Stick to facts, dates, and public links. Do not include passwords, private messages, another person's private information, or private records about anyone.</p>
                     <p class="form-hint form-count"><span data-count-for="appeal-reason">0</span> / 3000</p>
                     <p class="form-error" id="appeal-reason-error" data-error-for="appeal-reason"></p>
                   </div>
@@ -317,7 +331,7 @@
                   <div class="form-field">
                     <label for="appeal-evidence">Public evidence links <span class="optional">Optional</span></label>
                     <textarea id="appeal-evidence" name="evidence" rows="4" maxlength="2000" aria-describedby="appeal-evidence-hint appeal-evidence-error"></textarea>
-                    <p class="form-hint" id="appeal-evidence-hint">One public link per line, each starting with https://. Up to ten links. Do not include private messages, personal information, or links that require a login.</p>
+                    <p class="form-hint" id="appeal-evidence-hint">One public link per line, each starting with https://. Up to ten links. Do not include passwords, private messages, personal information, or links that require a login.</p>
                     <p class="form-hint form-count"><span data-count-for="appeal-evidence">0</span> / 2000</p>
                     <p class="form-error" id="appeal-evidence-error" data-error-for="appeal-evidence"></p>
                   </div>
@@ -328,9 +342,9 @@
                   <p class="form-hint">All four confirmations are required.</p>
                   <div class="form-checks">
                     <label class="form-check"><input id="appeal-confirm-accurate" name="confirmAccurate" type="checkbox"> <span>The information I have given is accurate and complete to the best of my knowledge.</span></label>
-                    <label class="form-check"><input id="appeal-confirm-public" name="confirmPublicInfo" type="checkbox"> <span>I have not included anyone's private information, such as a physical address, phone number, IP address, identification number, last name, middle name, password, or private message.</span></label>
-                    <label class="form-check"><input id="appeal-confirm-decision" name="confirmDecision" type="checkbox"> <span>I understand an appeal does not guarantee that a listing will be removed or changed, and RedFCU may decline it.</span></label>
-                    <label class="form-check"><input id="appeal-confirm-email" name="confirmSendByEmail" type="checkbox"> <span>I understand this page sends nothing, and the appeal only reaches staff if I email the JSON file to RedFCU myself.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-public" name="confirmPublicInfo" type="checkbox"> <span>I have not included anyone's private information, such as a physical address, phone number, IP address, identification number, last name, middle name, password, private message, or another person's private information.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-decision" name="confirmDecision" type="checkbox"> <span>I understand an appeal does not guarantee that a listing will be removed, changed, or revoked, and RedFCU may decline it.</span></label>
+                    <label class="form-check"><input id="appeal-confirm-email" name="confirmSendByEmail" type="checkbox"> <span>I understand this page sends nothing, the appeal only reaches staff if I email the JSON file to RedFCU myself, I have not opened and will not open a Discord or Yapin ticket about this listing, and I will send only one appeal email.</span></label>
                   </div>
                   <p class="form-error" id="appeal-confirmations-error" data-error-for="appeal-confirmations-field"></p>
                 </fieldset>
@@ -349,14 +363,14 @@
                 <div>
                   <p class="kicker">File ready</p>
                   <h2 id="appeal-result-title">Your appeal file has been downloaded</h2>
-                  <p data-appeal-result-copy>The file is named <strong data-appeal-file></strong>. Nothing has been sent automatically. Email it to RedFCU staff from an address where you can receive a reply.</p>
+                  <p data-appeal-result-copy>The file is named <strong data-appeal-file></strong>. Nothing has been sent automatically. Email it once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a> from an address where you can receive a reply. Do not open a ticket or send a second email.</p>
                   <ol class="apply-result-steps">
-                    <li>Open your own email app and write to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. Use the email draft button below if you want the subject and message filled in.</li>
+                    <li>Open your own email app and write once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a>. Use the email draft button below if you want the subject and message filled in.</li>
                     <li>Attach the downloaded JSON file to the email. If you cannot attach files, use &ldquo;Copy JSON instead&rdquo; and paste the JSON into the email.</li>
-                    <li>Send the email yourself. Do not post the file publicly or send it to anyone claiming to be staff through another channel.</li>
+                    <li>Send the email once yourself. Do not post the file publicly, do not open a RedFCU Discord or Yapin ticket about the listing, do not email again, and do not send it to anyone claiming to be staff through another channel.</li>
                   </ol>
                   <div class="form-actions">
-                    <a class="btn btn-primary" data-appeal-mail href="mailto:CodePilot-Unity.AI@proton.me">Open email draft</a>
+                    <a class="btn btn-primary" data-appeal-mail href="mailto:appeals-programs@red-federal-code-union.com">Open email draft</a>
                     <button class="btn btn-secondary" type="button" data-appeal-again>Download again</button>
                     <button class="btn btn-secondary" type="button" data-appeal-copy>Copy JSON instead</button>
                   </div>
@@ -376,15 +390,19 @@
                   </div>
                   <div class="fact">
                     <dt>Account</dt>
-                    <dd>No RedFCU account, Discord account, or Yapin account is needed.</dd>
+                    <dd>No RedFCU account, Discord account, or Yapin account is needed. Do not open a Discord or Yapin ticket about the listing.</dd>
                   </div>
                   <div class="fact">
                     <dt>Submission</dt>
-                    <dd>A JSON file you email to staff yourself with the file attached.</dd>
+                    <dd>One email to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a> with the appeal JSON file attached. Examine the file before sending; nothing is sent by this page.</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Single email</dt>
+                    <dd>Send only once. Emailing more than once, or emailing after opening a Discord or Yapin ticket, will be denied.</dd>
                   </div>
                   <div class="fact">
                     <dt>Decision</dt>
-                    <dd>Manual review. The listing may stay, change, or be removed.</dd>
+                    <dd>Manual review. The listing may stay, change, be removed, or be marked Blacklist Revoked.</dd>
                   </div>
                 </dl>
               </div>
@@ -395,6 +413,7 @@
                   <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the listed public name and type match the public blacklist</li>
                   <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the appeal explains what is wrong with the listing</li>
                   <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the public evidence links support the appeal</li>
+                  <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the appeal was sent once by email without opening a Discord or Yapin ticket</li>
                   <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Whether the email comes from an address staff can reply to</li>
                 </ul>
                 <p class="apply-aside-note">Staff may ask follow-up questions by email. An appeal does not guarantee that a listing will be removed, and a decline does not have to be explained in detail.</p>
@@ -422,9 +441,9 @@
 
         <div class="block-note">
           <h2>Public names only</h2>
-          <p>RedFCU publishes only a public username or company name, the reason for the listing, and the date it was listed. No legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information is published on this page.</p>
+          <p>RedFCU publishes only a public username or company name, the status (Blacklisted, Pending, or Blacklist Revoked), the reason for the listing, and the date it was listed. No legal names, addresses, phone numbers, IP addresses, identification numbers, or other private information is published on this page.</p>
           <p>Entries are added and maintained by RedFCU staff. This page reads the public file <a href="assets/data/blacklist.json">assets/data/blacklist.json</a> and sends nothing.</p>
-          <p>If you are listed and want a review, use the <a href="#appeal">Blacklist appeal form</a> above. It builds an appeal JSON file in your browser that you email to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. You do not need to join the RedFCU Discord or Yapin servers to appeal, and an appeal does not guarantee that a listing will be removed. See all official channels on the <a href="socials.html">Socials page</a>.</p>
+          <p>If you are listed and want a review, use the <a href="#appeal">Blacklist appeal section</a> above. It builds an appeal JSON file in your browser that you email once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a>. You do not need to join the RedFCU Discord or Yapin servers to appeal, do not open a Discord or Yapin ticket about the listing, and send only one appeal email: an appeal after a ticket or more than one email will be denied. An appeal does not guarantee that a listing will be removed, changed, or revoked. See all official channels on the <a href="socials.html">Socials page</a>.</p>
         </div>
       </div>
     </div>

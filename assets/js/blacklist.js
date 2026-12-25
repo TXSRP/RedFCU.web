@@ -1,9 +1,10 @@
 /*
  * RedFCU website - Blacklisted users and companies page.
  *
- * Reads assets/data/blacklist.json and renders the public list with search
- * and type filters. Entries are inserted with textContent only, so names and
- * reasons are always treated as plain text. Nothing is sent anywhere.
+ * Reads assets/data/blacklist.json and renders the public list with search,
+ * type filters, and status filters. Entries are inserted with textContent
+ * only, so names, statuses, and reasons are always treated as plain text.
+ * Nothing is sent anywhere.
  */
 (function () {
   "use strict";
@@ -14,6 +15,12 @@
     "July", "August", "September", "October", "November", "December"
   ];
 
+  var STATUS_CLASS = {
+    "Blacklisted": "blacklisted",
+    "Pending": "pending",
+    "Blacklist Revoked": "revoked"
+  };
+
   var app = document.querySelector("[data-blacklist-app]");
 
   if (!app) {
@@ -23,6 +30,7 @@
   var toolbar = app.querySelector("[data-blacklist-toolbar]");
   var search = app.querySelector("[data-blacklist-search]");
   var filterButtons = app.querySelectorAll("[data-blacklist-filter]");
+  var statusButtons = app.querySelectorAll("[data-blacklist-status-filter]");
   var countNode = app.querySelector("[data-blacklist-count]");
   var loading = app.querySelector("[data-blacklist-loading]");
   var empty = app.querySelector("[data-blacklist-empty]");
@@ -35,12 +43,27 @@
 
   var entries = [];
   var activeFilter = "all";
+  var activeStatus = "all";
   var query = "";
 
   function cleanText(value) {
     return String(value == null ? "" : value)
       .replace(/\r\n?/g, "\n")
       .trim();
+  }
+
+  function normaliseStatus(value) {
+    var text = cleanText(value).toLowerCase().replace(/\s+/g, " ");
+
+    if (text === "pending") {
+      return "Pending";
+    }
+
+    if (text === "blacklist revoked" || text === "revoked") {
+      return "Blacklist Revoked";
+    }
+
+    return "Blacklisted";
   }
 
   function isRealDate(iso) {
@@ -90,6 +113,7 @@
       var name = cleanText(item.name).replace(/\s+/g, " ");
       var reason = cleanText(item.reason);
       var date = cleanText(item.date);
+      var status = normaliseStatus(item.status);
 
       if (type !== "user" && type !== "company") {
         continue;
@@ -102,6 +126,7 @@
       out.push({
         type: type,
         name: name.slice(0, 80),
+        status: status,
         reason: reason.slice(0, 1000),
         date: date
       });
@@ -135,13 +160,18 @@
         return false;
       }
 
+      if (activeStatus !== "all" && STATUS_CLASS[entry.status] !== activeStatus) {
+        return false;
+      }
+
       if (!needle) {
         return true;
       }
 
       return (
         entry.name.toLowerCase().indexOf(needle) !== -1 ||
-        entry.reason.toLowerCase().indexOf(needle) !== -1
+        entry.reason.toLowerCase().indexOf(needle) !== -1 ||
+        entry.status.toLowerCase().indexOf(needle) !== -1
       );
     });
   }
@@ -165,16 +195,25 @@
     var top = document.createElement("div");
     top.className = "blacklist-card-top";
 
+    var badges = document.createElement("div");
+    badges.className = "blacklist-badges";
+
     var tag = document.createElement("span");
     tag.className = "blacklist-tag blacklist-tag-" + entry.type;
     tag.textContent = entry.type === "company" ? "Company" : "User";
+
+    var state = document.createElement("span");
+    state.className = "blacklist-status blacklist-status-" + STATUS_CLASS[entry.status];
+    state.textContent = entry.status;
 
     var date = document.createElement("time");
     date.className = "blacklist-date";
     date.setAttribute("datetime", entry.date);
     date.textContent = formatDate(entry.date);
 
-    top.appendChild(tag);
+    badges.appendChild(tag);
+    badges.appendChild(state);
+    top.appendChild(badges);
     top.appendChild(date);
 
     var name = document.createElement("h3");
@@ -294,6 +333,17 @@
     }
   }
 
+  function setStatusFilter(next) {
+    activeStatus = next;
+
+    for (var i = 0; i < statusButtons.length; i += 1) {
+      var active =
+        statusButtons[i].getAttribute("data-blacklist-status-filter") === next;
+      statusButtons[i].classList.toggle("is-active", active);
+      statusButtons[i].setAttribute("aria-pressed", active ? "true" : "false");
+    }
+  }
+
   if (search) {
     search.addEventListener("input", function () {
       query = search.value;
@@ -308,6 +358,15 @@
     });
   }
 
+  for (var s = 0; s < statusButtons.length; s += 1) {
+    statusButtons[s].addEventListener("click", function (event) {
+      setStatusFilter(
+        event.currentTarget.getAttribute("data-blacklist-status-filter")
+      );
+      render();
+    });
+  }
+
   if (resetButton) {
     resetButton.addEventListener("click", function () {
       if (search) {
@@ -316,6 +375,7 @@
 
       query = "";
       setFilter("all");
+      setStatusFilter("all");
       render();
 
       if (search) {

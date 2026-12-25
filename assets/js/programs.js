@@ -67,7 +67,7 @@
       status: "closed",
       requirements: 9,
       summary: "For an approved Discord bot, software project, or community project that may later be hosted by RedFCU.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     },
     recommended: {
       name: "RedFCU Recommended",
@@ -140,7 +140,7 @@
       status: "closed",
       requirements: 8,
       summary: "For people who want to try upcoming RedFCU test builds before public release and send bug reports or feedback.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     },
     events: {
       name: "RedFCU Community Events",
@@ -148,7 +148,7 @@
       status: "closed",
       requirements: 9,
       summary: "For a community organizer who wants organizational and informational help with a public event, workshop, or showcase.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     },
     accessibility: {
       name: "RedFCU Accessibility Review",
@@ -156,7 +156,7 @@
       status: "closed",
       requirements: 9,
       summary: "For a project owner or maintainer who wants a manual review of accessibility barriers in a public website, tool, or documentation set.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     },
     localization: {
       name: "RedFCU Localization Help",
@@ -164,7 +164,7 @@
       status: "closed",
       requirements: 9,
       summary: "For a project maintainer or translation coordinator who wants help organizing public documentation translations.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     },
     moderation: {
       name: "RedFCU Community Moderation Help",
@@ -172,7 +172,7 @@
       status: "closed",
       requirements: 9,
       summary: "For a community owner or moderator who wants informational guidance on rules, reporting routes, and moderation roles.",
-      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. You can read the planned requirements on its card."
+      next: "This program is closed until further notice. No applications are being accepted and there is no form or email route. The program information page has the planned requirements."
     }
   };
 
@@ -256,8 +256,14 @@
       apply.href = program.apply;
       actions.appendChild(apply);
     }
-    var card = node("a", "btn btn-secondary", "Read the full card and requirements");
-    card.href = "#" + program.id;
+    var card = node(
+      "a",
+      "btn btn-secondary",
+      program.status === "closed"
+        ? "Read the program information page"
+        : "Read the full card and requirements"
+    );
+    card.href = program.status === "closed" ? program.id + ".html" : "#" + program.id;
     actions.appendChild(card);
     panel.appendChild(actions);
 

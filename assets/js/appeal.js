@@ -15,7 +15,7 @@
     return;
   }
 
-  var MAIL_TO = "CodePilot-Unity.AI@proton.me";
+  var MAIL_TO = "appeals-programs@red-federal-code-union.com";
   var resultPanel = document.querySelector("[data-appeal-result]");
   var errorBox = document.querySelector("[data-appeal-errors]");
   var errorCount = document.querySelector("[data-appeal-error-count]");
@@ -496,6 +496,8 @@
       "",
       "I built this appeal on the RedFCU Blacklist page. The JSON file is attached to this email. If the attachment is missing, I will paste the JSON into this email instead.",
       "",
+      "No RedFCU Discord or Yapin ticket has been opened about this listing. This is my only appeal email, and I understand that emailing after opening a ticket or emailing more than once will be denied.",
+      "",
       "Thank you."
     );
 
@@ -596,8 +598,8 @@
     setMessage(
       msg,
       started
-        ? "Appeal file created. Email it to CodePilot-Unity.AI@proton.me with the file attached."
-        : "Appeal file created in this browser. Copy the JSON instead and email it to staff.",
+        ? "Appeal file created. Email it once to appeals-programs@red-federal-code-union.com with the file attached. Do not open a Discord or Yapin ticket or send a second email."
+        : "Appeal file created in this browser. Copy the JSON instead and email it once to appeals-programs@red-federal-code-union.com. Do not open a Discord or Yapin ticket or send a second email.",
       true
     );
 
@@ -655,7 +657,7 @@
       function () {
         setMessage(
           resultMsg,
-          "JSON copied. Paste it into an email to CodePilot-Unity.AI@proton.me, or save it as a .json file and attach it.",
+          "JSON copied. Paste it into one email to appeals-programs@red-federal-code-union.com, or save it as a .json file and attach it. Do not open a Discord or Yapin ticket or send a second email.",
           true
         );
       },

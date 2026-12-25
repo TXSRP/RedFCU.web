@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy - RedFCU</title>
-  <meta name="description" content="How this website behaves: no analytics, no visitor accounts, no forms that send data, local-only application and blacklist appeal forms, and a few local preferences stored in the visitor's browser.">
+  <meta name="description" content="How this website behaves: no analytics, no visitor accounts, no forms that send data, local-only application and blacklist appeal forms, company email routing, and a few local preferences stored in the visitor's browser.">
   <meta name="theme-color" content="#080a10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta property="og:type" content="website">
@@ -25,10 +25,10 @@
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="assets/img/red-fcu-logo-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221c">
-  <script src="assets/js/theme.js?v=20261221c"></script>
-  <script src="assets/js/main.js?v=20261221c" defer></script>
-  <script src="assets/js/staff.js?v=20261221c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261223a">
+  <script src="assets/js/theme.js?v=20261223a"></script>
+  <script src="assets/js/main.js?v=20261223a" defer></script>
+  <script src="assets/js/staff.js?v=20261223a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -106,7 +106,7 @@
           <ul>
             <li>No analytics, advertising, or tracking scripts.</li>
             <li>No visitor accounts and no sign-in service. The hidden staff panel described below compares a typed name with a public list of project accounts on this site, and never contacts Discord.</li>
-            <li>No forms that send information anywhere. The Verified Creator, Verified Project, Verified Community, and Verified Bot application forms and the Blacklist appeal form build downloadable JSON files in your browser. The appeal form can also open a draft in your own email app. The staff panel's fields stay in your browser.</li>
+            <li>No forms that send information anywhere. The Verified Creator, Verified Project, Verified Community, and Verified Bot application forms and the Blacklist appeal form build downloadable JSON files in your browser. The appeal form can also open a draft in your own email app. Company email links open your own email app and send nothing from this website. The staff panel's fields stay in your browser.</li>
             <li>No cookies.</li>
             <li>No third-party fonts, embeds, or external scripts.</li>
             <li>No backend, database, or server-side code.</li>
@@ -125,20 +125,20 @@
             <li><code>redfcu-staff</code> - written only if a staff member unlocks the hidden staff panel. It holds the account name and an expiry time, so the panel does not ask again on that browser for twelve hours.</li>
             <li><code>redfcu-release-draft</code> - written only if a staff member previews an edited release. It holds the version, date, package name, and size being previewed.</li>
             <li><code>redfcu-links-draft</code> - written only if a staff member previews a different Yapin invite choice. It holds the chosen true/false setting.</li>
-            <li><code>redfcu-blacklist-draft</code> - written only if a staff member edits the blacklist working copy. It holds the unpublished list entries.</li>
+            <li><code>redfcu-blacklist-draft</code> - written only if a staff member edits the blacklist working copy. It holds the unpublished list entries, including status values.</li>
           </ul>
           <p>These are not cookies, and no other site or service reads them. Clearing site data removes them. If storage is blocked, the panel still works but forgets the preview when the page reloads.</p>
 
           <h2>Verified Creator, Verified Project, Verified Community, and Verified Bot applications</h2>
           <p>The Verified Creator, Verified Project, Verified Community, and Verified Bot application forms do not submit to a server. Each one checks your answers in your browser and creates a JSON file that you download. The file contains what you typed, the date, and the confirmations you selected. It stays on your device until you choose to send it to a staff member.</p>
-          <p>This website does not receive, store, or publish the file. If you send it through Discord or another service, that service's privacy terms cover the message and any attachment. A staff member reads the file in their browser; the site keeps no copy and has no database of applications.</p>
+          <p>This website does not receive, store, or publish the file. If you send it through Discord, Yapin, email, or another service, that service's privacy terms cover the message and any attachment. A staff member reads the file in their browser; the site keeps no copy and has no database of applications. The program routes and company email addresses are listed on the <a href="socials.html">Socials page</a> and the <a href="community.html">Community &amp; Support page</a>.</p>
           <p>If an application is accepted, staff prepare a verification ID and a message, and send you the RedFCU badge image for that program. The badge artwork is made by RedFCU; the review tool does not generate it. None of these programs publishes an application or a public directory entry on this website.</p>
           <p>If a verification is later withdrawn, staff generate a withdrawal message in the same browser tool. The site does not store the message or a revocation list. A badge that has already been sent cannot be deleted; withdrawal ends the permission to use it.</p>
 
           <h2>Blacklist appeals</h2>
-          <p>The Blacklist page includes an appeal form for people who are listed and cannot use RedFCU's Discord or Yapin servers. The form checks your answers in your browser and builds an appeal JSON file that you download or copy. It does not send, save, or upload anything by itself. The file contains the listing details you entered, your reason, optional public evidence links, and the confirmations you selected.</p>
-          <p>To reach staff, you email the file yourself to <a href="mailto:CodePilot-Unity.AI@proton.me">CodePilot-Unity.AI@proton.me</a>. The page can open a draft in your own email app with the address, subject, and message filled in, but nothing is sent until you attach the file and press send in your email app. Your email provider handles the message and attachment under its own terms. This website does not receive, store, or publish the appeal, and it keeps no copy and has no database of appeals.</p>
-          <p>Staff read an appeal file in their browser using the hidden panel. The file is not uploaded, and the site stores no appeal. The tool can match the appeal's listing type and public name against the staff member's working blacklist copy and offer to remove a matching entry from that working list. Nothing changes for visitors until the staff member downloads <code>blacklist.json</code> and publishes it.</p>
+          <p>The Blacklist page includes an appeal form for people who are listed and cannot use RedFCU's Discord or Yapin servers. No RedFCU Discord or Yapin account is needed to appeal, and an appellant must not open a Discord or Yapin ticket about the listing. The form checks your answers in your browser and builds an appeal JSON file that you download or copy. It does not send, save, or upload anything by itself. The file contains the listing details you entered, your reason, optional public evidence links, and the confirmations you selected. It never asks for passwords, private messages, another person's private information, physical addresses, phone numbers, IP addresses, identification numbers, last names, or middle names.</p>
+          <p>To reach staff, you email the file yourself once to <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a>. The page can open a draft in your own email app with the address, subject, and message filled in, but nothing is sent until you attach the file and press send in your email app. Send only one appeal email; emailing more than once, or emailing after opening a Discord or Yapin ticket, will be denied. Your email provider handles the message and attachment under its own terms. This website does not receive, store, or publish the appeal, and it keeps no copy and has no database of appeals.</p>
+          <p>Staff read an appeal file in their browser using the hidden panel. The file is not uploaded, and the site stores no appeal. The tool can match the appeal's listing type and public name against the staff member's working blacklist copy, show its status, and offer to remove a matching entry from that working list. Staff can also record a status of Blacklisted, Pending, or Blacklist Revoked in the working list before download. Nothing changes for visitors until the staff member downloads <code>blacklist.json</code> and publishes it.</p>
 
           <h2>Staff introductions</h2>
           <p>When the owner hires a staff account, the hidden panel creates an introduction in the browser. It uses the Discord username, an optional first or public name, and optional pronouns. It does not ask for or include physical addresses, phone numbers, IP addresses, Social Security numbers, drivers license or state ID numbers, last names, or middle names.</p>
@@ -154,7 +154,7 @@
           <h2>External links and downloads</h2>
           <p>Links marked as external lead to other services: GitHub, which hosts the RedFCU package and its releases; the RedFCU Discord server; Yapin; and Ollama's website and documentation. Nothing is sent to any of them until you click a link.</p>
           <p>Downloading the plugin takes you to GitHub, so GitHub's privacy statement covers that download and any account you use there. Discord needs an account to join a server, and its own terms apply. This site is not told when you visit any of them, and it receives no data from them.</p>
-          <p>Emailing a blacklist appeal uses your own email provider, not this website. That provider's terms and privacy statement cover the message and any attachment you send.</p>
+          <p>Emailing a blacklist appeal or any of the company email addresses uses your own email provider, not this website. That provider's terms and privacy statement cover the message and any attachment you send. The company addresses are <a href="mailto:support@red-federal-code-union.com">support@red-federal-code-union.com</a>, <a href="mailto:support-applications@red-federal-code-union.com">support-applications@red-federal-code-union.com</a>, <a href="mailto:appeals-programs@red-federal-code-union.com">appeals-programs@red-federal-code-union.com</a>, and <a href="mailto:human-resources@red-federal-code-union.com">human-resources@red-federal-code-union.com</a>.</p>
 
           <h2>Hosting and technical request data</h2>
           <p>This website has no backend of its own. When it is served by a hosting provider such as GitHub Pages, that provider processes standard technical request data as part of delivering the files, such as the requested page, browser type, and IP address. That processing is controlled by the host, not by this website.</p>
@@ -165,7 +165,7 @@
           <p>The project's README describes RedFCU as processing project files through the locally running Ollama instance rather than through a RedFCU server, and as requiring no cloud API key. That is the project's own description, repeated here without independent verification. For the details, use the project's documentation and Ollama's.</p>
 
           <h2>Status</h2>
-          <p>Last updated: 20 December 2026. This is a plain-language description of the website's current behavior, not a legal certification, audit, or regulatory review.</p>
+          <p>Last updated: 23 December 2026. This is a plain-language description of the website's current behavior, not a legal certification, audit, or regulatory review.</p>
         </div>
       </div>
     </div>
